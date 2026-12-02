@@ -9,7 +9,7 @@ import { guides } from "@/data/guides";
 // 하루에 한 번 다시 만듭니다. 계절 글을 철에 맞춰 내리려면 '지금이 몇 월인지'를
 // 알아야 하는데, 정적 생성으로 굳히면 배포한 달에 값이 멈춥니다.
 export const revalidate = 86400;
-import { CALC_COUNT } from "@/data/calculators";
+import { CALC_COUNT, calculators } from "@/data/calculators";
 import { ROOT_URL, INFO_SITE_NAME } from "@/lib/site";
 
 // 루트(8282114.xyz) 홈 — 급할때 생활안내 허브
@@ -61,6 +61,38 @@ function monthlyGuides(month: number) {
     .filter((g): g is (typeof guides)[number] => Boolean(g));
 }
 
+// 이번 달에 함께 보여줄 계산기 — MONTHLY_GUIDES 와 같은 편집 선택입니다.
+// 12월에 신용카드 소득공제 계산기를 넣은 이유: 연말정산 전 마지막 달이라 총급여 25%
+// 문턱(최저사용금액)을 채웠는지, 남은 지출을 신용·체크 중 어디로 쓸지 정하는 시기이기
+// 때문입니다. 계산기 자신이 그 목적으로 만들어진 페이지라 카드 설명을 그대로 씁니다.
+// 없는 id 를 적으면 가이드와 같은 방식으로 빌드가 깨집니다.
+const MONTHLY_CALC: Record<number, string> = {
+  1: "card-deduction",
+  2: "card-deduction",
+  3: "salary",
+  4: "salary",
+  5: "freelancer-tax",
+  6: "electricity",
+  7: "electricity",
+  8: "electricity",
+  9: "card-deduction",
+  10: "card-deduction",
+  11: "card-deduction",
+  12: "card-deduction",
+};
+
+const missingCalcIds = [...new Set(Object.values(MONTHLY_CALC))].filter(
+  (id) => !calculators.some((c) => c.id === id)
+);
+if (missingCalcIds.length) {
+  throw new Error(`홈 이번 달 계산기에 없는 id: ${missingCalcIds.join(", ")}`);
+}
+
+function monthlyCalc(month: number) {
+  const id = MONTHLY_CALC[month];
+  return id ? calculators.find((c) => c.id === id) : undefined;
+}
+
 /** 상황 카드 하나 — 대표 목록과 접힌 목록이 같은 모양을 씁니다 */
 function TopicCard({ topic }: { topic: HelpInfo }) {
   return (
@@ -96,6 +128,7 @@ export default function InfoHome() {
   const featured = ordered.slice(0, 6);
   const rest = ordered.slice(6);
   const monthly = monthlyGuides(month);
+  const calcOfMonth = monthlyCalc(month);
   // 최근에 손본 글 — date 는 각 글이 마지막으로 바뀐 날입니다(지어낸 날짜 아님).
   // 철이 지난 계절 글은 뺍니다. 11월에 설 선물 글이 "최근 업데이트" 첫 줄에 오면
   // 날짜는 맞아도 관리가 멈춘 사이트처럼 보입니다(orderedHelpTopics 와 같은 이유).
@@ -175,6 +208,29 @@ export default function InfoHome() {
             </Link>
           ))}
         </div>
+        {/* 이번 달 계산기 — 가이드 세 편 아래 한 장. 글이 설명하는 제도를 숫자로
+            확인하는 자리라 링크를 한 번 더 둘 이유가 있고, 계산기 쪽으로 들어오는
+            홈 링크가 허브(/calculators) 하나뿐이던 상태도 여기서 풀립니다. */}
+        {calcOfMonth && (
+          <Link
+            href={`/calculators/${calcOfMonth.id}`}
+            className="mt-2.5 flex items-center justify-between gap-3 bg-card rounded-2xl p-4 border border-accent/40 hover:border-accent transition-colors"
+          >
+            <span>
+              <span className="block text-[11px] text-[#707080]">
+                이번 달 계산기
+              </span>
+              <span className="block font-semibold text-sm mt-0.5">
+                <span aria-hidden="true">{calcOfMonth.icon}</span>{" "}
+                {calcOfMonth.name}
+              </span>
+              <span className="block text-xs text-[#a0a0b0] mt-1 leading-relaxed">
+                {calcOfMonth.card}
+              </span>
+            </span>
+            <span className="text-accent text-sm shrink-0">→</span>
+          </Link>
+        )}
       </section>
 
       <section className="px-5 pb-5">
