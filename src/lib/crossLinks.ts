@@ -56,6 +56,13 @@ const TOPIC_PAIRS: TopicPair[] = [
     help: "moving-checklist",
     calc: ["jeonse-fee", "rent-conversion"],
   },
+  {
+    // 병원비: 긴급복지·재난적의료비는 '기준 중위소득 몇 %'로 대상을 정합니다.
+    // 내 가구가 그 선에 얼마나 가까운지 금액으로 확인하는 계산기가 median-income 이라
+    // "병원비 글을 읽다가 내 소득 기준을 확인하는" 흐름이 성립합니다. 2026-12-02.
+    help: "medical-cost",
+    calc: ["median-income"],
+  },
 ];
 
 const helpIds = new Set(helpTopics.map((t) => t.id));

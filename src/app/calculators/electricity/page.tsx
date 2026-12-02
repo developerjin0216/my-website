@@ -15,7 +15,15 @@ import {
   fmt,
   inputCls,
 } from "@/components/calculators/ui";
-import { calcResidentialBill, type Contract } from "@/utils/electricity";
+import { calcResidentialBill, seasonOf, type Contract } from "@/utils/electricity";
+
+// 계절 표기 — 계산 로직(seasonOf)과 화면 라벨이 같은 기준을 쓰게 한 곳에서 가져옵니다.
+// 동계(12~2월)는 누진 구간이 기타계절과 같고, 1,000kWh 초과분에만 슈퍼유저 요금이 붙습니다.
+const SEASON_LABEL = {
+  summer: "하계",
+  winter: "동계",
+  other: "기타계절",
+} as const;
 
 function ElectricityCalc() {
   // URL 쿼리와 동기화 — 계산 결과를 링크로 공유 가능
@@ -30,7 +38,8 @@ function ElectricityCalc() {
   const monthN = Number(month) || 1;
   const valid = usage > 0;
   const bill = calcResidentialBill(usage, monthN, contract as Contract);
-  const summer = monthN === 7 || monthN === 8;
+  const season = seasonOf(monthN);
+  const summer = season === "summer";
 
   return (
     <>
@@ -50,11 +59,14 @@ function ElectricityCalc() {
               value={month}
               onChange={(e) => setMonth(e.target.value)}
             >
-              {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
-                <option key={m} value={String(m)}>
-                  {m}월{m === 7 || m === 8 ? " (하계)" : ""}
-                </option>
-              ))}
+              {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => {
+                const s = seasonOf(m);
+                return (
+                  <option key={m} value={String(m)}>
+                    {m}월{s === "other" ? "" : ` (${SEASON_LABEL[s]})`}
+                  </option>
+                );
+              })}
             </select>
           </Field>
           <Field label="계약 종류">
@@ -79,11 +91,18 @@ function ElectricityCalc() {
           <BigResult
             label="예상 청구액"
             value={won(bill.total)}
-            sub={`${fmt(usage)}kWh · 누진 ${bill.tier}단계 (${summer ? "하계" : "기타계절"} 구간)`}
+            sub={`${fmt(usage)}kWh · 누진 ${bill.tier}단계 (${SEASON_LABEL[season]})`}
           />
           <div className="border-t border-[#2a3a5a] pt-2">
             <ResultRow label="기본요금" value={won(bill.baseFee)} />
-            <ResultRow label="전력량요금" value={won(bill.energyFee)} />
+            <ResultRow
+              label={
+                bill.superKwh > 0
+                  ? `전력량요금 (1,000kWh 초과 ${fmt(bill.superKwh)}kWh는 슈퍼유저 단가)`
+                  : "전력량요금"
+              }
+              value={won(bill.energyFee)}
+            />
             <ResultRow label="기후환경요금 (9원/kWh)" value={won(bill.climateFee)} />
             <ResultRow label="연료비조정요금 (5원/kWh)" value={won(bill.fuelFee)} />
             <ResultRow label="전기요금계" value={won(bill.subtotal)} />
@@ -91,6 +110,14 @@ function ElectricityCalc() {
             <ResultRow label="전력산업기반기금 (2.7%)" value={won(bill.fund)} />
             <ResultRow label="청구금액" value={won(bill.total)} strong />
           </div>
+          <p className="text-xs text-[#606070] mt-3 leading-relaxed">
+            {season === "summer" &&
+              "하계(7~8월)는 누진 구간이 300kWh·450kWh로 완화되어, 같은 사용량이면 기타계절보다 낮게 나옵니다. 1,000kWh 초과분에는 슈퍼유저 요금이 붙습니다."}
+            {season === "winter" &&
+              "동계(12~2월)는 누진 구간이 기타계절과 같습니다(200kWh·400kWh). 달라지는 것은 1,000kWh를 넘는 사용분에 슈퍼유저 요금이 붙는다는 점입니다."}
+            {season === "other" &&
+              "기타계절(3~6월·9~11월)은 200kWh·400kWh에서 구간이 나뉘고, 슈퍼유저 요금은 적용되지 않습니다."}
+          </p>
           {bill.tier === 3 && (
             <p className="text-xs text-[#ff6b6b] mt-3 leading-relaxed">
               ⚠ 누진 3단계 구간입니다. 사용량을{" "}

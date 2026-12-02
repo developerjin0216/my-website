@@ -36,7 +36,7 @@ export const REVIEWED = {
   electricityRates: "2026-11-20", // src/utils/electricity.ts (전기요금)
   cardDeduction: "2026-10-15", // src/utils/cardDeduction.ts — 국회예산정책처 2025 개정세법 보고서와 대조
   tools: "2026-11-18", // src/data/tools.ts — 11-17~18 에 도구 11개 설명을 코드 근거로 보강
-  help: "2026-11-18", // src/data/help.ts
+  help: "2026-12-02", // src/data/help.ts — 병원비·문 잠김·정전 3편 본문 보강(체크리스트·교차 링크)
   // about·contact·privacy·terms 를 실제 서비스 기준으로 다시 쓴 날(2026-11-18).
   // 사이트맵 lastmod 로 씁니다 — 이 네 페이지는 지금까지 날짜가 아예 없었습니다.
   trustPages: "2026-11-18",

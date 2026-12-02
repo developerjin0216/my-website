@@ -250,9 +250,9 @@ export const helpTopics: HelpInfo[] = [
     title: "병원비가 없을 때 (의료비 지원제도)",
     metaTitle: "병원비 없을 때 지원받는 법 - 응급실 대지급·긴급복지 129·재난적의료비",
     description:
-      "응급실 갈 돈이 없어도 진료받을 수 있습니다 — 응급의료비 대지급제도(원무과 신청), 긴급복지 의료지원(129, 300만원), 재난적의료비 지원(최대 3천만원)까지 상황별로 정리했습니다.",
+      "응급실 갈 돈이 없어도 진료받을 수 있습니다 — 응급의료비 대지급제도(원무과 신청), 긴급복지 의료지원(129, 300만원), 재난적의료비 지원(2026년 상한 연간 5,000만원)까지 상황별로 정리했습니다.",
     icon: "💊",
-    date: "2026-08-10",
+    date: "2026-12-02",
     keywords: ["병원비 지원", "응급의료비 대지급", "긴급복지 의료지원", "재난적의료비", "129 의료비"],
     related: ["night-hospital", "emergency-numbers", "voice-phishing"],
     faq: [
@@ -262,6 +262,7 @@ export const helpTopics: HelpInfo[] = [
       { q: "본인부담상한제와 재난적의료비를 둘 다 받을 수 있나요?", a: "대상이 다릅니다. 상한제는 건강보험이 적용된 본인부담금을 돌려주는 제도이고, 재난적의료비는 상한제가 적용되지 않는 비급여 등 본인부담 의료비를 지원합니다. 큰 병원비가 나왔다면 두 제도 모두 확인해볼 가치가 있습니다." },
     ],
     sources: [
+      { name: "국민건강보험공단 — 재난적의료비 지원사업 리플릿 (2026.7.1. 이후 진료분 기준)", url: "https://www.nhis.or.kr/renewal_popup/poster/20260701_poster_longdesc_1.html" },
       { name: "국민건강보험공단 — 재난적의료비 지원사업", url: "https://www.nhis.or.kr/static/html/wbma/c/wbmac0222.html" },
       { name: "찾기쉬운 생활법령정보 — 긴급복지 의료지원", url: "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=90&ccfNo=3&cciNo=1&cnpClsNo=2" },
       { name: "건강보험심사평가원 — 응급의료비 대지급제도", url: "https://www.hira.or.kr" },
@@ -301,9 +302,9 @@ export const helpTopics: HelpInfo[] = [
     description:
       "갑자기 전기가 나갔거나 물이 안 나올 때, 가스 냄새가 날 때 — 어디에 신고하고 무엇부터 확인해야 하는지 상황별로 정리했습니다.",
     icon: "🔌",
-    date: "2026-08-10",
+    date: "2026-12-02",
     keywords: ["정전 신고", "한전 123", "단수 신고", "가스 냄새 신고", "도시가스 고장"],
-    related: ["moving-checklist", "locked-out", "emergency-numbers"],
+    related: ["frozen-pipes", "moving-checklist", "locked-out", "emergency-numbers"],
     faq: [
       { q: "우리 집만 정전인지 어떻게 확인하나요?", a: "먼저 분전함 차단기가 내려갔는지 보고, 올려도 다시 떨어지면 특정 가전의 누전일 수 있으니 가전 플러그를 뽑고 하나씩 확인하세요. 차단기가 정상인데 전기가 없으면 복도·옆집 상황을 확인하고, 동네 전체면 한전 123에 신고합니다." },
       { q: "정전됐을 때 냉장고 음식은 얼마나 버티나요?", a: "문을 열지 않는 것이 핵심입니다. 문을 닫아두면 냉장실은 대략 반나절, 냉동실은 그보다 오래 온도를 유지합니다. 정전 중에는 문 여닫기를 최소화하세요." },
@@ -347,7 +348,7 @@ export const helpTopics: HelpInfo[] = [
     description:
       "방문은 공구 없이 열 수 있고, 도어락 방전은 9V 건전지면 됩니다 — 스스로 여는 법부터 열쇠업체 부르기 전 확인할 것, 출장비 바가지 방지 요령까지 순서대로 정리했습니다.",
     icon: "🔑",
-    date: "2026-08-11",
+    date: "2026-12-02",
     keywords: ["문 잠겼을 때", "도어락 건전지 방전", "열쇠 출장비", "도어락 9V 건전지", "방문 잠김"],
     related: ["rental-repair", "utility-outage", "emergency-numbers"],
     faq: [
