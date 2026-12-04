@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { robotsFor } from "@/lib/indexPolicy";
 import Link from "next/link";
-import AdBanner from "@/components/AdBanner";
 import { QUIZ_URL, SITE_NAME } from "@/lib/site";
 import { authorship } from "@/lib/trust";
 
@@ -93,10 +92,6 @@ export default function OmokLayout({ children }: { children: React.ReactNode }) 
         }}
       />
       {children}
-
-      <div className="page-shell px-5">
-        <AdBanner slot="XXXXXXXXXX" format="horizontal" />
-      </div>
 
       <section className="page-shell px-5 py-6 space-y-4">
         <div className="bg-card rounded-2xl p-5">

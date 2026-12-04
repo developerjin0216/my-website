@@ -5,6 +5,7 @@ import "./globals.css";
 import { BASE_URL, ROOT_SITE_NAME } from "@/lib/site";
 import { CALC_COUNT } from "@/data/calculators";
 import { siteJsonLd } from "@/lib/trust";
+import AdSenseScript from "@/components/AdSenseScript";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -91,11 +92,9 @@ export default function RootLayout({
             __html: JSON.stringify(siteJsonLd()).replace(/</g, "\\u003c"),
           }}
         />
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3640943750342373"
-          crossOrigin="anonymous"
-        />
+        {/* 애드센스 스크립트 — 색인 대상 페이지에서만 로드합니다.
+            (색인 제외 화면에 광고 스크립트가 실리지 않도록 경로로 판정) */}
+        <AdSenseScript />
       </head>
       <body className="min-h-full flex flex-col">{children}</body>
       {/* GA4 — hydration 후 로드 (성능 영향 최소) */}
