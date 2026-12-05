@@ -13,7 +13,11 @@ import {
   useUrlState,
   won,
 } from "@/components/calculators/ui";
-import { LEGAL_CONVERSION_CAP } from "@/data/calculators";
+import {
+  LEGAL_CONVERSION_CAP,
+  BASE_RATE,
+  BASE_RATE_AS_OF,
+} from "@/data/calculators";
 
 function RentConversionCalc() {
   // URL 쿼리와 동기화 — 계산 결과를 링크로 공유 가능
@@ -98,12 +102,12 @@ function RentConversionCalc() {
         )}
         <Field
           label="전환율 (연)"
-          hint={`법정 상한 ${LEGAL_CONVERSION_CAP.toFixed(2)}% (기준금리 2.75% + 2%p, 기존 계약 내 전환 시) — 신규 계약은 시장 전환율(통상 5~6%)`}
+          hint={`법정 상한 ${LEGAL_CONVERSION_CAP.toFixed(2)}% (기준금리 ${BASE_RATE.toFixed(2)}% + 2%p, ${BASE_RATE_AS_OF} 기준 — 기존 계약 내 전환 시) · 신규 계약은 시장 전환율(통상 5~6%)`}
         >
           <NumInput
             value={convRate}
             onChange={setConvRate}
-            placeholder="4.75"
+            placeholder={LEGAL_CONVERSION_CAP.toFixed(2)}
             suffix="%"
             comma={false}
           />

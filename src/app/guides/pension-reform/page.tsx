@@ -1,5 +1,6 @@
 import Link from "next/link";
 import GuideShell, { Sec, GuideTable } from "@/components/guides/GuideShell";
+import WorkedExamples from "@/components/calculators/WorkedExamples";
 import { buildGuideMetadata } from "@/data/guides";
 
 export const metadata = buildGuideMetadata("pension-reform");
@@ -76,6 +77,13 @@ export default function PensionReformGuide() {
           조회에서 확인하는 것이 정확합니다.
         </p>
       </Sec>
+
+      <WorkedExamples
+        id="guide:pension-reform"
+        inline
+        heading="내 월급이면 국민연금이 얼마나 오르나"
+        lead="요율 인상은 퍼센트로 읽으면 작게 느껴집니다. 월급별로 바꿔 보면 통장에서 빠지는 금액이 보입니다."
+      />
     </GuideShell>
   );
 }

@@ -4,6 +4,8 @@ import AdBanner from "@/components/AdBanner";
 import AdFitBanner from "@/components/AdFitBanner";
 import CoupangGoldbox from "@/components/CoupangGoldbox";
 import CoupangProducts from "@/components/CoupangProducts";
+import SiteNav from "@/components/SiteNav";
+import Playbook from "@/components/help/Playbook";
 import { Sec, secSlug } from "@/components/guides/GuideShell";
 import RelatedCards, { calcItems, guideItems } from "@/components/RelatedCards";
 import { linksForHelp } from "@/lib/crossLinks";
@@ -11,6 +13,7 @@ import { getHelp } from "@/data/help";
 import { CASES_CHECKED } from "@/data/helpCases";
 import { helpGear, NO_SHOPPING, OWN_SHOPPING } from "@/data/helpGear";
 import { casesFor } from "@/lib/helpCases";
+import { playbookFor } from "@/data/helpPlaybooks";
 import { ROOT_URL, INFO_SITE_NAME } from "@/lib/site";
 
 // 급할때 생활안내 공용 셸 (서버 컴포넌트)
@@ -34,15 +37,22 @@ export default function HelpShell({
   // 본문의 Sec 제목을 모아 목차를 만듭니다. 클라이언트에서 DOM 을 훑지 않는 이유:
   // 이 목차의 목적 절반이 크롤러에게 하위 주제를 보여주는 것이라 서버 HTML 에
   // 들어 있어야 합니다. 최상위 Sec 만 셉니다(조건부·중첩은 대상 아님).
-  const sections = Children.toArray(children)
-    .filter(
-      (c): c is React.ReactElement<{ title: string; id?: string }> =>
-        isValidElement(c) && c.type === Sec
-    )
-    .map((c) => ({
-      title: c.props.title,
-      anchor: c.props.id ?? secSlug(c.props.title),
-    }));
+  // 시간표(Playbook)는 자기 안에서 Sec 을 그리므로, 페이지에 놓인 자리에서
+  // 함께 세어 목차 순서가 실제 본문 순서와 어긋나지 않게 합니다.
+  const playbook = playbookFor(id);
+  const sections = Children.toArray(children).flatMap((c) => {
+    if (!isValidElement(c)) return [];
+    if (c.type === Sec) {
+      const props = c.props as { title: string; id?: string };
+      return [{ title: props.title, anchor: props.id ?? secSlug(props.title) }];
+    }
+    if (playbook && c.type === Playbook) {
+      return [
+        { title: playbook.title, anchor: secSlug(playbook.title) },
+      ];
+    }
+    return [];
+  });
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -93,6 +103,8 @@ export default function HelpShell({
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
+
+      <SiteNav />
 
       <header className="bg-header px-5 py-5">
         {/* 홈이 아니라 /help 허브로 — 28편이 허브로 되돌아가는 길이 없어

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HelpShell from "@/components/help/HelpShell";
+import Playbook from "@/components/help/Playbook";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
 
@@ -29,6 +30,8 @@ export default function MedicalCostPage() {
           5,000만원입니다. 아래에서 하나씩 정리합니다.
         </p>
       </Sec>
+
+      <Playbook topic="medical-cost" />
 
       <Sec title="🩺 어디로 가야 하나 — 창구가 세 곳으로 갈립니다">
         <p>

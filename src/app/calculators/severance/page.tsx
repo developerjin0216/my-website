@@ -15,6 +15,21 @@ import {
 
 const DAY_MS = 86_400_000;
 
+/** 퇴직일 기준 3개월 전 구간의 첫날.
+ *
+ * setMonth 를 그대로 쓰면 12월 31일에서 3개월을 빼는 순간 9월 31일이 되어
+ * 10월 1일로 넘어갑니다(그다음 +1일 → 10월 2일). 그러면 3개월 구간이 하루
+ * 짧아져 1일 평균임금이 1%가량 부풀고, 퇴직금도 그만큼 커집니다. 짧은 달에
+ * 없는 날짜는 그 달 말일로 맞춘 뒤 +1일 합니다.
+ */
+function threeMonthStart(leave: Date): Date {
+  const year = leave.getFullYear();
+  const month = leave.getMonth() - 3;
+  const lastDay = new Date(year, month + 1, 0).getDate();
+  const day = Math.min(leave.getDate(), lastDay);
+  return new Date(year, month, day + 1);
+}
+
 export default function SeveranceCalcPage() {
   const [joinDate, setJoinDate] = useState("");
   const [leaveDate, setLeaveDate] = useState("");
@@ -37,9 +52,7 @@ export default function SeveranceCalcPage() {
     serviceDays = Math.floor((leave.getTime() - join.getTime()) / DAY_MS) + 1;
 
     // 퇴직일 이전 3개월의 총 일수 (달력 기준)
-    const start3 = new Date(leave);
-    start3.setMonth(start3.getMonth() - 3);
-    start3.setDate(start3.getDate() + 1);
+    const start3 = threeMonthStart(leave);
     days3 = Math.floor((leave.getTime() - start3.getTime()) / DAY_MS) + 1;
 
     const pay3 = pay * 3;

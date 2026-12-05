@@ -2,6 +2,7 @@ import { Children, isValidElement } from "react";
 import Link from "next/link";
 import AdBanner from "@/components/AdBanner";
 import AdFitBanner from "@/components/AdFitBanner";
+import SiteNav from "@/components/SiteNav";
 import RelatedCards, { helpItems } from "@/components/RelatedCards";
 import { helpIdsForGuide } from "@/lib/crossLinks";
 import { authorship } from "@/lib/trust";
@@ -197,13 +198,18 @@ export default function GuideShell({
         }}
       />
 
+      <SiteNav />
+
       <header className="bg-header px-5 py-5">
-        <Link
-          href="/guides"
-          className="text-sm text-[#a0a0b0] hover:text-accent"
-        >
-          ← 생활 가이드
-        </Link>
+        <nav aria-label="현재 위치" className="text-xs text-[#707080]">
+          <Link href="/guides" className="hover:text-accent">
+            생활 가이드
+          </Link>
+          <span aria-hidden="true" className="mx-1.5">
+            ›
+          </span>
+          <span className="text-[#a0a0b0]">제도 해설</span>
+        </nav>
         <h1 className="text-2xl font-bold text-accent mt-2">
           <span aria-hidden="true">{guide.icon}</span> {guide.title}
         </h1>

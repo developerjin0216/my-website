@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HelpShell from "@/components/help/HelpShell";
+import Playbook from "@/components/help/Playbook";
 import DecisionFlow from "@/components/help/DecisionFlow";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
@@ -80,6 +81,8 @@ export default function BoilerBreakdownPage() {
           있으면 그쪽이 우선입니다.
         </p>
       </Sec>
+
+      <Playbook topic="boiler-breakdown" />
 
       <Sec title="에러 코드가 떴을 때">
         <p>

@@ -65,17 +65,29 @@ function buildSchedule(P: number, annualRate: number, n: number, method: Method)
 
 function LoanCalc() {
   // URL 쿼리와 동기화 — 계산 결과를 링크로 공유 가능
-  const [amount, setAmount] = useUrlState("amount", "");
-  const [rate, setRate] = useUrlState("rate", "");
-  const [term, setTerm] = useUrlState("term", "");
+  //
+  // 입력칸을 비워 두면 결과 영역 자체가 나오지 않아서, 금액만 넣고 "왜 아무것도
+  // 안 나오지"하는 일이 생겼습니다(2026-12 결함 확인). 그래서 처음부터 흔한
+  // 조건(1억·연 4.5%·30년)을 채워 두고, 값을 지우면 무엇이 비었는지 알려줍니다.
+  const [amount, setAmount] = useUrlState("amount", "100000000");
+  const [rate, setRate] = useUrlState("rate", "4.5");
+  const [term, setTerm] = useUrlState("term", "30");
   const [termUnit, setTermUnit] = useUrlState("unit", "year");
   const [method, setMethod] = useUrlState("method", "equalTotal");
   const [showAll, setShowAll] = useState(false);
 
   const P = Number(amount || 0);
   const annualRate = Number(rate || 0);
-  const n = termUnit === "year" ? Number(term || 0) * 12 : Number(term || 0);
-  const valid = P > 0 && annualRate >= 0 && n > 0;
+  const rawN = termUnit === "year" ? Number(term || 0) * 12 : Number(term || 0);
+  // 100년(1,200개월)을 넘는 입력은 계산하지 않습니다 — 회차 배열이 그대로
+  // 커져서 브라우저가 멈추는 것을 막는 상한입니다.
+  const n = Math.min(Math.max(rawN, 0), 1200);
+  const tooLong = rawN > 1200;
+  const missing: string[] = [];
+  if (!(P > 0)) missing.push("대출금액");
+  if (term === "") missing.push("대출기간");
+  if (rate === "") missing.push("연 이자율");
+  const valid = P > 0 && annualRate >= 0 && n > 0 && !tooLong;
 
   const { rows, totalInterest } = valid
     ? buildSchedule(P, annualRate, n, method as Method)
@@ -144,13 +156,29 @@ function LoanCalc() {
         </Field>
       </Card>
 
+      {!valid && (
+        <Card className="mt-4">
+          <p className="text-sm text-[#a0a0b0] text-center py-1 leading-relaxed break-keep">
+            {tooLong
+              ? "기간은 100년(1,200개월)까지만 계산합니다."
+              : missing.length > 0
+                ? `${missing.join(" · ")}을 입력하면 바로 결과가 나옵니다.`
+                : "대출금액과 기간을 1 이상으로 입력하면 결과가 나옵니다."}
+          </p>
+        </Card>
+      )}
+
       {valid && rows.length > 0 && (
         <>
           <Card className="mt-4">
             <BigResult
               label={bigLabel}
               value={bigValue}
-              sub={`총 ${fmt(n)}회 납부`}
+              sub={
+                method === "bullet"
+                  ? `총 ${fmt(n)}회 이자 납부 · 원금 ${won(P)}은 만기 상환`
+                  : `총 ${fmt(n)}회 납부`
+              }
             />
             <div className="border-t border-[#2a3a5a] pt-2">
               <ResultRow label="대출원금" value={won(P)} />

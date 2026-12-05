@@ -4,6 +4,7 @@ import AdBanner from "@/components/AdBanner";
 import AdFitBanner from "@/components/AdFitBanner";
 import CoupangBanner from "@/components/CoupangBanner";
 import CoupangGoldbox from "@/components/CoupangGoldbox";
+import SiteNav from "@/components/SiteNav";
 import { helpTopics, orderedHelpTopics, type HelpInfo } from "@/data/help";
 import { guides } from "@/data/guides";
 
@@ -99,7 +100,7 @@ function TopicCard({ topic }: { topic: HelpInfo }) {
   return (
     <Link
       href={`/help/${topic.id}`}
-      className="block bg-card rounded-2xl p-4 transition-transform active:scale-[0.98] hover:brightness-110"
+      className="block bg-card rounded-2xl p-4 border border-transparent transition-transform active:scale-[0.98] hover:border-[#2a3a5a] hover:brightness-110"
     >
       <p className="font-semibold text-sm">
         <span aria-hidden="true">{topic.icon}</span> {topic.title}
@@ -110,6 +111,35 @@ function TopicCard({ topic }: { topic: HelpInfo }) {
     </Link>
   );
 }
+
+// 첫 화면 진입로 — 이 사이트가 하는 일 세 가지를 먼저 보여 줍니다.
+// 아래 섹션으로 내려가기 전에 "내가 지금 어느 축에 있는지"를 정하는 자리입니다.
+const ENTRIES = [
+  {
+    href: "/help",
+    label: "지금 뭔가 터졌다면",
+    title: "급할 때 대처법",
+    desc: "카드 분실·사기·정전·병원비 — 할 일과 번호부터",
+    icon: "🚨",
+    color: "#E74C3C",
+  },
+  {
+    href: "/calculators",
+    label: "얼마인지 알고 싶다면",
+    title: `생활 계산기 ${CALC_COUNT}종`,
+    desc: "실수령액·퇴직금·대출·전월세 — 숫자로 바로",
+    icon: "🧮",
+    color: "#27AE60",
+  },
+  {
+    href: "/guides",
+    label: "왜 그런지 궁금하다면",
+    title: "제도 가이드",
+    desc: "4대보험·전기요금·퇴직금이 정해지는 원리",
+    icon: "📘",
+    color: "#5B86E5",
+  },
+];
 
 // 첫 화면 긴급번호 퀵 그리드
 const QUICK_NUMBERS = [
@@ -155,16 +185,58 @@ export default function InfoHome() {
         }}
       />
 
-      {/* Header */}
-      <header className="bg-header px-5 py-6 text-center">
-        <h1 className="text-3xl font-bold text-accent">8282114</h1>
-        <p className="text-sm text-[#a0a0b0] mt-1">
-          빨리빨리(8282) 찾는 생활 안내(114) — 급할 때 이 페이지 하나면 됩니다
+      <SiteNav />
+
+      {/* Header — 무엇을 하는 사이트인지 한 줄로 */}
+      <header className="bg-header px-5 pt-6 pb-5 text-center">
+        <h1 className="text-3xl font-bold text-accent tracking-tight">8282114</h1>
+        <p className="text-sm text-[#a0a0b0] mt-1.5 leading-relaxed">
+          빨리빨리(8282) 찾는 생활 안내(114)
+        </p>
+        <p className="text-xs text-[#707080] mt-1">
+          급할 때 필요한 번호와 순서, 돈 계산을 한 화면에
         </p>
       </header>
 
+      {/* 진입로 3개 — 급한 일 / 계산 / 제도 */}
+      <div className="px-5 pb-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          {ENTRIES.map((e) => (
+            <Link
+              key={e.href}
+              href={e.href}
+              className="group flex items-center gap-3 rounded-2xl bg-card border border-[#2a3a5a] px-4 py-3.5 transition-colors hover:border-accent"
+            >
+              <span
+                aria-hidden="true"
+                className="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center text-lg"
+                style={{ backgroundColor: `${e.color}20` }}
+              >
+                {e.icon}
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[11px] text-[#707080]">{e.label}</span>
+                <span className="block text-sm font-bold mt-0.5">{e.title}</span>
+                <span className="block text-[11px] text-[#a0a0b0] mt-0.5 leading-relaxed">
+                  {e.desc}
+                </span>
+              </span>
+              <span aria-hidden="true" className="ml-auto text-accent text-sm shrink-0">
+                →
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+
       {/* 긴급번호 퀵 그리드 — 서버 렌더링 */}
-      <div className="px-5 pt-5 pb-4">
+      <div className="px-5 pt-4 pb-5">
+        <div className="flex items-baseline justify-between mb-2.5">
+          <h2 className="text-base font-bold">바로 거는 번호</h2>
+          <span className="text-[11px] text-[#606070]">
+            휴대폰에서 누르면 연결됩니다
+          </span>
+        </div>
         <div className="grid grid-cols-3 gap-2">
           {QUICK_NUMBERS.map((q) => (
             <a
@@ -179,18 +251,20 @@ export default function InfoHome() {
             </a>
           ))}
         </div>
-        <p className="text-[10px] text-[#606070] mt-1.5 text-center">
-          휴대폰에서 누르면 바로 전화가 연결됩니다
-        </p>
       </div>
 
       {/* 편집 섹션 — 안내 글 27장을 그대로 늘어놓는 대신, 지금 볼 만한 세 편과
           최근에 손본 글을 먼저 보여 줍니다. 첫 화면이 "링크 목록"이 아니라
           편집된 표지가 되게 하는 것이 목적입니다(2026-11 애드센스 개선). */}
-      <section className="px-5 pb-5">
-        <h2 className="text-lg font-bold mb-1">이번 달 주요 생활 가이드</h2>
+      <section className="px-5 pb-6">
+        <div className="flex items-baseline justify-between mb-1">
+          <h2 className="text-lg font-bold">{month}월에 확인할 것</h2>
+          <Link href="/guides" className="text-xs text-[#a0a0b0] hover:text-accent shrink-0">
+            가이드 전체 →
+          </Link>
+        </div>
         <p className="text-xs text-[#606070] mb-3">
-          {month}월에 다시 확인할 만한 제도·요율 글입니다
+          요율·제도가 바뀌는 시기라 지금 다시 볼 만한 글입니다
         </p>
         <div className="card-grid">
           {monthly.map((g) => (
@@ -234,16 +308,48 @@ export default function InfoHome() {
         )}
       </section>
 
+      {/* 상황별 안내 카드 — 대표 6개 + 접기. 접힌 카드도 DOM 에 남습니다. */}
+      <div className="px-5 pb-5 flex-1">
+        <div className="flex items-baseline justify-between mb-1">
+          <h2 className="text-lg font-bold">상황별 대처 안내</h2>
+          <Link href="/help" className="text-xs text-[#a0a0b0] hover:text-accent shrink-0">
+            {helpTopics.length}편 전체 →
+          </Link>
+        </div>
+        <p className="text-xs text-[#606070] mb-3">
+          지금 겪고 있는 일을 고르면, 할 일과 번호가 순서대로 나옵니다
+        </p>
+        <div className="card-grid">
+          {featured.map((topic) => (
+            <TopicCard key={topic.id} topic={topic} />
+          ))}
+        </div>
+
+        {rest.length > 0 && (
+          <details className="mt-3 group">
+            <summary className="cursor-pointer list-none rounded-xl px-4 py-3 text-sm text-[#a0a0b0] hover:text-accent border border-[#2a3a5a] bg-[#16213e]">
+              나머지 {rest.length}가지 상황 펼쳐 보기
+            </summary>
+            <div className="card-grid mt-2.5">
+              {rest.map((topic) => (
+                <TopicCard key={topic.id} topic={topic} />
+              ))}
+            </div>
+          </details>
+        )}
+      </div>
+
+      {/* 최근 업데이트 — 목록은 카드 사이가 아니라 한 덩어리로 */}
       <section className="px-5 pb-5">
         <h2 className="text-lg font-bold mb-3">최근 업데이트</h2>
-        <ul className="bg-card rounded-2xl divide-y divide-[#2a3a5a]">
+        <ul className="bg-card rounded-2xl divide-y divide-[#2a3a5a] overflow-hidden">
           {recent.map((t) => (
             <li key={t.id}>
               <Link
                 href={`/help/${t.id}`}
-                className="flex items-baseline justify-between gap-3 px-4 py-3 hover:bg-[#16213e] rounded-2xl transition-colors"
+                className="flex items-baseline justify-between gap-3 px-4 py-3 hover:bg-[#16213e] transition-colors"
               >
-                <span className="text-sm text-[#c0c8d8]">
+                <span className="text-sm text-[#c0c8d8] break-keep">
                   <span aria-hidden="true">{t.icon}</span> {t.title}
                 </span>
                 <time dateTime={t.date} className="text-[11px] text-[#606070] shrink-0">
@@ -255,83 +361,12 @@ export default function InfoHome() {
         </ul>
       </section>
 
-      {/* 상황별 안내 카드 — 대표 6개 + 접기. 접힌 카드도 DOM 에 남습니다. */}
-      <div className="px-5 pb-4 flex-1">
-        <h2 className="text-lg font-bold mb-3">상황별 대처 안내</h2>
-        <div className="card-grid">
-          {featured.map((topic) => (
-            <TopicCard key={topic.id} topic={topic} />
-          ))}
-        </div>
-
-        {rest.length > 0 && (
-          <details className="mt-3 group">
-            <summary className="cursor-pointer list-none bg-card rounded-xl px-4 py-3 text-sm text-[#a0a0b0] hover:text-accent border border-[#2a3a5a]">
-              나머지 {rest.length}가지 상황 펼쳐 보기
-            </summary>
-            <div className="card-grid mt-2.5">
-              {rest.map((topic) => (
-                <TopicCard key={topic.id} topic={topic} />
-              ))}
-            </div>
-          </details>
-        )}
-
-        <Link
-          href="/help"
-          className="mt-3 flex items-center justify-between rounded-xl px-4 py-3 bg-[#16213e] border border-[#2a3a5a] text-sm text-[#c0c8d8] hover:border-accent transition-colors"
-        >
-          <span>상황별 안내 {helpTopics.length}편 한눈에 보기</span>
-          <span className="text-accent shrink-0 ml-2">→</span>
-        </Link>
-      </div>
-
       {/* Ad */}
       <div className="px-5 pb-4">
         <AdBanner slot="XXXXXXXXXX" format="horizontal" />
         {/* 카카오 애드핏 — 매체 심사를 위해 실제 광고 요청이 필요합니다(components/AdFitBanner.tsx). */}
         <AdFitBanner className="mt-3" />
         <CoupangGoldbox className="mt-3" placement="home" />
-      </div>
-
-      {/* 돈·제도 — 급한 상황 다음에 오는 질문("얼마 받나", "얼마 나가나")에 답하는 곳.
-          퀴즈·MBTI·프롬프트 카드는 2026-10에 내렸습니다. 홈이 무엇을 하는 사이트인지
-          흐리고, 해당 섹션은 색인에서도 뺐기 때문입니다 (lib/indexPolicy.ts). */}
-      <div className="px-5 pb-4 space-y-2.5">
-        <h2 className="text-lg font-bold">돈 문제·제도 확인</h2>
-        <Link
-          href="/calculators"
-          className="flex items-center justify-between rounded-xl px-4 py-3 bg-card border border-[#2a3a5a] hover:border-[#27AE60] transition-colors"
-        >
-          <span className="text-sm text-[#a0a0b0]">
-            <span aria-hidden="true">🧮</span>{" "}
-            <span className="font-semibold text-[#e8e8f0]">생활 계산기</span>
-            {" — "}실업급여·퇴직금·실수령액·기준 중위소득 등 {CALC_COUNT}종
-          </span>
-          <span className="text-[#27AE60] text-sm shrink-0 ml-2">→</span>
-        </Link>
-        <Link
-          href="/guides"
-          className="flex items-center justify-between rounded-xl px-4 py-3 bg-card border border-[#2a3a5a] hover:border-accent transition-colors"
-        >
-          <span className="text-sm text-[#a0a0b0]">
-            <span aria-hidden="true">📘</span>{" "}
-            <span className="font-semibold text-[#e8e8f0]">제도 가이드</span>
-            {" — "}실업급여·퇴직금·4대보험이 어떻게 정해지는지
-          </span>
-          <span className="text-accent text-sm shrink-0 ml-2">→</span>
-        </Link>
-        <Link
-          href="/tools/cctv"
-          className="flex items-center justify-between rounded-xl px-4 py-3 bg-card border border-[#2a3a5a] hover:border-[#5B86E5] transition-colors"
-        >
-          <span className="text-sm text-[#a0a0b0]">
-            <span aria-hidden="true">📹</span>{" "}
-            <span className="font-semibold text-[#e8e8f0]">전국 도로 CCTV</span>
-            {" — "}가는 길 도로와 국립공원 산 위 날씨를 실시간 영상으로
-          </span>
-          <span className="text-[#5B86E5] text-sm shrink-0 ml-2">→</span>
-        </Link>
       </div>
 
       {/* SEO 콘텐츠 — 크롤러용 정적 텍스트 */}
@@ -353,6 +388,17 @@ export default function InfoHome() {
             <li>• 전국 도로 CCTV — 고속도로·국도 실시간 영상</li>
             <li>• English guides — 한국에 사는 외국인을 위한 같은 안내의 영문판</li>
           </ul>
+          <p className="text-xs text-[#a0a0b0] mt-4 leading-relaxed">
+            그 밖에{" "}
+            <Link href="/tools/cctv" className="text-accent underline underline-offset-2">
+              전국 도로 CCTV
+            </Link>
+            와{" "}
+            <Link href="/en" className="text-accent underline underline-offset-2">
+              English guides
+            </Link>
+            도 같은 방식으로 운영합니다.
+          </p>
         </div>
       </section>
 
