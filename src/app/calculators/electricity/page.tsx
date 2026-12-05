@@ -10,6 +10,7 @@ import {
   ResultRow,
   Notice,
   ShareButton,
+  EmptyHint,
   useUrlState,
   won,
   fmt,
@@ -27,7 +28,9 @@ const SEASON_LABEL = {
 
 function ElectricityCalc() {
   // URL 쿼리와 동기화 — 계산 결과를 링크로 공유 가능
-  const [kwh, setKwh] = useUrlState("kwh", "");
+  // 첫 화면에 결과가 보이도록 흔한 조건을 채워 둡니다 (loan 계산기 PR #7과 같은 방식).
+  // 350kWh·저압·이번 달 = 원룸·투룸 한 집의 흔한 한 달 사용량(누진 2구간)입니다.
+  const [kwh, setKwh] = useUrlState("kwh", "350");
   const [month, setMonth] = useUrlState(
     "month",
     String(new Date().getMonth() + 1)
@@ -85,6 +88,10 @@ function ElectricityCalc() {
           경우가 많습니다.
         </p>
       </Card>
+
+      {!valid && (
+        <EmptyHint>월 사용량(kWh)을 입력하면 바로 예상 청구액이 나옵니다.</EmptyHint>
+      )}
 
       {valid && (
         <Card className="mt-4">

@@ -9,14 +9,17 @@ import {
   ResultRow,
   Notice,
   ShareButton,
+  EmptyHint,
   useUrlState,
   won,
 } from "@/components/calculators/ui";
 
 function PrepaymentCalc() {
-  const [amount, setAmount] = useUrlState("amount", "");
-  const [rate, setRate] = useUrlState("rate", "");
-  const [elapsed, setElapsed] = useUrlState("elapsed", "");
+  // 첫 화면에 결과가 보이도록 흔한 조건을 채워 둡니다 (loan 계산기 PR #7과 같은 방식).
+  // 5,000만원·0.6%·12개월 경과·36개월 부과 = 사이트의 계산 예시(20만원)와 같은 값입니다.
+  const [amount, setAmount] = useUrlState("amount", "50000000");
+  const [rate, setRate] = useUrlState("rate", "0.6");
+  const [elapsed, setElapsed] = useUrlState("elapsed", "12");
   const [period, setPeriod] = useUrlState("period", "36");
 
   const amountN = Number(amount || 0);
@@ -24,6 +27,12 @@ function PrepaymentCalc() {
   const elapsedN = Number(elapsed || 0);
   const periodN = Number(period || 36);
   const valid = amountN > 0 && rateN > 0 && periodN > 0;
+
+  // 결과가 안 나오는 이유를 사용자가 지운 칸으로 짚어 줍니다.
+  const missing: string[] = [];
+  if (amountN <= 0) missing.push("중도상환 금액");
+  if (rateN <= 0) missing.push("수수료율");
+  if (periodN <= 0) missing.push("수수료 부과 기간");
 
   // 수수료 = 상환액 × 요율 × (잔존기간 ÷ 부과기간), 부과기간 경과 시 면제
   const remainM = Math.max(periodN - elapsedN, 0);
@@ -67,6 +76,14 @@ function PrepaymentCalc() {
           <NumInput value={period} onChange={setPeriod} suffix="개월" comma={false} />
         </Field>
       </Card>
+
+      {!valid && (
+        <EmptyHint>
+          {missing.length > 0
+            ? `${missing.join(" · ")}을 입력하면 바로 결과가 나옵니다.`
+            : "중도상환 금액과 수수료율을 입력하면 수수료가 계산됩니다."}
+        </EmptyHint>
+      )}
 
       {valid && (
         <Card className="mt-4">
