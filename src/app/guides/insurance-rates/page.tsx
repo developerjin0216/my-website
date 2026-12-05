@@ -1,4 +1,5 @@
 import Link from "next/link";
+import WorkedExamples from "@/components/calculators/WorkedExamples";
 import GuideShell, { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildGuideMetadata } from "@/data/guides";
 
@@ -120,6 +121,12 @@ export default function InsuranceRatesGuide() {
           </p>
         </div>
       </Sec>
+      <WorkedExamples
+        id="guide:insurance-rates"
+        inline
+        heading="월급별로 4대보험이 얼마씩 빠지나"
+        lead="요율은 퍼센트라 감이 안 옵니다. 월급을 넣어 보면 통장에서 빠지는 금액이 보입니다."
+      />
     </GuideShell>
   );
 }

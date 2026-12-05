@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
 
@@ -7,6 +8,7 @@ export const metadata = buildHelpMetadata("urgent-passport");
 export default function UrgentPassportPage() {
   return (
     <HelpShell id="urgent-passport">
+      <Drill topic="urgent-passport" />
       <Sec title="1분 요약 — 출국까지 남은 시간으로 판단">
         <p>1. <strong className="text-[#e8e8f0]">출국이 당일~내일</strong> → 공항 여권민원센터에서 <strong className="text-[#e8e8f0]">긴급여권</strong>(당일 발급, 비전자·1년 단수). 단 운영시간은 09~18시뿐 — 24시간이 아닙니다.</p>
         <p>2. <strong className="text-[#e8e8f0]">2일 이상 남았고 미국 등 전자여권 필수 국가</strong> → <strong className="text-[#e8e8f0]">48시간 내 발급여권</strong>(전자여권) — 당일 14시 전에 여권 대행기관 접수.</p>

@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import DecisionFlow from "@/components/help/DecisionFlow";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
@@ -8,6 +9,7 @@ export const metadata = buildHelpMetadata("night-hospital");
 export default function NightHospitalPage() {
   return (
     <HelpShell id="night-hospital">
+      <Drill topic="night-hospital" />
       <DecisionFlow
         question="지금 상황에 맞는 길을 고르세요"
         branches={[

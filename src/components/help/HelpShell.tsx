@@ -6,6 +6,7 @@ import CoupangGoldbox from "@/components/CoupangGoldbox";
 import CoupangProducts from "@/components/CoupangProducts";
 import SiteNav from "@/components/SiteNav";
 import Playbook from "@/components/help/Playbook";
+import Drill from "@/components/help/Drill";
 import { Sec, secSlug } from "@/components/guides/GuideShell";
 import RelatedCards, { calcItems, guideItems } from "@/components/RelatedCards";
 import { linksForHelp } from "@/lib/crossLinks";
@@ -14,6 +15,7 @@ import { CASES_CHECKED } from "@/data/helpCases";
 import { helpGear, NO_SHOPPING, OWN_SHOPPING } from "@/data/helpGear";
 import { casesFor } from "@/lib/helpCases";
 import { playbookFor } from "@/data/helpPlaybooks";
+import { drillFor } from "@/data/helpDrills";
 import { ROOT_URL, INFO_SITE_NAME } from "@/lib/site";
 
 // 급할때 생활안내 공용 셸 (서버 컴포넌트)
@@ -40,6 +42,7 @@ export default function HelpShell({
   // 시간표(Playbook)는 자기 안에서 Sec 을 그리므로, 페이지에 놓인 자리에서
   // 함께 세어 목차 순서가 실제 본문 순서와 어긋나지 않게 합니다.
   const playbook = playbookFor(id);
+  const drill = drillFor(id);
   const sections = Children.toArray(children).flatMap((c) => {
     if (!isValidElement(c)) return [];
     if (c.type === Sec) {
@@ -50,6 +53,9 @@ export default function HelpShell({
       return [
         { title: playbook.title, anchor: secSlug(playbook.title) },
       ];
+    }
+    if (drill && c.type === Drill) {
+      return [{ title: drill.title, anchor: secSlug(drill.title) }];
     }
     return [];
   });

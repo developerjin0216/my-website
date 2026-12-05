@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import DecisionFlow from "@/components/help/DecisionFlow";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
@@ -8,6 +9,7 @@ export const metadata = buildHelpMetadata("gym-refund");
 export default function GymRefundPage() {
   return (
     <HelpShell id="gym-refund">
+      <Drill topic="gym-refund" />
       <Sec title="핵심부터 — 위약금은 10%가 법정 상한">
         <p>
           헬스장·필라테스 같은 <strong className="text-[#e8e8f0]">계속거래는 언제든

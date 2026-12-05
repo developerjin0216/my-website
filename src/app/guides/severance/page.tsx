@@ -1,4 +1,5 @@
 import Link from "next/link";
+import WorkedExamples from "@/components/calculators/WorkedExamples";
 import GuideShell, { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildGuideMetadata } from "@/data/guides";
 
@@ -130,6 +131,12 @@ export default function SeveranceGuide() {
           를 참고하세요.
         </p>
       </Sec>
+      <WorkedExamples
+        id="guide:severance"
+        inline
+        heading="근속별로 퇴직금이 얼마인가"
+        lead="같은 월급이라도 재직일수에 따라 금액이 갈립니다."
+      />
     </GuideShell>
   );
 }

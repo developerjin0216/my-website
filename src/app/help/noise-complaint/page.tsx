@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
 
@@ -7,6 +8,7 @@ export const metadata = buildHelpMetadata("noise-complaint");
 export default function NoiseComplaintPage() {
   return (
     <HelpShell id="noise-complaint">
+      <Drill topic="noise-complaint" />
       <Sec title="1분 요약 — 순서가 중요합니다">
         <p>1. <strong className="text-[#e8e8f0]">윗집에 직접 올라가지 마세요</strong> — 반복적인 초인종·문 두드리기·항의 방문은 스토킹처벌법으로 처벌될 수 있습니다. 피해자가 피고인이 된 판례가 실제로 있습니다.</p>
         <p>2. <strong className="text-[#e8e8f0]">관리사무소(경비실)에 중재 요청</strong> — 관리주체는 법에 따라 소음 세대에 중단을 권고할 수 있고, 상대는 협조 의무가 있습니다.</p>

@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import DecisionFlow from "@/components/help/DecisionFlow";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
@@ -8,6 +9,7 @@ export const metadata = buildHelpMetadata("lost-card");
 export default function LostCardPage() {
   return (
     <HelpShell id="lost-card">
+      <Drill topic="lost-card" />
       <DecisionFlow
         question="어떤 상황인가요?"
         branches={[

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import WorkedExamples from "@/components/calculators/WorkedExamples";
 import GuideShell, { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildGuideMetadata } from "@/data/guides";
 
@@ -99,6 +100,12 @@ export default function ElectricityProgressiveGuide() {
           에서 저압/고압을 선택해 비교해보세요.
         </p>
       </Sec>
+      <WorkedExamples
+        id="guide:electricity-progressive"
+        inline
+        heading="같은 사용량, 다른 고지서"
+        lead="구간을 넘는 순간 요금이 어떻게 뜨는지, 실제 kWh로 확인해 봅니다."
+      />
     </GuideShell>
   );
 }

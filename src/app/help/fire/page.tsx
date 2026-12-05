@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import DecisionFlow from "@/components/help/DecisionFlow";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
@@ -16,6 +17,7 @@ export const metadata = buildHelpMetadata("fire");
 export default function FirePage() {
   return (
     <HelpShell id="fire">
+      <Drill topic="fire" />
       <DecisionFlow
         question="지금 어떤 상황인가요?"
         branches={[

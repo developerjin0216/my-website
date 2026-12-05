@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
 import { CALC_URL } from "@/lib/site";
@@ -8,6 +9,7 @@ export const metadata = buildHelpMetadata("unpaid-wages");
 export default function UnpaidWagesPage() {
   return (
     <HelpShell id="unpaid-wages">
+      <Drill topic="unpaid-wages" />
       <Sec title="1분 요약 — 월급이 안 들어왔다면">
         <p>1. <strong className="text-[#e8e8f0]">증거부터 확보</strong> — 카톡·문자, 통장 입금내역, 출퇴근 기록. 근로계약서가 없어도 신고할 수 있으니, 사업주가 지우기 전에 캡처하세요.</p>
         <p>2. <strong className="text-[#e8e8f0]">노동포털(labor.moel.go.kr)에서 온라인 진정 접수</strong> — 24시간 접수. 방문한다면 내 집이 아니라 &ldquo;회사 소재지&rdquo; 관할 노동청입니다.</p>

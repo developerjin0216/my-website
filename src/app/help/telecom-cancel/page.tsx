@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import DecisionFlow from "@/components/help/DecisionFlow";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
@@ -8,6 +9,7 @@ export const metadata = buildHelpMetadata("telecom-cancel");
 export default function TelecomCancelPage() {
   return (
     <HelpShell id="telecom-cancel">
+      <Drill topic="telecom-cancel" />
       <Sec title="위약금의 정체 — 내가 받은 할인 돌려주기">
         <p>
           해지 위약금은 벌금이 아니라{" "}

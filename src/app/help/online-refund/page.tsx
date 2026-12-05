@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import DecisionFlow from "@/components/help/DecisionFlow";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
@@ -8,6 +9,7 @@ export const metadata = buildHelpMetadata("online-refund");
 export default function OnlineRefundPage() {
   return (
     <HelpShell id="online-refund">
+      <Drill topic="online-refund" />
       <Sec title="법이 보장하는 7일 — 단순변심도 됩니다">
         <p>
           온라인·전화로 산 상품은 <strong className="text-[#e8e8f0]">받은 날부터

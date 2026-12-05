@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import DecisionFlow from "@/components/help/DecisionFlow";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
@@ -8,6 +9,7 @@ export const metadata = buildHelpMetadata("rental-repair");
 export default function RentalRepairPage() {
   return (
     <HelpShell id="rental-repair">
+      <Drill topic="rental-repair" />
       <Sec title="기준은 하나 — 그것 없이 살 수 있는가">
         <p>
           민법 제623조는 <strong className="text-[#e8e8f0]">집을 사용할 수 있는

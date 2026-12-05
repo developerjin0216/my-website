@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import DecisionFlow from "@/components/help/DecisionFlow";
 import CoupangProducts from "@/components/CoupangProducts";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
@@ -9,6 +10,7 @@ export const metadata = buildHelpMetadata("supplement-guide");
 export default function SupplementGuidePage() {
   return (
     <HelpShell id="supplement-guide">
+      <Drill topic="supplement-guide" />
       <Sec title="시간대별 복용표 — 이대로만 나눠도 절반은 성공">
         <GuideTable
           headers={["시간", "잘 맞는 성분", "이유"]}

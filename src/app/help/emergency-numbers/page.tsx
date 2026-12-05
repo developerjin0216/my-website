@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
 
@@ -7,6 +8,7 @@ export const metadata = buildHelpMetadata("emergency-numbers");
 export default function EmergencyNumbersPage() {
   return (
     <HelpShell id="emergency-numbers">
+      <Drill topic="emergency-numbers" />
       <Sec title="생명·안전 (24시간)">
         <GuideTable
           headers={["번호", "언제 거나요"]}

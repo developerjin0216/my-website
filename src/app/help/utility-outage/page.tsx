@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
 import { CALC_URL } from "@/lib/site";
@@ -9,6 +10,7 @@ export const metadata = buildHelpMetadata("utility-outage");
 export default function UtilityOutagePage() {
   return (
     <HelpShell id="utility-outage">
+      <Drill topic="utility-outage" />
       <Sec title="⚡ 정전됐을 때">
         <p>1. <strong className="text-[#e8e8f0]">우리 집만인지 확인</strong> — 현관 밖·옆집 불이 켜져 있으면 우리 집 차단기(두꺼비집) 문제입니다. 내려간 차단기를 올려보고, 계속 떨어지면 특정 가전의 누전이니 하나씩 뽑아 확인하세요.</p>
         <p>2. <strong className="text-[#e8e8f0]">동네 전체 정전이면 한전 123</strong> — 복구 예정 시간을 안내받을 수 있습니다. 아파트는 관리사무소부터 (단지 내 설비 문제인 경우가 많습니다).</p>
