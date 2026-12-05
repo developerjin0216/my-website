@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import DecisionFlow from "@/components/help/DecisionFlow";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
@@ -9,6 +10,7 @@ export const metadata = buildHelpMetadata("jeonse-check");
 export default function JeonseCheckPage() {
   return (
     <HelpShell id="jeonse-check">
+      <Drill topic="jeonse-check" />
       <DecisionFlow
         question="지금 어느 단계인가요?"
         branches={[

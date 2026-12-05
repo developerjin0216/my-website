@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import DecisionFlow from "@/components/help/DecisionFlow";
 import CoupangProducts from "@/components/CoupangProducts";
 import TossProducts from "@/components/TossProducts";
@@ -15,6 +16,7 @@ export const metadata = buildHelpMetadata("chuseok-gift");
 export default function ChuseokGiftPage() {
   return (
     <HelpShell id="chuseok-gift">
+      <Drill topic="chuseok-gift" />
       <Sec title="⏰ 지금 몇 주 전인지부터 — 배송 마감 타임라인">
         <GuideTable
           headers={["시점 (설 2/7 기준)", "할 일"]}

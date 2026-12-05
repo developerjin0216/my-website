@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
 
@@ -7,6 +8,7 @@ export const metadata = buildHelpMetadata("missing-person");
 export default function MissingPersonPage() {
   return (
     <HelpShell id="missing-person">
+      <Drill topic="missing-person" />
       <Sec title="1분 요약 — 기다리지 말고 바로 신고">
         <p>1. <strong className="text-[#e8e8f0]">지금 즉시 182</strong>(경찰청 실종신고, 24시간) — &ldquo;시간이 지나야 신고할 수 있다&rdquo;는 건 <strong className="text-[#e8e8f0]">틀린 상식</strong>입니다. 대기 요건이 없고 경찰서에 갈 필요도 없습니다. 납치 등 범죄 정황이 보이면 112가 우선입니다.</p>
         <p>2. 통화하며 준비: <strong className="text-[#e8e8f0]">최근 사진, 오늘 옷차림, 마지막 목격 장소·시각</strong>, (치매 어르신이면) 지병·자주 가던 곳.</p>

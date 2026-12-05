@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
 
@@ -18,6 +19,7 @@ export const metadata = buildHelpMetadata("emergency-kit");
 export default function EmergencyKitPage() {
   return (
     <HelpShell id="emergency-kit">
+      <Drill topic="emergency-kit" />
       <Sec title="왜 미리인가 — 급할 때는 못 삽니다">
         <p>
           정전이 나면 동네 편의점 손전등과 건전지가 먼저 빠지고, 한파 예보가 뜨면 핫팩과

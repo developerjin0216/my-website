@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import DecisionFlow from "@/components/help/DecisionFlow";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
@@ -9,6 +10,7 @@ export const metadata = buildHelpMetadata("privacy-leak");
 export default function PrivacyLeakPage() {
   return (
     <HelpShell id="privacy-leak">
+      <Drill topic="privacy-leak" />
       <DecisionFlow
         question="어떤 정보가 유출됐나요?"
         branches={[

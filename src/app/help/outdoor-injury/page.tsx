@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
 
@@ -7,6 +8,7 @@ export const metadata = buildHelpMetadata("outdoor-injury");
 export default function OutdoorInjuryPage() {
   return (
     <HelpShell id="outdoor-injury">
+      <Drill topic="outdoor-injury" />
       <Sec title="1분 요약">
         <p>1. <strong className="text-[#e8e8f0]">벌 쏘임</strong> — 침이 보이면 카드로 긁어 빼고 냉찜질. 호흡곤란·어지럼·전신 두드러기가 시작되면 아나필락시스 — <strong className="text-[#e8e8f0]">즉시 119</strong>.</p>
         <p>2. <strong className="text-[#e8e8f0]">뱀 물림</strong> — 입으로 빨기·칼로 째기·꽉 묶기 전부 금지. 물린 부위를 심장보다 낮게, 움직임 최소화, 즉시 119로 병원 이송.</p>

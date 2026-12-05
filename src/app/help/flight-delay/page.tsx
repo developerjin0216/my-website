@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import DecisionFlow from "@/components/help/DecisionFlow";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
@@ -9,6 +10,7 @@ export const metadata = buildHelpMetadata("flight-delay");
 export default function FlightDelayPage() {
   return (
     <HelpShell id="flight-delay">
+      <Drill topic="flight-delay" />
       <Sec title="배상 기준표 (소비자분쟁해결기준)">
         <GuideTable
           headers={["국제선 지연", "배상 (구간 운임 기준)"]}

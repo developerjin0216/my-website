@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
 
@@ -26,6 +27,7 @@ const CHECKED = "2026-11-03";
 export default function ReportRewardsPage() {
   return (
     <HelpShell id="report-rewards">
+      <Drill topic="report-rewards" />
       <Sec title="먼저 — 포상금이 없는 흔한 신고">
         <p>
           &ldquo;신고하면 돈 준다&rdquo;는 말이 가장 많이 붙는 신고 셋은 정작 포상금이 없습니다.

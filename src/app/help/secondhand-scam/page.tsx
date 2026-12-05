@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import DecisionFlow from "@/components/help/DecisionFlow";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
@@ -8,6 +9,7 @@ export const metadata = buildHelpMetadata("secondhand-scam");
 export default function SecondhandScamPage() {
   return (
     <HelpShell id="secondhand-scam">
+      <Drill topic="secondhand-scam" />
       <DecisionFlow
         question="지금 어떤 단계인가요?"
         branches={[

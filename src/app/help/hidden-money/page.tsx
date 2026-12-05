@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import DecisionFlow from "@/components/help/DecisionFlow";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
@@ -8,6 +9,7 @@ export const metadata = buildHelpMetadata("hidden-money");
 export default function HiddenMoneyPage() {
   return (
     <HelpShell id="hidden-money">
+      <Drill topic="hidden-money" />
       <Sec title="5분 조회 코스 — 이 순서대로만">
         <GuideTable
           headers={["무엇", "어디서 (전부 무료·공식)"]}

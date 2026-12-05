@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HelpShell from "@/components/help/HelpShell";
+import Drill from "@/components/help/Drill";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
 import { CALC_URL } from "@/lib/site";
@@ -9,6 +10,7 @@ export const metadata = buildHelpMetadata("moving-checklist");
 export default function MovingChecklistPage() {
   return (
     <HelpShell id="moving-checklist">
+      <Drill topic="moving-checklist" />
       <Sec title="1분 요약 — 이것만은 놓치지 마세요">
         <p>1. <strong className="text-[#e8e8f0]">2주 전까지 예약 3종</strong> — 이사업체(허가업체인지 조회!), 인터넷·TV 이전, 도시가스 철거. 예약이 늦으면 이사 날짜에 맞출 수 없습니다.</p>
         <p>2. <strong className="text-[#e8e8f0]">당일, 세입자는 장기수선충당금 돌려받기</strong> — 아파트·오피스텔 세입자가 놓치는 대표적인 돈입니다. 관리사무소에서 납부확인서를 떼서 집주인에게 청구하세요.</p>

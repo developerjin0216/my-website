@@ -1,4 +1,5 @@
 import Link from "next/link";
+import WorkedExamples from "@/components/calculators/WorkedExamples";
 import GuideShell, { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildGuideMetadata } from "@/data/guides";
 
@@ -116,6 +117,12 @@ export default function UnemploymentBenefitsGuide() {
           를 나란히 놓고 보면 바로 드러납니다.
         </p>
       </Sec>
+      <WorkedExamples
+        id="guide:unemployment-benefits"
+        inline
+        heading="내 조건이면 얼마를 받나"
+        lead="가입 기간과 나이만 다르게 넣어도 받는 날수가 달라집니다."
+      />
     </GuideShell>
   );
 }
