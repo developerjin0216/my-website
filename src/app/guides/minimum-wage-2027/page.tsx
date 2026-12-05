@@ -1,5 +1,6 @@
 import Link from "next/link";
 import GuideShell, { Sec, GuideTable } from "@/components/guides/GuideShell";
+import WorkedExamples from "@/components/calculators/WorkedExamples";
 import { buildGuideMetadata } from "@/data/guides";
 import {
   MIN_WAGE_2026,
@@ -93,6 +94,13 @@ export default function MinimumWage2027Guide() {
           상담센터(1350)에 확인하는 것이 정확합니다.
         </p>
       </Sec>
+
+      <WorkedExamples
+        id="guide:minimum-wage-2027"
+        inline
+        heading="2027년 최저임금, 세 사람의 달라지는 월급"
+        lead="같은 시급이라도 근무시간과 계약 형태에 따라 확인할 것이 달라집니다. 숫자는 이 글의 2027년 최저임금(10,700원)으로 계산했습니다."
+      />
     </GuideShell>
   );
 }

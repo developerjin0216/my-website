@@ -81,26 +81,36 @@ function ExampleCard({
   );
 }
 
-export default function WorkedExamples({ id }: { id: string }) {
+export default function WorkedExamples({
+  id,
+  heading = "같은 계산기, 조건만 바꾼 세 가지",
+  lead = "위 계산기에 그대로 넣어 볼 수 있는 조건입니다. 숫자는 이 페이지와 같은 식으로 계산했고, 결과가 왜 그렇게 나오는지 단계로 풀어 두었습니다.",
+  inline = false,
+}: {
+  id: string;
+  heading?: string;
+  lead?: string;
+  /** 가이드 본문처럼 이미 좌우 여백이 있는 곳에 넣을 때 — 바깥 px·pb 를 빼고 카드만 그립니다 */
+  inline?: boolean;
+}) {
   const examples = workedExamples[id];
   if (!examples || examples.length === 0) return null;
 
-  return (
-    <section className="px-5 pb-4">
-      <div className="bg-card rounded-2xl p-5">
-        <h2 className="text-base font-bold mb-1 text-accent">
-          같은 계산기, 조건만 바꾼 세 가지
-        </h2>
-        <p className="text-xs text-[#606070] leading-relaxed mb-4 break-keep">
-          위 계산기에 그대로 넣어 볼 수 있는 조건입니다. 숫자는 이 페이지와 같은
-          식으로 계산했고, 결과가 왜 그렇게 나오는지 단계로 풀어 두었습니다.
-        </p>
-        <div className="space-y-3">
-          {examples.map((ex, i) => (
-            <ExampleCard key={ex.tag} index={i + 1} {...ex} />
-          ))}
-        </div>
+  const body = (
+    <div className="bg-card rounded-2xl p-5">
+      <h2 className="text-base font-bold mb-1 text-accent">{heading}</h2>
+      <p className="text-xs text-[#606070] leading-relaxed mb-4 break-keep">
+        {lead}
+      </p>
+      <div className="space-y-3">
+        {examples.map((ex, i) => (
+          <ExampleCard key={ex.tag} index={i + 1} {...ex} />
+        ))}
       </div>
-    </section>
+    </div>
   );
+
+  if (inline) return body;
+
+  return <section className="px-5 pb-4">{body}</section>;
 }
