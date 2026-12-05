@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AdBanner from "@/components/AdBanner";
+import AdFitBanner from "@/components/AdFitBanner";
 import CoupangBanner from "@/components/CoupangBanner";
 import RelatedCards, { helpItems } from "@/components/RelatedCards";
 import { helpIdsForCalc } from "@/lib/crossLinks";
@@ -123,6 +124,8 @@ export default function CalcShell({
       <div className="px-5 pb-2">
         <CoupangBanner className="mb-3" />
         <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+        {/* 카카오 애드핏 — 매체 심사를 위해 실제 광고 요청이 필요합니다(components/AdFitBanner.tsx). */}
+        <AdFitBanner className="mt-3" />
       </div>
 
       {/* SEO 콘텐츠 — 서버 렌더링, 크롤러가 읽을 수 있음 */}

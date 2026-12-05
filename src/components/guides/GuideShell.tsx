@@ -1,6 +1,7 @@
 import { Children, isValidElement } from "react";
 import Link from "next/link";
 import AdBanner from "@/components/AdBanner";
+import AdFitBanner from "@/components/AdFitBanner";
 import RelatedCards, { helpItems } from "@/components/RelatedCards";
 import { helpIdsForGuide } from "@/lib/crossLinks";
 import { authorship } from "@/lib/trust";
@@ -236,6 +237,8 @@ export default function GuideShell({
 
       <div className="px-5 pb-4">
         <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+        {/* 카카오 애드핏 — 매체 심사를 위해 실제 광고 요청이 필요합니다(components/AdFitBanner.tsx). */}
+        <AdFitBanner className="mt-3" />
       </div>
 
       {/* 공식 출처 — 법률·요율 글이라 근거 기관을 밝힙니다 (help·calculators 와 같은 블록) */}
