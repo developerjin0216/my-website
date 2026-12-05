@@ -1,6 +1,7 @@
 import { Children, isValidElement } from "react";
 import Link from "next/link";
 import AdBanner from "@/components/AdBanner";
+import AdFitBanner from "@/components/AdFitBanner";
 import { Sec, secSlug } from "@/components/guides/GuideShell";
 import { enGuides, getEnGuide, EN_SITE_NAME } from "@/data/guidesEn";
 import { ROOT_URL } from "@/lib/site";
@@ -118,6 +119,8 @@ export default function EnShell({
 
       <div className="my-6">
         <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+        {/* 카카오 애드핏 — 매체 심사를 위해 실제 광고 요청이 필요합니다(components/AdFitBanner.tsx). */}
+        <AdFitBanner className="mt-3" />
       </div>
 
       {/* FAQ */}

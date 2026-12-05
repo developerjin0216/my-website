@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AdBanner from "@/components/AdBanner";
+import AdFitBanner from "@/components/AdFitBanner";
 import CoupangBanner from "@/components/CoupangBanner";
 import CoupangGoldbox from "@/components/CoupangGoldbox";
 import { helpTopics, orderedHelpTopics, type HelpInfo } from "@/data/help";
@@ -288,6 +289,8 @@ export default function InfoHome() {
       {/* Ad */}
       <div className="px-5 pb-4">
         <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+        {/* 카카오 애드핏 — 매체 심사를 위해 실제 광고 요청이 필요합니다(components/AdFitBanner.tsx). */}
+        <AdFitBanner className="mt-3" />
         <CoupangGoldbox className="mt-3" placement="home" />
       </div>
 
