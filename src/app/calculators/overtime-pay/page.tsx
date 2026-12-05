@@ -10,16 +10,20 @@ import {
   ResultRow,
   Notice,
   ShareButton,
+  EmptyHint,
   useUrlState,
   won,
 } from "@/components/calculators/ui";
 
 function OvertimeCalc() {
-  const [payType, setPayType] = useUrlState("type", "hourly"); // hourly | monthly
-  const [pay, setPay] = useUrlState("pay", "");
-  const [otH, setOtH] = useUrlState("ot", ""); // 연장
-  const [nightH, setNightH] = useUrlState("night", ""); // 야간 (가산만)
-  const [holH, setHolH] = useUrlState("hol", ""); // 휴일
+  // 첫 화면에 결과가 보이도록 흔한 조건을 채워 둡니다 (loan 계산기 PR #7과 같은 방식).
+  // 월 통상임금 300만원·연장 10시간·5인 이상 = 아래 계산 예시와 같은 조건입니다.
+  // (예시는 통상시급을 14,354원으로 반올림해 215,310원, 계산기는 반올림 없이 215,311원)
+  const [payType, setPayType] = useUrlState("type", "monthly"); // hourly | monthly
+  const [pay, setPay] = useUrlState("pay", "3000000");
+  const [otH, setOtH] = useUrlState("ot", "10"); // 연장
+  const [nightH, setNightH] = useUrlState("night", "0"); // 야간 (가산만)
+  const [holH, setHolH] = useUrlState("hol", "0"); // 휴일
   const [small, setSmall] = useUrlState("small", "no"); // 5인 미만
 
   const payN = Number(pay || 0);
@@ -92,6 +96,14 @@ function OvertimeCalc() {
           />
         </Field>
       </Card>
+
+      {!valid && (
+        <EmptyHint>
+          {hourly <= 0
+            ? "급여를 입력하면 바로 결과가 나옵니다."
+            : "연장·야간·휴일 근로시간을 1시간 이상 입력하면 바로 결과가 나옵니다."}
+        </EmptyHint>
+      )}
 
       {valid && (
         <Card className="mt-4">

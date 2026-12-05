@@ -10,6 +10,7 @@ import {
   ResultRow,
   Notice,
   ShareButton,
+  EmptyHint,
   useUrlState,
   won,
 } from "@/components/calculators/ui";
@@ -23,9 +24,11 @@ const PREPAY_MONTHS = [
 ] as const;
 
 function CarTaxCalc() {
+  // 첫 화면에 결과가 보이도록 흔한 조건을 채워 둡니다 (loan 계산기 PR #7과 같은 방식).
+  // 1,600cc · 5년차 = 사이트의 계산 예시(연 247,520원)와 같은 값입니다.
   const [fuel, setFuel] = useUrlState("fuel", "ice"); // ice | ev
-  const [cc, setCc] = useUrlState("cc", "");
-  const [age, setAge] = useUrlState("age", "1");
+  const [cc, setCc] = useUrlState("cc", "1600");
+  const [age, setAge] = useUrlState("age", "5");
   const [payMonth, setPayMonth] = useUrlState("m", "1");
   const [prepayRate, setPrepayRate] = useUrlState("r", "3");
 
@@ -101,6 +104,10 @@ function CarTaxCalc() {
           />
         </Field>
       </Card>
+
+      {!valid && (
+        <EmptyHint>배기량(cc)을 입력하면 연간 자동차세가 바로 나옵니다.</EmptyHint>
+      )}
 
       {valid && (
         <Card className="mt-4">
