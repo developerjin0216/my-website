@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HelpShell from "@/components/help/HelpShell";
+import Playbook from "@/components/help/Playbook";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
 
@@ -49,6 +50,8 @@ export default function FrozenPipesPage() {
           15일부터 이듬해 3월 15일까지 동파대책 상황실을 운영합니다.
         </p>
       </Sec>
+
+      <Playbook topic="frozen-pipes" />
 
       <Sec title="💸 계량기 교체 비용은 누가 내나 (서울 기준)">
         <p>

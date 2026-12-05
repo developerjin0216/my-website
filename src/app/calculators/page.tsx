@@ -1,6 +1,7 @@
 import Link from "next/link";
 import AdBanner from "@/components/AdBanner";
 import CoupangGoldbox from "@/components/CoupangGoldbox";
+import SiteNav from "@/components/SiteNav";
 import { calculators, calcGroups, CALC_COUNT } from "@/data/calculators";
 import { guides } from "@/data/guides";
 import { RATE_BASED } from "@/lib/trust";
@@ -51,15 +52,23 @@ export default function CalculatorsPage() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      <SiteNav />
+
       <header className="bg-header px-5 py-6">
         {/* 분리 시절에는 이 자리에 "퀴즈 →" 링크가 있었습니다. 퀴즈는 2026-11-17 삭제(410)되어
             갈 곳이 없으므로, 어느 모드에서든 홈으로 돌아갑니다. */}
-        <Link href="/" className="text-sm text-[#a0a0b0] hover:text-accent">
-          ← {BRAND} 홈
-        </Link>
+        <nav aria-label="현재 위치" className="text-xs text-[#707080]">
+          <Link href="/" className="hover:text-accent">
+            {BRAND} 홈
+          </Link>
+          <span aria-hidden="true" className="mx-1.5">
+            ›
+          </span>
+          <span className="text-[#a0a0b0]">생활 계산기</span>
+        </nav>
         <h1 className="text-3xl font-bold text-accent mt-2">생활 계산기 모음</h1>
         <p className="text-sm text-[#a0a0b0] mt-1">
-          월급부터 전기요금까지, 일상에 필요한 계산기를 무료로 이용하세요
+          월급·퇴직금·대출·전기요금까지 {CALC_COUNT}종 — 회원가입 없이 바로 계산합니다
         </p>
       </header>
 
@@ -68,35 +77,42 @@ export default function CalculatorsPage() {
         <CoupangGoldbox className="mt-3" placement="calculators" />
       </div>
 
-      {/* 계산기 그리드 — 서버 렌더링 */}
+      {/* 계산기 그리드 — 서버 렌더링. 묶음마다 개수를 붙여 목록이 얼마나
+          남았는지 보이게 정리했습니다(링크만 늘어놓으면 끝이 안 보입니다). */}
       <div className="px-5 pb-4 flex-1">
-        {calcGroups.map((group) => (
-          <section key={group} className="mb-6">
-            <h2 className="text-lg font-bold mb-3">{group}</h2>
-            <div className="grid grid-cols-2 gap-3">
-              {calculators
-                .filter((c) => c.group === group)
-                .map((calc) => (
+        {calcGroups.map((group) => {
+          const items = calculators.filter((c) => c.group === group);
+          return (
+            <section key={group} className="mb-7">
+              <div className="flex items-baseline justify-between mb-3">
+                <h2 className="text-lg font-bold">{group}</h2>
+                <span className="text-[11px] text-[#606070]">{items.length}종</span>
+              </div>
+              <div className="card-grid">
+                {items.map((calc) => (
                   <Link
                     key={calc.id}
                     href={`/calculators/${calc.id}`}
-                    className="bg-card rounded-2xl p-4 transition-transform active:scale-[0.97] hover:brightness-110"
+                    className="flex gap-3 bg-card rounded-2xl p-4 transition-transform active:scale-[0.97] hover:brightness-110"
                   >
                     <div
-                      className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-3"
+                      className="w-11 h-11 shrink-0 rounded-xl flex items-center justify-center text-xl"
                       style={{ backgroundColor: calc.color + "20" }}
                     >
                       {calc.icon}
                     </div>
-                    <p className="font-semibold text-sm">{calc.name}</p>
-                    <p className="text-xs text-[#a0a0b0] mt-1 leading-relaxed">
-                      {calc.card}
-                    </p>
+                    <div className="min-w-0">
+                      <p className="font-semibold text-sm">{calc.name}</p>
+                      <p className="text-xs text-[#a0a0b0] mt-1 leading-relaxed">
+                        {calc.card}
+                      </p>
+                    </div>
                   </Link>
                 ))}
-            </div>
-          </section>
-        ))}
+              </div>
+            </section>
+          );
+        })}
 
         {/* 요율 기준일 — 이 허브에서 "내 숫자가 최신인가"에 답하는 표.
             계산기 페이지마다 따로 보여주던 기준일을 한자리에 모았습니다.
@@ -133,7 +149,12 @@ export default function CalculatorsPage() {
 
         {/* 생활 가이드 — 정보성 콘텐츠 */}
         <section className="mb-6">
-          <h2 className="text-lg font-bold mb-3">생활 가이드</h2>
+          <div className="flex items-baseline justify-between mb-3">
+            <h2 className="text-lg font-bold">생활 가이드</h2>
+            <Link href="/guides" className="text-xs text-[#a0a0b0] hover:text-accent">
+              가이드 전체 →
+            </Link>
+          </div>
           <div className="card-grid">
             {guides.map((g) => (
               <Link

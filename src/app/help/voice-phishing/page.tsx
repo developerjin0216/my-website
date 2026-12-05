@@ -1,4 +1,5 @@
 import HelpShell from "@/components/help/HelpShell";
+import Playbook from "@/components/help/Playbook";
 import DecisionFlow from "@/components/help/DecisionFlow";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
@@ -48,6 +49,8 @@ export default function VoicePhishingPage() {
           },
         ]}
       />
+
+      <Playbook topic="voice-phishing" />
 
       <Sec title="돈을 보냈다면 — 지금 1분이 환급을 가릅니다">
         <p>1. <strong className="text-[#e8e8f0]">즉시 112에 전화</strong> — &ldquo;보이스피싱 지급정지 요청&rdquo;이라고 말하세요. 경찰이 사기 계좌의 지급정지를 연계 처리해줍니다. 내 돈이 인출되기 전에 묶는 것이 최우선입니다.</p>

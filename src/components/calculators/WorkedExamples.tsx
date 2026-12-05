@@ -1,0 +1,106 @@
+import { workedExamples } from "@/data/workedExamples";
+
+// 계산기 페이지의 "실전 계산 예시" 블록 (서버 컴포넌트).
+//
+// 계산 결과를 한 번 보여주고 끝내는 대신, 조건이 다른 세 사람을 세워 두고
+// 숫자를 따라가게 합니다. 상황 → 입력값 → 계산 단계 → 결론 순서라, 결과를
+// 어떻게 읽어야 하는지가 남습니다.
+function ExampleCard({
+  index,
+  tag,
+  situation,
+  given,
+  steps,
+  answer,
+  point,
+}: {
+  index: number;
+  tag: string;
+  situation: string;
+  given: { label: string; value: string }[];
+  steps: { label: string; value: string }[];
+  answer: string;
+  point?: string;
+}) {
+  return (
+    <article className="rounded-2xl border border-[#2a3a5a] bg-[#16213e]/60 p-4">
+      <div className="flex items-start gap-2.5">
+        <span
+          aria-hidden="true"
+          className="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-accent/15 text-accent text-xs font-bold flex items-center justify-center"
+        >
+          {index}
+        </span>
+        <h3 className="text-sm font-bold text-[#e8e8f0] leading-snug break-keep">
+          {tag}
+        </h3>
+      </div>
+
+      <p className="text-sm text-[#a0a0b0] leading-relaxed mt-2.5 break-keep">
+        {situation}
+      </p>
+
+      <div className="flex flex-wrap gap-1.5 mt-3">
+        {given.map((g) => (
+          <span
+            key={g.label}
+            className="inline-flex items-baseline gap-1 rounded-lg bg-[#1e2a45] px-2 py-1 text-[11px] text-[#a0a0b0]"
+          >
+            <span className="text-[#707080]">{g.label}</span>
+            <span className="text-[#e8e8f0] font-semibold">{g.value}</span>
+          </span>
+        ))}
+      </div>
+
+      <dl className="mt-3 rounded-xl bg-[#12121f]/60 px-3 py-2">
+        {steps.map((s, i) => (
+          <div
+            key={s.label}
+            className={`flex items-baseline justify-between gap-3 py-1.5 text-[13px] ${
+              i > 0 ? "border-t border-[#2a3a5a]/40" : ""
+            }`}
+          >
+            <dt className="text-[#8a90a0] break-keep">{s.label}</dt>
+            <dd className="shrink-0 text-right font-semibold text-[#e8e8f0] tabular-nums">
+              {s.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <p className="text-sm font-semibold text-accent leading-relaxed mt-3 break-keep">
+        → {answer}
+      </p>
+
+      {point && (
+        <p className="text-xs text-[#8a90a0] leading-relaxed mt-2 break-keep">
+          <span aria-hidden="true">💡</span> {point}
+        </p>
+      )}
+    </article>
+  );
+}
+
+export default function WorkedExamples({ id }: { id: string }) {
+  const examples = workedExamples[id];
+  if (!examples || examples.length === 0) return null;
+
+  return (
+    <section className="px-5 pb-4">
+      <div className="bg-card rounded-2xl p-5">
+        <h2 className="text-base font-bold mb-1 text-accent">
+          같은 계산기, 조건만 바꾼 세 가지
+        </h2>
+        <p className="text-xs text-[#606070] leading-relaxed mb-4 break-keep">
+          위 계산기에 그대로 넣어 볼 수 있는 조건입니다. 숫자는 이 페이지와 같은
+          식으로 계산했고, 결과가 왜 그렇게 나오는지 단계로 풀어 두었습니다.
+        </p>
+        <div className="space-y-3">
+          {examples.map((ex, i) => (
+            <ExampleCard key={ex.tag} index={i + 1} {...ex} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

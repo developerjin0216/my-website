@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AdBanner from "@/components/AdBanner";
+import SiteNav from "@/components/SiteNav";
 import { guides } from "@/data/guides";
 import { getCalc } from "@/data/calculators";
 import { BRAND, CALC_URL } from "@/lib/site";
@@ -59,13 +60,18 @@ export const metadata: Metadata = {
 export default function GuidesPage() {
   return (
     <div className="flex flex-col min-h-screen page-shell">
+      <SiteNav />
+
       <header className="bg-header px-5 py-6">
-        <Link
-          href="/calculators"
-          className="text-sm text-[#a0a0b0] hover:text-accent"
-        >
-          ← 생활 계산기 모음
-        </Link>
+        <nav aria-label="현재 위치" className="text-xs text-[#707080]">
+          <Link href="/" className="hover:text-accent">
+            홈
+          </Link>
+          <span aria-hidden="true" className="mx-1.5">
+            ›
+          </span>
+          <span className="text-[#a0a0b0]">생활 가이드</span>
+        </nav>
         <h1 className="text-3xl font-bold text-accent mt-2">생활 가이드</h1>
         <p className="text-sm text-[#a0a0b0] mt-1">
           계산기 뒤에 숨은 제도와 요율, 알기 쉽게 풀었습니다
@@ -86,6 +92,30 @@ export default function GuidesPage() {
             숫자를 넣어보는 순서를 권합니다. 요율이 바뀌면 계산기와 글을 같은
             자료에서 함께 고치기 때문에, 두 곳의 숫자가 어긋나지 않습니다.
           </p>
+        </div>
+
+        {/* 상황에서 출발하는 입구 — 글 목록보다 먼저. 목록은 '무슨 글이 있나'를
+            묻는 사람에게만 쓸모가 있고, 대부분은 '내 상황'으로 들어옵니다. */}
+        <div className="bg-card rounded-2xl p-5">
+          <h2 className="text-base font-bold text-accent mb-3">
+            이런 상황이라면 이 글부터
+          </h2>
+          <div className="space-y-4">
+            {SITUATIONS.map((s) => (
+              <div key={s.href}>
+                <p className="text-sm font-semibold text-[#e8e8f0] break-keep">{s.when}</p>
+                <p className="text-xs text-[#a0a0b0] leading-relaxed mt-1 break-keep">
+                  {s.why}
+                </p>
+                <Link
+                  href={s.href}
+                  className="inline-block mt-1.5 text-xs text-accent hover:underline"
+                >
+                  {s.go} →
+                </Link>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="card-grid">
@@ -143,28 +173,6 @@ export default function GuidesPage() {
       </div>
 
       <section className="px-5 pb-6 space-y-3">
-        <div className="bg-card rounded-2xl p-5">
-          <h2 className="text-base font-bold text-accent mb-3">
-            이런 상황이라면 이 글부터
-          </h2>
-          <div className="space-y-4">
-            {SITUATIONS.map((s) => (
-              <div key={s.href}>
-                <p className="text-sm font-semibold text-[#e8e8f0]">{s.when}</p>
-                <p className="text-xs text-[#a0a0b0] leading-relaxed mt-1">
-                  {s.why}
-                </p>
-                <Link
-                  href={s.href}
-                  className="inline-block mt-1.5 text-xs text-accent hover:underline"
-                >
-                  {s.go} →
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-
         <div className="bg-card rounded-2xl p-5">
           <h2 className="text-base font-bold text-accent mb-3">
             숫자를 어떻게 관리하나

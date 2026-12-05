@@ -199,6 +199,9 @@ export const RATE_BASED: Record<string, string> = {
   aircon: REVIEWED.electricityRates,
   "car-tax": REVIEWED.calculators,
   "card-deduction": REVIEWED.cardDeduction,
+  // 전월세 전환율 법정 상한 — 2026-12-05 한국은행 기준금리 추이를 다시 확인했습니다.
+  //   2026.11.26 3.00% → 3.25% 인상 → 상한 3.25% + 2%p = 5.25%
+  "rent-conversion": "2026-12-05",
 };
 
 export function calcReviewedDate(id: string): string {

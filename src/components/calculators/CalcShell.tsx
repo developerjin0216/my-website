@@ -2,6 +2,8 @@ import Link from "next/link";
 import AdBanner from "@/components/AdBanner";
 import AdFitBanner from "@/components/AdFitBanner";
 import CoupangBanner from "@/components/CoupangBanner";
+import SiteNav from "@/components/SiteNav";
+import WorkedExamples from "@/components/calculators/WorkedExamples";
 import RelatedCards, { helpItems } from "@/components/RelatedCards";
 import { helpIdsForCalc } from "@/lib/crossLinks";
 import { getCalc } from "@/data/calculators";
@@ -102,13 +104,18 @@ export default function CalcShell({
         }}
       />
 
+      <SiteNav />
+
       <header className="bg-header px-5 py-5">
-        <Link
-          href="/calculators"
-          className="text-sm text-[#a0a0b0] hover:text-accent"
-        >
-          ← 생활 계산기 모음
-        </Link>
+        <nav aria-label="현재 위치" className="text-xs text-[#707080]">
+          <Link href="/calculators" className="hover:text-accent">
+            생활 계산기
+          </Link>
+          <span aria-hidden="true" className="mx-1.5">
+            ›
+          </span>
+          <span className="text-[#a0a0b0]">{calc.group}</span>
+        </nav>
         <h1 className="text-2xl font-bold text-accent mt-2">
           <span aria-hidden="true">{calc.icon}</span> {calc.name}
         </h1>
@@ -149,6 +156,9 @@ export default function CalcShell({
           </ul>
         </div>
       </section>
+
+      {/* 조건만 바꾼 계산 예시 — 결과 숫자를 어떻게 읽는지 남기는 자리 */}
+      <WorkedExamples id={id} />
 
       {/* 계산 예시 표 — 서버 렌더링 */}
       {calc.table && (

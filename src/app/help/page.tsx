@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AdBanner from "@/components/AdBanner";
+import SiteNav from "@/components/SiteNav";
 import { helpTopics, HELP_GROUPS } from "@/data/help";
 import { ROOT_URL, INFO_SITE_NAME } from "@/lib/site";
 import { authorship } from "@/lib/trust";
@@ -95,10 +96,18 @@ export default function HelpHubPage() {
         }}
       />
 
+      <SiteNav />
+
       <header className="bg-header px-5 py-6">
-        <Link href="/" className="text-sm text-[#a0a0b0] hover:text-accent">
-          ← 홈
-        </Link>
+        <nav aria-label="현재 위치" className="text-xs text-[#707080]">
+          <Link href="/" className="hover:text-accent">
+            홈
+          </Link>
+          <span aria-hidden="true" className="mx-1.5">
+            ›
+          </span>
+          <span className="text-[#a0a0b0]">급할 때 생활안내</span>
+        </nav>
         <h1 className="text-3xl font-bold text-accent mt-2">
           <span aria-hidden="true">🚨</span> 급할 때 생활안내
         </h1>
@@ -130,7 +139,10 @@ export default function HelpHubPage() {
 
         {HELP_GROUPS.map((g) => (
           <section key={g.title}>
-            <h2 className="text-lg font-bold mb-1">{g.title}</h2>
+            <div className="flex items-baseline justify-between mb-1">
+              <h2 className="text-lg font-bold">{g.title}</h2>
+              <span className="text-[11px] text-[#606070]">{g.ids.length}편</span>
+            </div>
             <p className="text-xs text-[#a0a0b0] leading-relaxed mb-3">{g.lead}</p>
             <div className="card-grid">
               {g.ids.map((id) => {
@@ -139,7 +151,7 @@ export default function HelpHubPage() {
                   <Link
                     key={id}
                     href={`/help/${id}`}
-                    className="block bg-card rounded-2xl p-4 transition-transform active:scale-[0.98] hover:brightness-110"
+                    className="block bg-card rounded-2xl p-4 border border-transparent transition-transform active:scale-[0.98] hover:border-[#2a3a5a] hover:brightness-110"
                   >
                     <p className="font-semibold text-sm text-[#e8e8f0]">
                       <span aria-hidden="true">{t.icon}</span> {t.title}
