@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AdBanner from "@/components/AdBanner";
 import AdFitBanner from "@/components/AdFitBanner";
-import CoupangBanner from "@/components/CoupangBanner";
 import CoupangGoldbox from "@/components/CoupangGoldbox";
 import SiteNav from "@/components/SiteNav";
 import { helpTopics, orderedHelpTopics, type HelpInfo } from "@/data/help";
@@ -402,10 +401,12 @@ export default function InfoHome() {
         </div>
       </section>
 
-      {/* Ad - bottom (제휴 배너는 콘텐츠 이후 최하단) */}
+      {/* Ad - bottom (제휴 배너는 콘텐츠 이후 최하단)
+          캐러셀 iframe(CoupangBanner)은 Access Denied 노출·클릭 미추적 때문에
+          골드박스 링크 카드로 교체했습니다. */}
       <div className="px-5 pb-6">
         <AdBanner slot="XXXXXXXXXX" format="horizontal" />
-        <CoupangBanner className="mt-4" />
+        <CoupangGoldbox className="mt-4" placement="home" />
       </div>
 
       {/* Footer */}

@@ -3,7 +3,7 @@ import { getTool } from "@/data/tools";
 import { TOOLS_URL, TOOLS_SITE_NAME, ROOT_URL, CONTACT_EMAIL } from "@/lib/site";
 import { authorship, REVIEWED } from "@/lib/trust";
 import AdBanner from "@/components/AdBanner";
-import CoupangBanner from "@/components/CoupangBanner";
+import CoupangGoldbox from "@/components/CoupangGoldbox";
 import CoupangProducts from "@/components/CoupangProducts";
 
 // 도구 페이지 공용 셸 — JSON-LD·가이드·FAQ·광고·푸터를 서버 렌더링하고
@@ -91,8 +91,9 @@ export default function ToolShell({
         {children}
 
         {/* 도구 사용 직후 — 노출·클릭 최적 지점 */}
-        {/* 맥락 상품(tool.gear)이 있으면 추적되는 상품 탭, 없으면 범용 캐러셀.
-            캐러셀은 쿠팡 iframe 이라 클릭이 잡히지 않아 어느 도구가 파는지 알 수 없습니다. */}
+        {/* 맥락 상품(tool.gear)이 있으면 추적되는 상품 탭, 없으면 골드박스 링크 카드.
+            쿠팡 iframe 캐러셀은 클릭이 잡히지 않고, Akamai 가 막은 네트워크에서는
+            "Access Denied" 박스가 그대로 노출돼서 걷어냈습니다. */}
         {tool.gear && tool.gear.length > 0 ? (
           <CoupangProducts
             keywords={tool.gear.map((g) => g.keyword)}
@@ -102,7 +103,7 @@ export default function ToolShell({
             placement={`tool_gear_${tool.id}`}
           />
         ) : (
-          <CoupangBanner />
+          <CoupangGoldbox placement={`tool_nogear_${tool.id}`} />
         )}
 
         <AdBanner slot="XXXXXXXXXX" format="rectangle" />

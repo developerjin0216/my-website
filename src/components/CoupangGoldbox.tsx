@@ -153,7 +153,7 @@ export default function CoupangGoldbox({
 
   useEffect(() => {
     if (CAMPAIGNS.length === 0) return;
-    // 동기 setState 캐스케이드 방지를 위해 태스크로 지연 (CoupangBanner 와 같은 패턴)
+    // 동기 setState 캐스케이드 방지를 위해 태스크로 지연 (같은 패턴을 쓰는 컴포넌트가 있습니다)
     const t = setTimeout(() => setNow(Date.now()), 0);
     return () => clearTimeout(t);
   }, []);

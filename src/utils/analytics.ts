@@ -12,8 +12,9 @@ import { sendGAEvent } from "@next/third-parties/google";
 // placement·network를 맞춤 측정기준으로 등록해야 분해해서 볼 수 있습니다
 // (관리 → 맞춤 정의 → 맞춤 측정기준: 이벤트 매개변수 placement, network, label).
 //
-// 쿠팡 캐러셀 배너(CoupangBanner)는 쿠팡이 iframe으로 렌더하므로 클릭을 감지할
-// 수 없습니다 — 추적 대상에서 제외됩니다.
+// 쿠팡이 iframe 으로 그리는 캐러셀 위젯은 클릭을 감지할 수 없어 추적 대상이
+// 아니었고, 2026-12 에 네이티브 링크 카드(CoupangGoldbox)로 모두 교체했습니다.
+// 지금 제휴 블록은 전부 <a> 라 placement 별로 클릭이 집혀집니다.
 
 export type AffiliateNetwork = "coupang" | "toss";
 

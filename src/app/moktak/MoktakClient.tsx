@@ -170,7 +170,7 @@ export default function MoktakClient() {
   const [muted, setMuted] = useState(false);
 
   useEffect(() => {
-    // 저장된 타수 복원 — 동기 setState 캐스케이드 방지를 위해 태스크로 지연 (CoupangBanner 와 같은 패턴)
+    // 저장된 타수 복원 — 동기 setState 캐스케이드 방지를 위해 태스크로 지연
     const t = setTimeout(() => {
       try {
         const saved = Number(localStorage.getItem(STORAGE_KEY) ?? "0");
