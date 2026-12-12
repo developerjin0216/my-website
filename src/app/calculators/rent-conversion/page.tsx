@@ -10,6 +10,7 @@ import {
   ResultRow,
   Notice,
   ShareButton,
+  EmptyHint,
   useUrlState,
   won,
 } from "@/components/calculators/ui";
@@ -22,9 +23,12 @@ import {
 function RentConversionCalc() {
   // URL 쿼리와 동기화 — 계산 결과를 링크로 공유 가능
   const [direction, setDirection] = useUrlState("dir", "toMonthly");
-  const [jeonse, setJeonse] = useUrlState("jeonse", ""); // 전세금 (전세→월세)
-  const [deposit, setDeposit] = useUrlState("deposit", ""); // 월세 보증금
-  const [monthlyRent, setMonthlyRent] = useUrlState("rent", ""); // 월세 (월세→전세)
+  // 입력칸을 비워 두면 결과 영역이 없어 "계산이 안 된다"고 보이던 문제를 loan
+  // 계산기(PR #7)와 같은 방식으로 고쳤습니다 — 흔한 조건(3억 전세·보증금 5천·
+  // 월 110만, 계산 예시 표와 같은 값)을 처음부터 채워 두고, 비우면 안내합니다.
+  const [jeonse, setJeonse] = useUrlState("jeonse", "300000000"); // 전세금 (전세→월세)
+  const [deposit, setDeposit] = useUrlState("deposit", "50000000"); // 월세 보증금
+  const [monthlyRent, setMonthlyRent] = useUrlState("rent", "1100000"); // 월세 (월세→전세)
   const [convRate, setConvRate] = useUrlState(
     "cr",
     String(LEGAL_CONVERSION_CAP)
@@ -45,6 +49,17 @@ function RentConversionCalc() {
   const valid = toMonthly
     ? jeonseN > 0 && depositN >= 0 && jeonseN > depositN && rateN > 0
     : depositN >= 0 && rentN > 0 && rateN > 0;
+
+  // 사용자가 지운 칸을 짚어 줍니다 — 결과 카드 대신 이 안내가 보입니다.
+  const missing: string[] = [];
+  if (toMonthly) {
+    if (jeonse === "") missing.push("현재 전세보증금");
+  } else if (monthlyRent === "") {
+    missing.push("월세 금액");
+  }
+  if (convRate === "") missing.push("전환율");
+  // 전세금보다 보증금이 크면 전환할 차액 자체가 없습니다 (계산 결과 0원이 아니라 안내)
+  const noGap = toMonthly && jeonseN > 0 && jeonseN <= depositN;
 
   const overCap = rateN * 100 > LEGAL_CONVERSION_CAP;
 
@@ -113,6 +128,16 @@ function RentConversionCalc() {
           />
         </Field>
       </Card>
+
+      {!valid && (
+        <EmptyHint>
+          {missing.length > 0
+            ? `${missing.join(" · ")}을 입력하면 바로 결과가 나옵니다.`
+            : noGap
+              ? "전환 후 보증금이 현재 전세보증금보다 커서 월세로 바꿀 차액이 없습니다."
+              : "전세금을 1원 이상 입력하고 전환율을 0보다 크게 넣으면 결과가 나옵니다."}
+        </EmptyHint>
+      )}
 
       {valid && (
         <Card className="mt-4">

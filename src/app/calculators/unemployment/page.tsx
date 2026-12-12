@@ -10,6 +10,7 @@ import {
   ResultRow,
   Notice,
   ShareButton,
+  EmptyHint,
   useUrlState,
   won,
   inputCls,
@@ -27,9 +28,11 @@ const BENEFIT_DAYS: { label: string; under50: number; over50: number }[] = [
 
 function UnemploymentCalc() {
   // URL 쿼리와 동기화 — 계산 결과를 링크로 공유 가능
+  // 첫 화면에 결과가 보이도록 흔한 조건을 채워 둡니다 (loan 계산기 PR #7과 같은 방식).
+  // 50세 미만·가입 1~3년·월평균 340만원 = 상·하한 사이(평균임금의 60%)가 적용되는 조건입니다.
   const [age, setAge] = useUrlState("age", "under50");
   const [period, setPeriod] = useUrlState("period", "1");
-  const [salary, setSalary] = useUrlState("salary", "");
+  const [salary, setSalary] = useUrlState("salary", "3400000");
 
   const salaryN = Number(salary || 0);
   const periodIdx = Math.min(
@@ -94,6 +97,12 @@ function UnemploymentCalc() {
           />
         </Field>
       </Card>
+
+      {!valid && (
+        <EmptyHint>
+          퇴직 전 3개월 월평균 급여를 입력하면 바로 예상 수령액이 나옵니다.
+        </EmptyHint>
+      )}
 
       {valid && (
         <Card className="mt-4">

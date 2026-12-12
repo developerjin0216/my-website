@@ -82,6 +82,18 @@ export function Card({
   return <div className={`bg-card rounded-2xl p-5 ${className}`}>{children}</div>;
 }
 
+// 입력이 비어 결과를 낼 수 없을 때 "무엇을 채우면 되는지" 알려주는 자리.
+// loan 계산기(PR #7)에서 결과 카드 대신 띄우던 안내와 같은 모양·톤을 전체 계산기에 맞춥니다.
+export function EmptyHint({ children }: { children: React.ReactNode }) {
+  return (
+    <Card className="mt-4">
+      <p className="text-sm text-[#a0a0b0] text-center py-1 leading-relaxed break-keep">
+        {children}
+      </p>
+    </Card>
+  );
+}
+
 export function Field({
   label,
   children,

@@ -10,6 +10,7 @@ import {
   ResultRow,
   Notice,
   ShareButton,
+  EmptyHint,
   useUrlState,
   won,
 } from "@/components/calculators/ui";
@@ -17,8 +18,10 @@ import { calcMonthlyDeductions } from "@/utils/salary";
 
 function SalaryCalc() {
   // URL 쿼리와 동기화 — 계산 결과를 링크로 공유 가능
+  // 첫 화면에 결과가 보이도록 흔한 조건을 채워 둡니다 (loan 계산기 PR #7과 같은 방식).
+  // 연봉 5,000만원·비과세 식대 20만원·1인 가구 = 계산 예시 표의 한 줄과 같은 조건입니다.
   const [mode, setMode] = useUrlState("mode", "annual");
-  const [amount, setAmount] = useUrlState("amount", "");
+  const [amount, setAmount] = useUrlState("amount", "50000000");
   const [sevMode, setSevMode] = useUrlState("sev", "separate");
   const [taxFree, setTaxFree] = useUrlState("taxfree", "200000");
   const [family, setFamily] = useUrlState("family", "1");
@@ -81,6 +84,12 @@ function SalaryCalc() {
           </Field>
         </div>
       </Card>
+
+      {!valid && (
+        <EmptyHint>
+          {mode === "annual" ? "연봉" : "월급"}을 입력하면 바로 결과가 나옵니다.
+        </EmptyHint>
+      )}
 
       {valid && (
         <Card className="mt-4">

@@ -10,6 +10,7 @@ import {
   ResultRow,
   Notice,
   ShareButton,
+  EmptyHint,
   useUrlState,
   won,
 } from "@/components/calculators/ui";
@@ -23,9 +24,11 @@ const TAX_OPTIONS = [
 
 function SavingsCalc() {
   // URL 쿼리와 동기화 — 계산 결과를 링크로 공유 가능
+  // 첫 화면에 결과가 보이도록 흔한 조건을 채워 둡니다 (loan 계산기 PR #7과 같은 방식).
+  // 월 50만원씩 12개월 · 연 3.5% = 계산 예시 표의 3.5% 줄과 같은 조건입니다.
   const [mode, setMode] = useUrlState("mode", "deposit"); // 적금 or 예금
-  const [amount, setAmount] = useUrlState("amount", "");
-  const [rate, setRate] = useUrlState("rate", "");
+  const [amount, setAmount] = useUrlState("amount", "500000");
+  const [rate, setRate] = useUrlState("rate", "3.5");
   const [months, setMonths] = useUrlState("months", "12");
   const [compound, setCompound] = useUrlState("compound", "simple");
   const [tax, setTax] = useUrlState("tax", "normal");
@@ -35,7 +38,13 @@ function SavingsCalc() {
   const r = Number(rate || 0) / 100;
   const n = Number(months || 0);
   const taxRate = TAX_OPTIONS.find((t) => t.value === tax)?.rate ?? 0.154;
-  const valid = amountN > 0 && r >= 0 && n > 0;
+  // 금리를 비우면 0% 상품처럼 보이므로, 빈 칸은 결과를 내지 않고 안내합니다.
+  const valid = amountN > 0 && rate !== "" && r >= 0 && n > 0;
+
+  const missing: string[] = [];
+  if (amountN <= 0) missing.push(isInstallment ? "월 납입액" : "예치 금액");
+  if (rate === "") missing.push("연 금리");
+  if (n <= 0) missing.push("기간");
 
   // 원금과 세전 이자
   let principal = 0;
@@ -118,6 +127,14 @@ function SavingsCalc() {
           />
         </Field>
       </Card>
+
+      {!valid && (
+        <EmptyHint>
+          {missing.length > 0
+            ? `${missing.join(" · ")} 항목을 입력하면 바로 만기 수령액이 나옵니다.`
+            : "납입액과 금리를 입력하면 만기 수령액이 계산됩니다."}
+        </EmptyHint>
+      )}
 
       {valid && (
         <Card className="mt-4">

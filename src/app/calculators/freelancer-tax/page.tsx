@@ -10,6 +10,7 @@ import {
   ResultRow,
   Notice,
   ShareButton,
+  EmptyHint,
   useUrlState,
   won,
 } from "@/components/calculators/ui";
@@ -17,8 +18,10 @@ import {
 const RATE = 0.033; // 소득세 3% + 지방소득세 0.3%
 
 function FreelancerCalc() {
+  // 첫 화면에 결과가 보이도록 흔한 조건을 채워 둡니다 (loan 계산기 PR #7과 같은 방식).
+  // 계약금액 300만원 = 사이트의 계산 예시(실수령 2,901,000원)와 같은 값입니다.
   const [dir, setDir] = useUrlState("dir", "forward"); // forward: 세전→실수령
-  const [amount, setAmount] = useUrlState("amount", "");
+  const [amount, setAmount] = useUrlState("amount", "3000000");
 
   const amountN = Number(amount || 0);
   const valid = amountN > 0;
@@ -58,6 +61,12 @@ function FreelancerCalc() {
           />
         </Field>
       </Card>
+
+      {!valid && (
+        <EmptyHint>
+          {isForward ? "계약 금액(세전)" : "실수령액"}을 입력하면 바로 계산됩니다.
+        </EmptyHint>
+      )}
 
       {valid && (
         <Card className="mt-4">
