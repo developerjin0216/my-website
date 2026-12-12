@@ -1,7 +1,7 @@
 import Link from "next/link";
 import AdBanner from "@/components/AdBanner";
 import AdFitBanner from "@/components/AdFitBanner";
-import CoupangBanner from "@/components/CoupangBanner";
+import CoupangGoldbox from "@/components/CoupangGoldbox";
 import SiteNav from "@/components/SiteNav";
 import WorkedExamples from "@/components/calculators/WorkedExamples";
 import RelatedCards, { helpItems } from "@/components/RelatedCards";
@@ -127,9 +127,13 @@ export default function CalcShell({
 
       <main className="px-5 py-5">{children}</main>
 
-      {/* 계산 결과 확인 직후 — 노출·클릭 최적 지점 */}
+      {/* 계산 결과 확인 직후 — 노출·클릭 최적 지점.
+          쿠팡 캐러셀 iframe 은 (1) Akamai 가 막은 클라이언트에서 "Access Denied"
+          에러 박스가 그대로 보이고 교차 출처라 코드에서 감지·숨김도 불가능하며,
+          (2) 클릭이 잡히지 않아 어느 계산기가 파는지 알 수 없습니다.
+          같은 자리에 네이티브 링크 카드(CoupangGoldbox)를 씁니다 — /help 와 같은 기준. */}
       <div className="px-5 pb-2">
-        <CoupangBanner className="mb-3" />
+        <CoupangGoldbox className="mb-3" placement="calculator" />
         <AdBanner slot="XXXXXXXXXX" format="horizontal" />
         {/* 카카오 애드핏 — 매체 심사를 위해 실제 광고 요청이 필요합니다(components/AdFitBanner.tsx). */}
         <AdFitBanner className="mt-3" />

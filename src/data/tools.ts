@@ -33,7 +33,7 @@ export interface ToolInfo {
   /** app/tools/<id>/opengraph-image.tsx 가 있으면 true — 공유 카드에 도구 이름이 박힙니다 */
   ownOgImage?: true;
   /**
-   * 상황 맞춤 상품 탭 — 있으면 ToolShell 이 추적 안 되는 캐러셀(CoupangBanner) 대신
+   * 상황 맞춤 상품 탭 — 있으면 ToolShell 이 골드박스 링크 카드 대신
    * CoupangProducts 를 붙입니다. helpGear 와 같은 원칙: 도구 맥락에 실제로 쓰이는 물건만,
    * note 에는 효능·의무 주장 없이 왜 이 맥락인지만.
    */

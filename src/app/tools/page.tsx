@@ -12,7 +12,6 @@ import {
 } from "@/lib/site";
 import { authorship, REVIEWED } from "@/lib/trust";
 import AdBanner from "@/components/AdBanner";
-import CoupangBanner from "@/components/CoupangBanner";
 import CoupangGoldbox from "@/components/CoupangGoldbox";
 
 // 생활 도구 허브.
@@ -140,8 +139,6 @@ export default function ToolsHubPage() {
         <AdBanner slot="XXXXXXXXXX" format="auto" />
 
         <CoupangGoldbox placement="tools" />
-
-        <CoupangBanner />
 
         {/* SEO 소개 */}
         <section className="bg-card rounded-2xl p-5">
