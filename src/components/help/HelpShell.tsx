@@ -179,9 +179,8 @@ export default function HelpShell({
               📂 실제로 있었던 일
             </h2>
             <p className="text-[11px] text-[#606070] leading-relaxed mb-4 break-keep">
-              {topic.title}와 관련해 공공기관·언론이 공개한 사례를 원문 그대로
-              옮겼습니다 — 출처를 누르면 원문을 보고, 결과는 사정에 따라 달라질 수
-              있습니다.
+              {topic.title} 사례를 공공기관·언론 원문에서 그대로 옮겼습니다. 결과는 사정에
+              따라 다릅니다.
             </p>
             <div className="space-y-5">
               {cases.map((c) => (
