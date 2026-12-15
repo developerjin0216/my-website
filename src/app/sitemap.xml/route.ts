@@ -27,6 +27,17 @@ import {
 
 const OMOK_LAUNCH = "2026-09-15"; // 1:1 온라인 오목 공개일
 
+// 2026-12-15 PR #11 — 셸(CalcShell·HelpShell·GuideShell·EnShell)과 노선 CCTV 20개
+// 페이지의 본문·구조를 다시 쓴 날입니다. 화면에 보이는 "요율 기준·최종 확인" 날짜는
+// 요율을 실제로 대조한 날이라 그대로 두고(REVIEWED·RATE_BASED), 사이트맵 lastmod만
+// 올립니다 — lastmod는 "이 HTML이 언제 바뀌었나"라서 본문을 손댄 날이 맞습니다.
+const CONTENT_CHANGED = "2026-12-15";
+
+/** 데이터의 검증일과 실제 수정일 중 나중 값 — lastmod가 검증일보다 과거로 가지 않게 */
+function latest(...dates: string[]): string {
+  return dates.reduce((a, b) => (a > b ? a : b));
+}
+
 /** 가이드 허브의 lastmod — 가장 최근에 손본 글의 수정일 */
 function latestGuideDate(): string {
   return guides.map((g) => g.updated).sort().at(-1) ?? REVIEWED.calculators;
@@ -58,7 +69,7 @@ function rootEntries(): Entry[] {
     { url: `${ROOT_URL}/help`, lastmod: REVIEWED.help, changefreq: "weekly", priority: 0.9 },
     ...helpTopics.map((t) => ({
       url: `${ROOT_URL}/help/${t.id}`,
-      lastmod: t.date,
+      lastmod: latest(t.date, CONTENT_CHANGED),
       changefreq: "monthly" as const,
       priority: 0.8,
     })),
@@ -66,7 +77,7 @@ function rootEntries(): Entry[] {
     { url: `${ROOT_URL}/en`, lastmod: latestEnDate(), changefreq: "weekly", priority: 0.8 },
     ...enGuides.map((g) => ({
       url: `${ROOT_URL}/en/${g.id}`,
-      lastmod: g.date,
+      lastmod: latest(g.date, CONTENT_CHANGED),
       changefreq: "monthly" as const,
       priority: 0.7,
     })),
@@ -93,14 +104,14 @@ function calcEntries(): Entry[] {
       // 2026-11-20 까지 계산기 URL 에는 lastmod 가 아예 없었습니다. 사이트맵에서
       // 날짜가 빠지면 구글은 크롤 주기를 추측으로 정합니다. 값은 그 계산기의
       // 요율·내용을 마지막으로 대조한 날입니다(rate 기반이면 그 요율 파일의 날짜).
-      lastmod: calcReviewedDate(c.id),
+      lastmod: latest(calcReviewedDate(c.id), CONTENT_CHANGED),
       changefreq: "monthly" as const,
       priority: 0.8,
     })),
     { url: `${CALC_URL}/guides`, lastmod: latestGuideDate(), changefreq: "monthly", priority: 0.6 },
     ...guides.map((g) => ({
       url: `${CALC_URL}/guides/${g.id}`,
-      lastmod: g.updated,
+      lastmod: latest(g.updated, CONTENT_CHANGED),
       changefreq: "monthly" as const,
       priority: 0.7,
     })),
@@ -128,7 +139,7 @@ function toolsEntries(): Entry[] {
     // 고속도로 노선별 CCTV — lastmod 는 지점 스냅샷을 받은 날
     ...HIGHWAYS.map((h) => ({
       url: `${TOOLS_URL}/tools/cctv/${h.slug}`,
-      lastmod: SNAPSHOT_DATE,
+      lastmod: latest(SNAPSHOT_DATE, CONTENT_CHANGED),
       changefreq: "monthly" as const,
       priority: 0.8,
     })),
