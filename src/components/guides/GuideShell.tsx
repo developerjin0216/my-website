@@ -335,7 +335,9 @@ export default function GuideShell({
           </Link>
         </div>
         <p className="text-xs text-[#606070]">
-          법령·고시 개정에 따라 내용이 달라질 수 있으니 참고용으로 활용하세요.
+          {guide.rateAsOf
+            ? `요율은 ${guide.rateAsOf} 기준 ${guide.sources[0]?.name.split(" —")[0] ?? "공식"} 공고를 따랐습니다. 개정되면 이 글의 숫자부터 다시 맞춥니다.`
+            : `근거는 ${guide.sources.map((s) => s.name.split(" —")[0]).join("·")} 안내입니다. 제도가 바뀌면 이 글도 같이 고칩니다.`}
         </p>
       </footer>
     </div>

@@ -113,6 +113,31 @@ export function stopsOf(h: Highway): { rest: string[]; shelters: string[] } {
   return { rest: pick(/^(.+?휴게소)/), shelters: pick(/^(.+?졸음쉼터)/) };
 }
 
+// ── 노선 구간 정보 (2026-12-15) ──────────────────────────────────────────────
+// 노선 페이지 20개가 여전히 같은 안내 문단을 복사해 쓰고 있었습니다(scripts/content-audit.mjs).
+// 지점 이름·좌표는 이미 스냅샷에 있으므로, 화면에 쓸 숫자를 새로 지어내지 않고 여기서 셉니다:
+// 첫 지점에서 마지막 지점까지의 구간 길이, 그 사이 평균 간격, 카메라가 비어 있는 가장 긴 구간.
+// 노선마다 값이 다르므로 문장을 함께 쓰지 않아도 됩니다.
+
+/** 첫 지점 → 마지막 지점을 따라간 거리(km). 좌표 사이를 순서대로 더합니다 */
+export function spanKmOf(h: Highway): number {
+  const cams = camsOf(h);
+  let total = 0;
+  for (let i = 1; i < cams.length; i++) total += km(cams[i - 1], cams[i]);
+  return total;
+}
+
+/** 이웃한 두 지점 사이가 가장 먼 곳 — 그 구간에는 카메라가 없습니다 */
+export function worstGapOf(h: Highway): { from: string; to: string; km: number } {
+  const cams = camsOf(h);
+  let best = { from: cams[0]?.[0] ?? "", to: cams[0]?.[0] ?? "", km: 0 };
+  for (let i = 1; i < cams.length; i++) {
+    const d = km(cams[i - 1], cams[i]);
+    if (d > best.km) best = { from: cams[i - 1][0], to: cams[i][0], km: d };
+  }
+  return best;
+}
+
 // 스냅샷을 다시 받았는데 노선명이 바뀌었거나 사라졌으면 빈 페이지가 생깁니다. 빌드에서 막습니다.
 const empty = HIGHWAYS.filter((h) => (lines[h.line]?.length ?? 0) < 20).map((h) => h.line);
 if (empty.length) {
