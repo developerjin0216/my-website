@@ -1,4 +1,5 @@
 import { workedExamples } from "@/data/workedExamples";
+import { calculators } from "@/data/calculators";
 
 // 계산기 페이지의 "실전 계산 예시" 블록 (서버 컴포넌트).
 //
@@ -83,8 +84,8 @@ function ExampleCard({
 
 export default function WorkedExamples({
   id,
-  heading = "같은 계산기, 조건만 바꾼 세 가지",
-  lead = "위 계산기에 그대로 넣어 볼 수 있는 조건입니다. 숫자는 이 페이지와 같은 식으로 계산했고, 결과가 왜 그렇게 나오는지 단계로 풀어 두었습니다.",
+  heading,
+  lead,
   inline = false,
 }: {
   id: string;
@@ -96,12 +97,25 @@ export default function WorkedExamples({
   const examples = workedExamples[id];
   if (!examples || examples.length === 0) return null;
 
+  // 제목은 계산기마다 다릅니다(2026-12-15). 예전에는 모든 계산기 페이지가 "같은 계산기,
+  // 조건만 바꾼 세 가지"와 두 줄짜리 안내문을 글자까지 같이 쓰고 있었고, 그 두 문장이
+  // 색인된 19개 계산기에서 공유 문장 1·2위였습니다(scripts/content-audit.mjs).
+  // 안내문은 카드가 이미 말하고 있어(상황 → 입력값 → 계산) 문장을 붙이지 않습니다.
+  // 가이드도 이 컴포넌트를 씁니다(id가 "guide:..."). 계산기가 없으면 getCalc 가 아니라
+  // find 로 보고 기본 제목을 씁니다 — 가이드는 제목을 직접 넘기기 때문입니다.
+  const calc = calculators.find((c) => c.id === id);
+  const title = heading ?? (calc ? `${calc.name} — 조건만 바꾼 세 가지` : "조건만 바꾼 세 가지");
+
   const body = (
     <div className="bg-card rounded-2xl p-5">
-      <h2 className="text-base font-bold mb-1 text-accent">{heading}</h2>
-      <p className="text-xs text-[#606070] leading-relaxed mb-4 break-keep">
-        {lead}
-      </p>
+      <h2 className={`text-base font-bold text-accent ${lead ? "mb-1" : "mb-4"}`}>
+        {title}
+      </h2>
+      {lead && (
+        <p className="text-xs text-[#606070] leading-relaxed mb-4 break-keep">
+          {lead}
+        </p>
+      )}
       <div className="space-y-3">
         {examples.map((ex, i) => (
           <ExampleCard key={ex.tag} index={i + 1} {...ex} />

@@ -198,9 +198,11 @@ export default function EnShell({
         </section>
       )}
 
+      {/* 페이지마다 다른 한 줄 — 11편이 같은 문장을 달고 있었습니다(2026-12-15).
+          근거 기관과 확인일이 이미 데이터에 있어 그대로 써 넣습니다. */}
       <p className="text-[11px] text-[#606070] leading-relaxed mb-4">
-        Phone numbers, fees, and procedures can change. Treat this page as a
-        starting point and confirm details with the official sources above.
+        Checked against {g.sources[0]?.name ?? "the official sources"} on {g.date} — fees
+        and hours change, so use the links above before you rely on them.
       </p>
 
       <AdBanner slot="XXXXXXXXXX" format="horizontal" />

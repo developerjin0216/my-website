@@ -129,4 +129,45 @@ console.log("  10페이지 이상에 똑같이 나오는 문장:");
   .slice(0, 8)
   .forEach(([s, c]) => console.log(`   ${String(c).padStart(3)}p  ${s.slice(0, 72)}`));
 
+// ── 5. 같은 틀끼리 얼마나 닮았나 (2026-12-15) ────────────────────────
+// 4번은 문장 단위라 문장을 한 줄만 바꿔도 "고유"로 잡힙니다. 반면 구글은 문단이
+// 실제로 얼마나 겹치는지를 봅니다. 같은 틀을 쓰는 페이지끼리(계산기·도움말·노선)
+// 8단어 묶음을 비교해, 어느 묶음이 아직 복사에 가까운지 남깁니다.
+console.log("\n== 5. 같은 틀 안의 본문 유사도 (8단어 묶음 Jaccard 평균) ==");
+const shingles = (t) => {
+  const w = t.match(/[가-힣A-Za-z0-9]+/g) ?? [];
+  const s = new Set();
+  for (let i = 0; i + 8 <= w.length; i++) s.add(w.slice(i, i + 8).join(" "));
+  return s;
+};
+const groups = new Map();
+for (const p of pages) {
+  const seg = p.rel.split("/");
+  const key = seg[1] === "tools" && seg[2] === "cctv" ? "/tools/cctv" : seg[1] ? `/${seg[1]}` : "(root)";
+  (groups.get(key) ?? groups.set(key, []).get(key)).push({ rel: p.rel, sh: shingles(p.text) });
+}
+for (const [key, arr] of [...groups].sort((a, b) => b[1].length - a[1].length)) {
+  if (arr.length < 3) continue;
+  let sum = 0, n = 0, worst = { j: 0, a: "", b: "" };
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = i + 1; j < arr.length; j++) {
+      const A = arr[i].sh, B = arr[j].sh;
+      if (!A.size || !B.size) continue;
+      let inter = 0;
+      for (const s of A) if (B.has(s)) inter++;
+      const jac = inter / (A.size + B.size - inter);
+      sum += jac; n++;
+      if (jac > worst.j) worst = { j: jac, a: arr[i].rel, b: arr[j].rel };
+    }
+  }
+  if (!n) continue;
+  const avgJ = sum / n;
+  const top = [...arr].sort((x, y) => x.sh.size - y.sh.size)[0];
+  console.log(
+    `  ${key.padEnd(14)} ${String(arr.length).padStart(2)}장  평균 ${(avgJ * 100).toFixed(1)}%  ` +
+      `최대 ${(worst.j * 100).toFixed(1)}% (${worst.a.split("/").pop()} ↔ ${worst.b.split("/").pop()})  ` +
+      `가장 얕은 글 ${top.rel.split("/").pop() || "/"} (${top.sh.size}묶음)`
+  );
+}
+
 process.exit(failed);

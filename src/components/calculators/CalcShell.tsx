@@ -212,6 +212,55 @@ export default function CalcShell({
         </section>
       )}
 
+      {/* 두 번째 비교 표 — 조건을 바꾼 답. 이 표가 있는 계산기는 페이지 구성이
+          다른 계산기와 달라집니다(2026-12-15). */}
+      {calc.compareTable && (
+        <section className="px-5 pb-4">
+          <div className="bg-card rounded-2xl p-5">
+            <h2 className="text-base font-bold mb-3 text-accent">
+              {calc.compareTable.title}
+            </h2>
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-[#2a3a5a]">
+                  {calc.compareTable.headers.map((h, i) => (
+                    <th
+                      key={i}
+                      className={`py-2 font-semibold text-[#a0a0b0] ${
+                        i === 0 ? "text-left" : "text-right"
+                      }`}
+                    >
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {calc.compareTable.rows.map((row, i) => (
+                  <tr key={i} className="border-b border-[#2a3a5a]/50">
+                    {row.map((cell, j) => (
+                      <td
+                        key={j}
+                        className={`py-2 ${
+                          j === 0 ? "text-left text-[#a0a0b0]" : "text-right tabular-nums"
+                        }`}
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {calc.compareTable.note && (
+              <p className="text-xs text-[#606070] mt-3 leading-relaxed">
+                {calc.compareTable.note}
+              </p>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* FAQ — 서버 렌더링 */}
       <section className="px-5 pb-4">
         <div className="bg-card rounded-2xl p-5">
@@ -283,7 +332,7 @@ export default function CalcShell({
           돈이 걸린 계산기를 쓰는 사람은 대개 그 상황을 이미 겪고 있습니다. */}
       <RelatedCards
         title="이 계산기가 나오는 상황"
-        lead="같은 상황에서 지금 해야 할 일을 정리한 글입니다."
+        lead={`${calc.name}를 찾는 사람이 대개 그 상황을 이미 겪고 있습니다 — 지금 해야 할 일부터 보세요.`}
         items={relatedHelpItems}
       />
 
@@ -308,9 +357,9 @@ export default function CalcShell({
               ))}
             </ul>
             <p className="text-[11px] text-[#606070] leading-relaxed mt-3">
-              요율과 제도는 고시에 따라 바뀝니다. 최종 점검일({reviewed}) 이후 변경된
-              내용이 있을 수 있으니, 중요한 결정에는 위 기관의 공식 안내를 함께
-              확인하세요. 계산 결과는 참고용이며 실제 금액과 다를 수 있습니다.
+              {reviewed}에 {sources[0].name.split(" —")[0]}에서 확인한 값을 씁니다.
+              {calc.name}는 조건을 단순화한 참고용이라, 실제 고지서·급여명세서와 숫자가
+              다르면 그쪽을 기준으로 판단하고 위 기관 안내를 함께 보세요.
             </p>
           </div>
         </section>

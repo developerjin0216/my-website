@@ -10,7 +10,7 @@ import Drill from "@/components/help/Drill";
 import { Sec, secSlug } from "@/components/guides/GuideShell";
 import RelatedCards, { calcItems, guideItems } from "@/components/RelatedCards";
 import { linksForHelp } from "@/lib/crossLinks";
-import { getHelp } from "@/data/help";
+import { getHelp, footnoteFor } from "@/data/help";
 import { CASES_CHECKED } from "@/data/helpCases";
 import { helpGear, NO_SHOPPING, OWN_SHOPPING } from "@/data/helpGear";
 import { casesFor } from "@/lib/helpCases";
@@ -179,9 +179,8 @@ export default function HelpShell({
               📂 실제로 있었던 일
             </h2>
             <p className="text-[11px] text-[#606070] leading-relaxed mb-4 break-keep">
-              공공기관과 언론이 공개한 실제 사례입니다. 원문에 있는 사실만
-              옮겼고, 출처를 누르면 원문을 볼 수 있습니다. 비슷한 상황이라도
-              사정에 따라 결과는 달라질 수 있습니다.
+              {topic.title} 사례를 공공기관·언론 원문에서 그대로 옮겼습니다. 결과는 사정에
+              따라 다릅니다.
             </p>
             <div className="space-y-5">
               {cases.map((c) => (
@@ -270,9 +269,10 @@ export default function HelpShell({
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-[#606070] mt-2">
-              본문 내용은 위 공식 자료를 기준으로 작성했으며, 제도 변경 시
-              업데이트합니다.
+            <p className="text-xs text-[#606070] mt-2 break-keep">
+              위 자료를 {topic.date}에 대조했습니다.{" "}
+              {topic.sources[0].name.split(" —")[0]} 안내가 바뀌면 이 글의 번호와
+              절차도 함께 고칩니다.
             </p>
           </div>
         </section>
@@ -310,7 +310,7 @@ export default function HelpShell({
           급한 일을 겪은 사람의 다음 질문은 대개 "그래서 얼마인가"입니다. */}
       <RelatedCards
         title="이 상황에서 금액을 확인하려면"
-        lead="같은 상황에서 쓰는 계산기와, 그 숫자가 어떻게 정해지는지 설명한 글입니다."
+        lead={`${topic.title} 상황에서 바로 쓰는 계산기와, 그 숫자가 정해지는 기준을 쓴 글입니다.`}
         items={toolItems}
       />
 
@@ -368,8 +368,7 @@ export default function HelpShell({
           </Link>
         </div>
         <p className="text-xs text-[#606070]">
-          기관 번호·제도는 변경될 수 있으니 긴급 상황에서는 112·119를 우선
-          이용하세요.
+          {footnoteFor(id)}
         </p>
       </footer>
     </div>

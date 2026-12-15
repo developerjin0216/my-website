@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { robotsFor } from "@/lib/indexPolicy";
 import { calcResidentialBill } from "@/utils/electricity";
 import { calcMonthlyDeductions } from "@/utils/salary";
-import { MEDIAN_INCOME } from "@/utils/medianIncome";
+import { MEDIAN_INCOME, medianIncome, atRate } from "@/utils/medianIncome";
 import { CALC_URL, CALC_SITE_NAME } from "@/lib/site";
 
 export interface CalcFaq {
@@ -34,6 +34,12 @@ export interface CalculatorInfo {
     bullets: string[];
   };
   table?: CalcTable; // 서버 렌더링 계산 예시 표
+  /** 두 번째 비교 표 — 계산기마다 다른 질문에 답합니다(2026-12-15).
+   *
+   * 첫 번째 표가 "내 조건이면 얼마"라면 이쪽은 "조건이 바뀌면 얼마나 달라지나"입니다.
+   * 모든 계산기에 같은 블록을 붙이지 않고, 실제로 답이 되는 곳에만 넣습니다 —
+   * 페이지마다 구성이 같아지는 것이 이번 PR에서 줄이려는 문제입니다. */
+  compareTable?: CalcTable;
   faq: CalcFaq[];
 }
 
@@ -164,6 +170,27 @@ const SALARY_TABLE: CalcTable = {
   note: "1인 가구, 비과세 월 20만원, 2026년 요율 기준 예상치입니다.",
 };
 
+// 같은 연봉, 부양가족만 바꿈 — 소득세 인적공제·자녀세액공제 차이를 드러냅니다.
+// 4대보험은 가족 수와 무관하게 같은 금액이 빠지고, 달라지는 것은 소득세뿐입니다.
+const SALARY_FAMILY_TABLE: CalcTable = (() => {
+  const monthly = 50_000_000 / 12;
+  const row = (label: string, family: number, children: number) => {
+    const d = calcMonthlyDeductions(monthly, 200_000, family, children);
+    return [label, won(d.total), won(d.net)];
+  };
+  return {
+    title: "연봉 5,000만원, 부양가족만 바꿨을 때",
+    headers: ["가구 구성", "월 공제 합계", "월 실수령액"],
+    rows: [
+      row("1인", 1, 0),
+      row("배우자", 2, 0),
+      row("배우자 + 자녀 1", 3, 1),
+      row("배우자 + 자녀 2", 4, 2),
+    ],
+    note: "비과세 월 20만원, 2026년 요율·세율 기준입니다. 4대보험료는 가족 수와 무관하게 거의 같고, 차이는 소득세·지방소득세에서 납니다.",
+  };
+})();
+
 const SEVERANCE_TABLE: CalcTable = {
   title: "근속기간별 예상 퇴직금 (월급 300만원 기준)",
   headers: ["근속기간", "예상 퇴직금 (세전)"],
@@ -187,8 +214,7 @@ const ANNUAL_LEAVE_TABLE: CalcTable = {
   ],
 };
 
-const LOAN_TABLE: CalcTable = (() => {
-  const P = 100_000_000;
+const LOAN_TABLE: CalcTable = (() => {  const P = 100_000_000;
   const rate = 4.0;
   const years = 30;
   const et = loanEqualTotalMonthly(P, rate, years);
@@ -211,6 +237,36 @@ const LOAN_TABLE: CalcTable = (() => {
     ],
   };
 })();
+
+// 금리 0.5%p 차이를 금액으로 — 대출을 알아보는 사람이 가장 먼저 궁금해하는 비교입니다.
+// 첫 표(상환방식)와 같은 원리금균등 공식으로 계산합니다.
+const LOAN_RATE_TABLE: CalcTable = {
+  title: "1억·30년 원리금균등, 금리별 월 상환액",
+  headers: ["연 금리", "월 상환액", "총 이자"],
+  rows: [3.5, 4.0, 4.5, 5.0, 5.5].map((r) => {
+    const v = loanEqualTotalMonthly(100_000_000, r, 30);
+    return [`${r.toFixed(1)}%`, won(v.monthly), won(v.totalInterest)];
+  }),
+  note: "거치없이 매달 원리금을 같이 갚는 방식입니다. 우대금리·인지세·근저당 설정비는 빠져 있습니다.",
+};
+
+// 기준 중위소득은 비율로 쓰입니다 — 2027년 표에서 자주 쓰는 100·120·150·180%를
+// 가구원 수별로 보여 줍니다. 값은 utils/medianIncome.ts 고시표에서 그대로 옵니다.
+const MEDIAN_RATE_TABLE: CalcTable = {
+  title: "2027년 기준 중위소득 비율별 금액 (월)",
+  headers: ["가구원", "100%", "120%", "150%", "180%"],
+  rows: [1, 2, 4].map((n) => {
+    const base = medianIncome(2027, n).amount;
+    return [
+      `${n}인`,
+      won(atRate(base, 100)),
+      won(atRate(base, 120)),
+      won(atRate(base, 150)),
+      won(atRate(base, 180)),
+    ];
+  }),
+  note: "보건복지부 고시 금액에 비율을 곱해 반올림한 값입니다. 비율별 금액은 제도마다 다르게 쓰이므로, 신청할 제도의 공고에 적힌 비율을 먼저 확인하세요.",
+};
 
 const YOUTH_LOAN_TABLE: CalcTable = {
   title: "청년전용 버팀목 소득구간별 기본금리",
@@ -249,8 +305,22 @@ const ELECTRICITY_TABLE: CalcTable = {
   note: "부가세·전력기금 포함 청구액 기준입니다. 동계(12~2월)는 기타계절과 같은 구간·단가라 이 표의 사용량에서는 금액이 같고, 1,000kWh 초과분에만 슈퍼유저 요금이 붙습니다.",
 };
 
-const AIRCON_TABLE: CalcTable = {
-  title: "에어컨 사용시간별 월 추가 전기료",
+// 같은 사용량을 달만 바꾸면 얼마나 달라지는가 — 첫 번째 표는 "내 사용량이면 얼마"를,
+// 이 표는 "같은 전기를 언제 쓰느냐"를 답합니다. 두 값 모두 utils/electricity.ts 의
+// 같은 요금 함수로 계산하므로 계산기 결과와 어긋나지 않습니다.
+const ELECTRICITY_SEASON_TABLE: CalcTable = {
+  title: "같은 400kWh, 달만 바꾼 청구액 (주택용 저압)",
+  headers: ["사용한 달", "청구액"],
+  rows: [
+    ["1월 (동계)", won(calcResidentialBill(400, 1, "low").total)],
+    ["4월 (기타계절)", won(calcResidentialBill(400, 4, "low").total)],
+    ["7월 (하계)", won(calcResidentialBill(400, 7, "low").total)],
+    ["10월 (기타계절)", won(calcResidentialBill(400, 10, "low").total)],
+  ],
+  note: "400kWh는 기타계절 기준 2구간의 끝이라 1kWh만 더 써도 3구간으로 넘어갑니다. 하계에는 구간이 450kWh까지 올라가 1·2구간으로 계산되고, 동계는 기타계절과 같은 표를 쓰되 1,000kWh를 넘을 때만 슈퍼유저 요금이 붙습니다.",
+};
+
+const AIRCON_TABLE: CalcTable = {  title: "에어컨 사용시간별 월 추가 전기료",
   headers: ["하루 사용시간", "월 추가 전기료 (예상)"],
   rows: [4, 8, 12, 24].map((h) => [
     `${h}시간`,
@@ -358,6 +428,7 @@ export const calculators: CalculatorInfo[] = [
       ],
     },
     table: SALARY_TABLE,
+    compareTable: SALARY_FAMILY_TABLE,
     faq: [
       {
         q: "연봉에 퇴직금이 포함되어 있으면 실수령액이 어떻게 되나요?",
@@ -656,6 +727,7 @@ export const calculators: CalculatorInfo[] = [
       ],
     },
     table: LOAN_TABLE,
+    compareTable: LOAN_RATE_TABLE,
     faq: [
       {
         q: "원리금균등과 원금균등 중 어떤 게 유리한가요?",
@@ -953,6 +1025,7 @@ export const calculators: CalculatorInfo[] = [
       ],
     },
     table: ELECTRICITY_TABLE,
+    compareTable: ELECTRICITY_SEASON_TABLE,
     faq: [
       {
         q: "누진 구간을 안 넘으려면 몇 kWh 이하로 써야 하나요?",
@@ -1580,6 +1653,7 @@ export const calculators: CalculatorInfo[] = [
         "새 기준은 매년 1월 1일부터 적용되므로, 연말에는 다음 해 표가 나와 있어도 올해 기준이 쓰입니다",
       ],
     },
+    compareTable: MEDIAN_RATE_TABLE,
     faq: [
       {
         q: "기준 중위소득은 언제 바뀌나요?",
