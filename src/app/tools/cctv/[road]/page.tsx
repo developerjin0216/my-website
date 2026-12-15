@@ -194,6 +194,9 @@ export default async function HighwayPage({
               비어 있습니다
             </li>
           </ul>
+          <p className="text-[11px] text-[#606070] mt-2">
+            거리·간격은 지점 좌표에서 계산한 값입니다.
+          </p>
         </section>
 
         {/* 그 노선에서 실제로 반복되는 조건 — data/cctvRoadNotes.ts */}

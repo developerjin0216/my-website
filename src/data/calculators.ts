@@ -317,7 +317,7 @@ const ELECTRICITY_SEASON_TABLE: CalcTable = {
     ["7월 (하계)", won(calcResidentialBill(400, 7, "low").total)],
     ["10월 (기타계절)", won(calcResidentialBill(400, 10, "low").total)],
   ],
-  note: "400kWh는 기타계절 기준 3구간(400kWh 초과)에 거의 닿는 사용량이라 차이가 크게 벌어집니다. 하계는 구간이 450kWh까지 올라가 1·2구간만 적용되고, 동계는 기타계절과 같습니다.",
+  note: "400kWh는 기타계절 기준 2구간의 끝이라 1kWh만 더 써도 3구간으로 넘어갑니다. 하계에는 구간이 450kWh까지 올라가 1·2구간으로 계산되고, 동계는 기타계절과 같은 표를 쓰되 1,000kWh를 넘을 때만 슈퍼유저 요금이 붙습니다.",
 };
 
 const AIRCON_TABLE: CalcTable = {  title: "에어컨 사용시간별 월 추가 전기료",
