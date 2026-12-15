@@ -44,7 +44,13 @@ export async function GET(request: NextRequest) {
           ? TOOLS_URL
           : ROOT_URL;
 
-  const body = `${DAUM_VERIFICATION}\nUser-Agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`;
+  // 서치콘솔이 쿼리 없는 `/sitemap.xml`만 "사이트맵을 읽을 수 없음"으로 남깁니다
+  // (12-15 재확인에서도 0개 · 같은 시각에 `?v=6`은 89개 성공). 서버는 쿼리를 무시해
+  // 두 주소의 응답이 바이트 단위로 같으므로, robots가 가리키는 주소를 읽히는 쪽으로
+  // 맞춥니다 — robots의 Sitemap 줄은 크롤러가 실제로 가져가는 주소입니다.
+  const SITEMAP_FILE = "/sitemap.xml?v=6";
+
+  const body = `${DAUM_VERIFICATION}\nUser-Agent: *\nAllow: /\n\nSitemap: ${base}${SITEMAP_FILE}\n`;
 
   return new Response(body, {
     headers: {
