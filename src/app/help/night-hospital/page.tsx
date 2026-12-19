@@ -10,6 +10,20 @@ export default function NightHospitalPage() {
   return (
     <HelpShell id="night-hospital">
       <Drill topic="night-hospital" />
+
+      <Sec title="문제 상황 — 밤에 갑자기 아픈데 어디로 가야 할지 모를 때">
+        <p>
+          평일 밤 10시나 일요일 아침, 동네 의원은 문을 닫았고 증상은 애매합니다.
+          아이가 열이 나면 응급실로 가야 할지, 성인의 가벼운 복통이면 다음날까지
+          기다려도 될지 판단이 서지 않아 검색을 시작하는 경우가 많습니다.
+        </p>
+        <p>
+          먼저 <strong className="text-[#e8e8f0]">증상의 무게로 갈래를 나눈 뒤</strong>(아래 선택
+          도우미), 지금 문 연 병원·약국을 <strong className="text-[#e8e8f0]">응급의료포털 E-Gen이나
+          119 상담</strong>으로 확인하는 순서가 빠릅니다. 응급실에서 오래 기다리지 않으려면
+          경증은 야간 진료 의원이나 달빛어린이병원을 고르면 됩니다.
+        </p>
+      </Sec>
       <DecisionFlow
         question="지금 상황에 맞는 길을 고르세요"
         branches={[
@@ -97,6 +111,12 @@ export default function NightHospitalPage() {
           이용할 수 있습니다. 24시간 편의점에서 구매 가능하며, 용법·용량은
           포장의 설명서를 꼭 확인하세요.
         </p>
+      </Sec>
+      <Sec title="주의사항 — 응급실에 가기 전에 알아둘 것">
+        <p>• <strong className="text-[#e8e8f0]">응급실은 중증도 순으로 진료합니다.</strong> 경증이면 몇 시간 대기하고 응급의료관리료 본인부담이 추가되니, 야간 진료 의원이나 달빛어린이병원이 합리적일 수 있습니다.</p>
+        <p>• <strong className="text-[#e8e8f0]">119 구급차는 무료입니다.</strong> 비용 걱정으로 망설이지 말고, 의식 저하·가슴 통증·호흡곤란·마비·심한 출혈·경련이면 즉시 119에 전화하세요.</p>
+        <p>• <strong className="text-[#e8e8f0]">아이 상태는 메모해 가세요.</strong> 3개월 미만 38도 이상, 열성경련, 축 처짐은 즉시 응급실이고, 해열제 복용 여부와 시간을 메모해 가면 진료가 빨라집니다.</p>
+        <p>• <strong className="text-[#e8e8f0]">편의점 상비약은 성분을 확인하세요.</strong> 당번 약국이 없을 때 24시간 편의점의 안전상비의약품 13종을 쓸 수 있지만, 복용 중인 약과 성분(특히 아세트아미노펜)이 겹치지 않는지 포장 설명서로 확인해야 합니다.</p>
       </Sec>
     </HelpShell>
   );

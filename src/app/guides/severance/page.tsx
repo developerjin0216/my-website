@@ -8,6 +8,20 @@ export const metadata = buildGuideMetadata("severance");
 export default function SeveranceGuide() {
   return (
     <GuideShell id="severance">
+      <Sec title="문제 상황 — 퇴사가 정해지고 퇴직금이 얼마인지 계산해보려 할 때">
+        <p>
+          퇴사일을 잡고 나면 “내가 받을 수 있는지”, “얼마를 언제까지 받는지”,
+          “세금은 얼마나 떼는지”를 차례로 확인하게 됩니다. 퇴직금은 자진퇴사든
+          해고든 퇴직 사유를 가리지 않고, 근로계약서나 4대보험 가입 여부보다 실제
+          근로관계로 판단한다는 점이 많은 사람이 오해하는 부분입니다.
+        </p>
+        <p>
+          읽는 순서는 <strong className="text-[#e8e8f0]">받을 수 있는 조건 → 계산
+          공식 → 지급기한과 IRP → 퇴직소득세</strong> 입니다. 중간정산·&ldquo;연봉에
+          퇴직금 포함&rdquo; 특약처럼 실제로 돈이 걸린 함정은 뒤쪽에 따로 모았습니다.
+        </p>
+      </Sec>
+
       <Sec title="누가 퇴직금을 받을 수 있나?">
         <p>
           「근로자퇴직급여 보장법」상 요건은 두 가지뿐입니다:{" "}

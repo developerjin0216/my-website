@@ -10,6 +10,20 @@ export default function TelecomCancelPage() {
   return (
     <HelpShell id="telecom-cancel">
       <Drill topic="telecom-cancel" />
+
+      <Sec title="문제 상황 — 이사를 가거나 약정을 끝내려는데 위약금이 걱정될 때">
+        <p>
+          인터넷 약정이 남은 상태에서 이사를 가거나 통신사를 바꾸려 하면 가장
+          먼저 &ldquo;위약금이 얼마인지&rdquo;를 알아야 합니다. 해지 위약금은 벌금이 아니라
+          약정 기간에 받은 할인·지원금을 돌려주는 할인반환금이어서, 약정이
+          끝나갈수록 줄고 설치 불가 지역으로 이사하는 경우에는 면제됩니다.
+        </p>
+        <p>
+          순서는 <strong className="text-[#e8e8f0]">해지 시 위약금 조회 → 상황별 면제·회피 경로
+          확인(이사·양도·품질 문제) → 접수번호 받고 해지</strong>입니다. 해지 접수를 미루는
+          업체를 만났을 때의 대응은 아래 선택 도우미에 있습니다.
+        </p>
+      </Sec>
       <Sec title="위약금의 정체 — 내가 받은 할인 돌려주기">
         <p>
           해지 위약금은 벌금이 아니라{" "}

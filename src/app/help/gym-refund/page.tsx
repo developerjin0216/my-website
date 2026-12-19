@@ -10,6 +10,21 @@ export default function GymRefundPage() {
   return (
     <HelpShell id="gym-refund">
       <Drill topic="gym-refund" />
+
+      <Sec title="문제 상황 — 그만 다니고 싶은데 헬스장이 환불을 거부할 때">
+        <p>
+          헬스장·학원을 중도에 그만두려는데 &ldquo;환불 불가&rdquo;, &ldquo;위약금 30%&rdquo;
+          같은 약관을 내밀면 그 말이 맞는지부터 확인해야 합니다. 계속거래는 언제든
+          중도해지할 수 있고 위약금은 총 계약금액의 10%가 상한이라, 계약서에 적힌
+          문구가 그대로 유효한 것은 아닙니다.
+        </p>
+        <p>
+          이 글은 먼저 <strong className="text-[#e8e8f0]">환불액을 계산해 보고</strong>(아래 표),
+          해지 통보 → 거부 시 근거 명시 재요구 → 1372 피해구제 순서로 진행하는 방법을
+          안내합니다. 폐업·먹튀·학원·인강처럼 상황이 다르면 선택 도우미에서 그 갈래부터
+          고르세요.
+        </p>
+      </Sec>
       <Sec title="핵심부터 — 위약금은 10%가 법정 상한">
         <p>
           헬스장·필라테스 같은 <strong className="text-[#e8e8f0]">계속거래는 언제든

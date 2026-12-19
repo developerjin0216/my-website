@@ -9,6 +9,20 @@ export const metadata = buildGuideMetadata("unemployment-benefits");
 export default function UnemploymentBenefitsGuide() {
   return (
     <GuideShell id="unemployment-benefits">
+      <Sec title="문제 상황 — 회사를 그만둔 뒤 실업급여를 받을 수 있는지 확인할 때">
+        <p>
+          권고사직으로 나오거나 계약이 끝났는데, “내가 받을 수 있는지”, “얼마를
+          얼마 동안 받는지”, “신청을 늦으면 손해인지”를 확인해야 하는 상황이
+          가장 많습니다. 반대로 스스로 그만둔 쪽은 예외 사유에 해당하는지부터
+          따져야 합니다.
+        </p>
+        <p>
+          확인 순서는 <strong className="text-[#e8e8f0]">수급 요건(이직 사유·고용보험
+          가입기간) → 지급액과 소정급여일수 → 신청 절차 4단계</strong> 입니다.
+          뒤쪽에는 2026년에 달라진 숫자와 놓치기 쉬운 기한을 따로 모았습니다.
+        </p>
+      </Sec>
+
       <Sec title="실업급여, 누가 받을 수 있나?">
         <p>
           구직급여(통칭 실업급여)의 기본 요건은 두 가지입니다:{" "}
@@ -55,7 +69,7 @@ export default function UnemploymentBenefitsGuide() {
         </p>
       </Sec>
 
-      <Sec title="신청 절차 4단계">
+      <Sec title="단계별 신청 방법 — 이직확인서부터 실업인정까지 4단계">
         <p>1. <strong className="text-[#e8e8f0]">이직확인서 처리 확인</strong> — 회사가 고용센터에 제출해야 합니다. 고용24(work24.go.kr)에서 처리 여부를 확인하고, 안 해주면 요청하세요.</p>
         <p>2. <strong className="text-[#e8e8f0]">구직 등록</strong> — 고용24에서 이력서 등록 후 구직 신청.</p>
         <p>3. <strong className="text-[#e8e8f0]">수급자격 신청</strong> — 온라인 교육 수강 후 거주지 관할 고용센터 방문(또는 온라인) 신청. 대기기간 7일 후 지급이 시작됩니다.</p>

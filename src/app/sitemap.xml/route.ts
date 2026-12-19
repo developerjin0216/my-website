@@ -38,6 +38,10 @@ const CONTENT_CHANGED = "2026-12-15";
 // 페이지와, 이번에 본문을 보강한 페이지(신뢰 페이지·국립공원 CCTV·중부고속도로 CCTV)의
 // lastmod 입니다. 예전에는 11-18·11-05·10-20 처럼 실제 수정일과 어긋난 값이 남아 있었습니다.
 const SEO_UPDATED = "2026-12-19";
+// 2026-12-19 하우투 SEO PR — 계산기 21·도움말 37·가이드 6편의 h1·meta title·description 을
+// 검색어형("~ 계산 방법 / ~ 하는 법 / ~ 해결 방법")으로 바꾸고, 주요 페이지 본문을 3단
+// 구조로 보강한 날입니다. 이 값 하나를 더해 바뀐 HTML 의 lastmod 를 모두 맞춥니다.
+const HOWTO_UPDATED = "2026-12-19";
 // 12-12 PR #10 에서 도구 안내(tools.ts)와 ToolShell(쿠팡 배너 교체)이 바뀐 날 — /tools/cctv 허브
 const TOOLS_HUB_CHANGED = "2026-12-12";
 
@@ -73,12 +77,12 @@ function rootEntries(): Entry[] {
   return [
     // 홈·허브도 lastmod 를 갖습니다 — "이 사이트가 언제 바뀌었나"를 구글이
     // 사이트맵만 보고 알 수 있게. 값은 그 섹션 데이터의 마지막 갱신일입니다.
-    { url: ROOT_URL, lastmod: latest(REVIEWED.help, SEO_UPDATED), changefreq: "weekly", priority: 1 },
+    { url: ROOT_URL, lastmod: latest(REVIEWED.help, SEO_UPDATED, HOWTO_UPDATED), changefreq: "weekly", priority: 1 },
     // /help 허브는 PR #11(12-15, help.ts·HelpShell 변경)에 바뀌었고 이번에는 그대로입니다.
-    { url: `${ROOT_URL}/help`, lastmod: latest(REVIEWED.help, CONTENT_CHANGED), changefreq: "weekly", priority: 0.9 },
+    { url: `${ROOT_URL}/help`, lastmod: latest(REVIEWED.help, CONTENT_CHANGED, HOWTO_UPDATED), changefreq: "weekly", priority: 0.9 },
     ...helpTopics.map((t) => ({
       url: `${ROOT_URL}/help/${t.id}`,
-      lastmod: latest(t.date, CONTENT_CHANGED),
+      lastmod: latest(t.date, CONTENT_CHANGED, HOWTO_UPDATED),
       changefreq: "monthly" as const,
       priority: 0.8,
     })),
@@ -113,14 +117,14 @@ function calcEntries(): Entry[] {
       // 2026-11-20 까지 계산기 URL 에는 lastmod 가 아예 없었습니다. 사이트맵에서
       // 날짜가 빠지면 구글은 크롤 주기를 추측으로 정합니다. 값은 그 계산기의
       // 요율·내용을 마지막으로 대조한 날입니다(rate 기반이면 그 요율 파일의 날짜).
-      lastmod: latest(calcReviewedDate(c.id), CONTENT_CHANGED),
+      lastmod: latest(calcReviewedDate(c.id), CONTENT_CHANGED, HOWTO_UPDATED),
       changefreq: "monthly" as const,
       priority: 0.8,
     })),
-    { url: `${CALC_URL}/guides`, lastmod: latest(latestGuideDate(), CONTENT_CHANGED, SEO_UPDATED), changefreq: "monthly", priority: 0.6 },
+    { url: `${CALC_URL}/guides`, lastmod: latest(latestGuideDate(), CONTENT_CHANGED, SEO_UPDATED, HOWTO_UPDATED), changefreq: "monthly", priority: 0.6 },
     ...guides.map((g) => ({
       url: `${CALC_URL}/guides/${g.id}`,
-      lastmod: latest(g.updated, CONTENT_CHANGED),
+      lastmod: latest(g.updated, CONTENT_CHANGED, HOWTO_UPDATED),
       changefreq: "monthly" as const,
       priority: 0.7,
     })),
