@@ -16,6 +16,21 @@ const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
 export default function MinimumWage2027Guide() {
   return (
     <GuideShell id="minimum-wage-2027">
+      <Sec title="문제 상황 — 내 알바비·월급이 2027년 최저임금에 맞는지 확인할 때">
+        <p>
+          “내년부터 시급이 오른다는데 지금 받는 월급이 새 최저임금에 미달하는 건
+          아닌지”, “주휴수당까지 넣으면 얼마가 맞는지”를 확인하려고 요금표를 찾는
+          분이 많습니다. 시급만 비교하면 주휴수당이 빠져 실제보다 적게 받으면서도
+          위반인 줄 모르는 경우가 생깁니다.
+        </p>
+        <p>
+          순서는 <strong className="text-[#e8e8f0]">2027년 시급·월 환산액 확인 →
+          주휴수당 포함 실질 시급 계산 → 월급제 근로자의 위반 여부 확인</strong>{" "}
+          입니다. 마지막에는 수습 감액처럼 최저임금보다 낮게 줄 수 있는 예외와
+          위반 시 불이익을 정리했습니다.
+        </p>
+      </Sec>
+
       <Sec title="2027년 최저임금, 시급 10,700원 확정">
         <p>
           최저임금위원회가 2026년 7월 14일 <strong className="text-[#e8e8f0]">2027년
@@ -67,7 +82,7 @@ export default function MinimumWage2027Guide() {
         </p>
       </Sec>
 
-      <Sec title="알아두면 좋은 규정">
+      <Sec title="주의사항 — 수습 감액·적용 범위·위반 시 불이익">
         <p>
           <strong className="text-[#e8e8f0]">수습 감액</strong> — 1년 이상 근로계약을
           맺은 경우에만 수습 시작 후 3개월까지 최저임금의 90%를 지급할 수

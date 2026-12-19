@@ -9,6 +9,21 @@ export const metadata = buildGuideMetadata("insurance-rates");
 export default function InsuranceRatesGuide() {
   return (
     <GuideShell id="insurance-rates">
+      <Sec title="문제 상황 — 월급명세서의 공제 금액이 맞는지 검산하고 싶을 때">
+        <p>
+          월급날 통장에 찍힌 금액이 생각보다 적어서, 또는 이번 달 명세서의
+          국민연금·건강보험 숫자가 지난달과 달라서 요율표를 찾는 분이 많습니다.
+          월급명세서의 공제 항목은 4대보험과 세금으로 나뉘고, 이 글은 그중
+          법으로 요율이 정해진 4대보험만 다룹니다.
+        </p>
+        <p>
+          확인 순서는 요율표 확인(1단계), 국민연금 상한·하한과 건강보험료에 붙는
+          장기요양보험 계산(2단계), 월급 300만원 예시와 내 명세서 비교(3단계)
+          입니다. 끝부분에는 회사 부담분과 프리랜서·지역가입자가 어떻게 다른지도
+          함께 정리했습니다.
+        </p>
+      </Sec>
+
       <Sec title="4대보험, 월급에서 얼마나 빠질까?">
         <p>
           직장인 월급명세서의 공제 항목은 크게 4대보험(국민연금·건강보험·
@@ -96,31 +111,6 @@ export default function InsuranceRatesGuide() {
         </p>
       </Sec>
 
-      <Sec title="자주 묻는 질문">
-        <div>
-          <h3 className="text-sm font-bold text-[#e8e8f0] mb-1">
-            Q. 회사도 정말 같은 금액을 내나요?
-          </h3>
-          <p>
-            네. 국민연금·건강보험·고용보험(실업급여분)은 회사가 근로자와 같은
-            금액을 추가로 납부하고, 산재보험은 회사가 전액 부담합니다. 월급
-            300만원 근로자 한 명의 실제 인건비에는 4대보험 회사 부담분 약
-            30만원 이상이 더 들어가는 셈입니다.
-          </p>
-        </div>
-        <div>
-          <h3 className="text-sm font-bold text-[#e8e8f0] mb-1">
-            Q. 요율은 언제 바뀌나요?
-          </h3>
-          <p>
-            건강보험·장기요양 요율은 통상 매년 하반기(8~11월)에 다음 해 요율이
-            결정되고, 국민연금 보험료율은 연금개혁 일정에 따라 매년 1월에
-            0.5%p씩 오르며, 기준소득월액 상·하한은 매년 7월에 조정됩니다.
-            급여명세서와 계산 결과가 다르다면 요율 개정 여부를 먼저
-            확인해보세요.
-          </p>
-        </div>
-      </Sec>
       <WorkedExamples
         id="guide:insurance-rates"
         inline

@@ -65,7 +65,7 @@ export default function HelpShell({
     "@graph": [
       {
         "@type": "Article",
-        headline: topic.title,
+        headline: topic.h1 ?? topic.title,
         description: topic.description,
         url,
         datePublished: topic.date,
@@ -133,7 +133,7 @@ export default function HelpShell({
           )}
         </div>
         <h1 className="text-2xl font-bold text-accent mt-2">
-          <span aria-hidden="true">{topic.icon}</span> {topic.title}
+          <span aria-hidden="true">{topic.icon}</span> {topic.h1 ?? topic.title}
         </h1>
         <p className="text-sm text-[#a0a0b0] mt-1">{topic.description}</p>
         <p className="text-xs text-[#606070] mt-2">

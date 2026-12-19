@@ -9,6 +9,22 @@ export default function UrgentPassportPage() {
   return (
     <HelpShell id="urgent-passport">
       <Drill topic="urgent-passport" />
+
+      <Sec title="문제 상황 — 출국이 코앞인데 여권이 없거나 만료됐을 때">
+        <p>
+          항공권은 끊어 두었는데 출발 며칠 전에 여권을 꺼내 보니 만료됐거나
+          어디 뒀는지 찾지 못하는 경우가 있습니다. 이때 해법은 출국까지 남은
+          시간과 행선지에 따라 완전히 갈립니다 — 당일~내일이면 긴급여권, 2일
+          이상 남았고 전자여권이 필요한 나라면 48시간 발급, 여유가 있으면 일반
+          재발급입니다.
+        </p>
+        <p>
+          먼저 <strong className="text-[#e8e8f0]">남은 시간으로 경로를 고르고</strong>(아래 비교표),
+          받을 수 있는 발급처와 운영시간을 확인한 뒤, <strong className="text-[#e8e8f0]">행선지·경유국이
+          긴급여권을 인정하는지</strong>까지 확인하세요. 새벽에 문제를 발견했다면 영사콜센터로
+          먼저 경로를 물어보면 됩니다.
+        </p>
+      </Sec>
       <Sec title="1분 요약 — 출국까지 남은 시간으로 판단">
         <p>1. <strong className="text-[#e8e8f0]">출국이 당일~내일</strong> → 공항 여권민원센터에서 <strong className="text-[#e8e8f0]">긴급여권</strong>(당일 발급, 비전자·1년 단수). 단 운영시간은 09~18시뿐 — 24시간이 아닙니다.</p>
         <p>2. <strong className="text-[#e8e8f0]">2일 이상 남았고 미국 등 전자여권 필수 국가</strong> → <strong className="text-[#e8e8f0]">48시간 내 발급여권</strong>(전자여권) — 당일 14시 전에 여권 대행기관 접수.</p>
@@ -87,6 +103,12 @@ export default function UrgentPassportPage() {
           여권안내·인천공항 공식 기준이며, 방문 전 영사콜센터(02-3210-0404,
           24시간)로 최종 확인을 권장합니다.
         </p>
+      </Sec>
+      <Sec title="주의사항 — 출국 전에 걸리는 곳">
+        <p>• <strong className="text-[#e8e8f0]">인천공항 여권민원센터는 24시간이 아닙니다.</strong> 운영시간은 09~18시뿐이고, T1은 법정공휴일에 쉽니다. 야간·새벽 출국이라면 발급이 불가능하니 항공편 변경을 먼저 검토하세요.</p>
+        <p>• <strong className="text-[#e8e8f0]">긴급여권으로 미국 등 일부 국가는 무비자 입국이 안 됩니다.</strong> 비전자여권이라 ESTA를 신청할 수 없고, 경유국까지 외교부 여권안내의 인정현황으로 확인해야 합니다.</p>
+        <p>• <strong className="text-[#e8e8f0]">유효기간이 1년뿐입니다.</strong> 상당수 국가가 입국 시 잔여 유효기간 6개월 이상을 요구하므로, 돌아오자마자 정식 여권을 재발급받는 것이 좋습니다.</p>
+        <p>• <strong className="text-[#e8e8f0]">수수료 50,000원이 현행입니다.</strong> 인터넷에 퍼진 53,000원은 옛 금액이고, 5년 내 여권을 3회 이상 분실했다면 긴급여권 발급이 되지 않습니다.</p>
       </Sec>
     </HelpShell>
   );

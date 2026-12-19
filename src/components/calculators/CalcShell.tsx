@@ -117,7 +117,7 @@ export default function CalcShell({
           <span className="text-[#a0a0b0]">{calc.group}</span>
         </nav>
         <h1 className="text-2xl font-bold text-accent mt-2">
-          <span aria-hidden="true">{calc.icon}</span> {calc.name}
+          <span aria-hidden="true">{calc.icon}</span> {calc.h1 ?? calc.name}
         </h1>
         <p className="text-sm text-[#a0a0b0] mt-1">{calc.card}</p>
         <p className="text-[11px] text-[#707080] mt-2">
@@ -138,6 +138,59 @@ export default function CalcShell({
         {/* 카카오 애드핏 — 매체 심사를 위해 실제 광고 요청이 필요합니다(components/AdFitBanner.tsx). */}
         <AdFitBanner className="mt-3" />
       </div>
+
+      {/* 하우투 3단 — 문제 상황 → 단계별 계산 방법 → 주의사항 (2026-12-19).
+          계산기마다 상황·숫자가 달라 howTo 가 있는 페이지만 그립니다. */}
+      {calc.howTo && (
+        <>
+          <section className="px-5 pb-4">
+            <div className="bg-card rounded-2xl p-5">
+              <h2 className="text-base font-bold mb-3 text-accent">
+                {calc.howTo.problemTitle}
+              </h2>
+              {calc.howTo.problem.map((p, i) => (
+                <p
+                  key={i}
+                  className="text-sm text-[#a0a0b0] leading-relaxed mb-3 last:mb-0"
+                >
+                  {p}
+                </p>
+              ))}
+            </div>
+          </section>
+
+          <section className="px-5 pb-4">
+            <div className="bg-card rounded-2xl p-5">
+              <h2 className="text-base font-bold mb-3 text-accent">
+                {calc.howTo.stepsTitle}
+              </h2>
+              <ol className="space-y-4">
+                {calc.howTo.steps.map((s, i) => (
+                  <li key={i}>
+                    <h3 className="text-sm font-bold mb-1.5">{s.title}</h3>
+                    <p className="text-sm text-[#a0a0b0] leading-relaxed">
+                      {s.body}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+
+          <section className="px-5 pb-4">
+            <div className="bg-card rounded-2xl p-5">
+              <h2 className="text-base font-bold mb-3 text-accent">
+                {calc.howTo.cautionTitle}
+              </h2>
+              <ul className="text-sm text-[#a0a0b0] leading-relaxed space-y-2">
+                {calc.howTo.cautions.map((c, i) => (
+                  <li key={i}>• {c}</li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* SEO 콘텐츠 — 서버 렌더링, 크롤러가 읽을 수 있음 */}
       <section className="px-5 pb-4">

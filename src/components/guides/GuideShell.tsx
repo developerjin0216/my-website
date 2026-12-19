@@ -141,7 +141,7 @@ export default function GuideShell({
     "@graph": [
       {
         "@type": "Article",
-        headline: guide.title,
+        headline: guide.h1 ?? guide.title,
         description: guide.description,
         url,
         datePublished: guide.date,
@@ -151,6 +151,19 @@ export default function GuideShell({
         // 조직 이름만 있고 사이트 밖에서 운영자를 확인할 경로(sameAs)가 없었습니다.
         ...authorship(guide.updated),
       },
+      // 화면에 보이는 FAQ 와 1:1 로 같은 내용을 구조화 데이터로도 냅니다 (계산기·도움말과 같은 원칙).
+      ...(guide.faq && guide.faq.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: guide.faq.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ]
+        : []),
       {
         "@type": "BreadcrumbList",
         // 1번 항목의 이름과 주소가 서로 맞아야 합니다. 예전에는 이름이
@@ -211,7 +224,7 @@ export default function GuideShell({
           <span className="text-[#a0a0b0]">제도 해설</span>
         </nav>
         <h1 className="text-2xl font-bold text-accent mt-2">
-          <span aria-hidden="true">{guide.icon}</span> {guide.title}
+          <span aria-hidden="true">{guide.icon}</span> {guide.h1 ?? guide.title}
         </h1>
         <p className="text-sm text-[#a0a0b0] mt-1">{guide.description}</p>
         <p className="text-[11px] text-[#707080] mt-2">
@@ -240,6 +253,23 @@ export default function GuideShell({
         )}
         {children}
       </main>
+
+      {/* FAQ — 글마다 다른 질문만 data/guides.ts 의 faq 에 둡니다. */}
+      {guide.faq && guide.faq.length > 0 && (
+        <section className="px-5 pb-4">
+          <div className="bg-card rounded-2xl p-5">
+            <h2 className="text-base font-bold text-accent mb-4">자주 묻는 질문</h2>
+            <div className="space-y-4">
+              {guide.faq.map((f, i) => (
+                <div key={f.q} id={`faq-${i + 1}`} className="scroll-mt-4">
+                  <h3 className="text-sm font-bold mb-1.5">Q. {f.q}</h3>
+                  <p className="text-sm text-[#a0a0b0] leading-relaxed">{f.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <div className="px-5 pb-4">
         <AdBanner slot="XXXXXXXXXX" format="horizontal" />

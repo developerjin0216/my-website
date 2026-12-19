@@ -9,6 +9,20 @@ export default function MissingPersonPage() {
   return (
     <HelpShell id="missing-person">
       <Drill topic="missing-person" />
+
+      <Sec title="문제 상황 — 아이·치매 어르신이 보이지 않아 바로 움직여야 할 때">
+        <p>
+          실종은 대개 &ldquo;조금 있다 돌아오겠지&rdquo; 하는 사이에 시간이 흐릅니다. 경찰
+          규칙상 신고 접수 후 48시간이 지나면 장기실종으로 분류될 만큼 초기 대응이
+          결정적입니다. 아이·치매환자처럼 법률상 &lsquo;실종아동등&rsquo;은 신고에 대기
+          시간이 필요 없고, 경찰서에 가지 않아도 182로 바로 접수됩니다.
+        </p>
+        <p>
+          순서는 <strong className="text-[#e8e8f0]">182 신고 → 통화 중 준비(최근 사진·옷차림·마지막
+          목격 장소) → 주변 수색과 안전Dream 온라인 신고 병행</strong>입니다. 평소라면
+          오늘 바로 지문 사전등록을 해두는 것이 가장 큰 대비입니다.
+        </p>
+      </Sec>
       <Sec title="1분 요약 — 기다리지 말고 바로 신고">
         <p>1. <strong className="text-[#e8e8f0]">지금 즉시 182</strong>(경찰청 실종신고, 24시간) — &ldquo;시간이 지나야 신고할 수 있다&rdquo;는 건 <strong className="text-[#e8e8f0]">틀린 상식</strong>입니다. 대기 요건이 없고 경찰서에 갈 필요도 없습니다. 납치 등 범죄 정황이 보이면 112가 우선입니다.</p>
         <p>2. 통화하며 준비: <strong className="text-[#e8e8f0]">최근 사진, 오늘 옷차림, 마지막 목격 장소·시각</strong>, (치매 어르신이면) 지병·자주 가던 곳.</p>
@@ -81,6 +95,12 @@ export default function MissingPersonPage() {
           있습니다. 실제 상황에서는 접수 경찰관의 안내가 우선합니다. 통계는
           경찰청·보건복지부 발표 기준.
         </p>
+      </Sec>
+      <Sec title="주의사항 — 흔히 늦어지는 지점">
+        <p>• <strong className="text-[#e8e8f0]">&ldquo;하루 지나야 신고된다&rdquo;는 잘못된 상식입니다.</strong> 신고 대기 요건은 없고 24시간 182로 접수되며, 납치 등 범죄 정황이 보이면 182보다 112가 우선입니다.</p>
+        <p>• <strong className="text-[#e8e8f0]">실종경보 문자는 동의해야 발송됩니다.</strong> 경찰이 보호자 동의를 물으면 동의하세요. 받는 쪽이라면 사진을 확인하고 목격 시 182로 제보하면 됩니다.</p>
+        <p>• <strong className="text-[#e8e8f0]">지문 사전등록 사진은 갱신하세요.</strong> 아이는 크면서 얼굴이 바뀌므로 앱에서 주기적으로 사진을 갱신해야 합니다. 등록 아동은 미등록 아동보다 발견에 걸리는 시간이 훨씬 짧았습니다(경찰청).</p>
+        <p>• <strong className="text-[#e8e8f0]">성인 실종은 절차가 다를 수 있습니다.</strong> 18세 이상이고 치매·장애가 없다면 대응 절차가 달라질 수 있어 접수 경찰관의 안내가 우선입니다.</p>
       </Sec>
     </HelpShell>
   );

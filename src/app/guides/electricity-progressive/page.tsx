@@ -9,6 +9,21 @@ export const metadata = buildGuideMetadata("electricity-progressive");
 export default function ElectricityProgressiveGuide() {
   return (
     <GuideShell id="electricity-progressive">
+      <Sec title="문제 상황 — 여름 전기요금 고지서가 지난달보다 갑자기 뛰었을 때">
+        <p>
+          지난달과 사용량은 크게 다르지 않은 것 같은데 고지서 금액이 몇만 원씩
+          올라 있으면, 어디서부터 줄여야 할지 감이 잡히지 않습니다. 주택용
+          전기요금은 많이 쓴 만큼 조금씩 비싸지는 구조가 아니라 구간을 넘어설
+          때마다 단가가 한 번에 뛰기 때문에, 사용량과 금액이 비례해 보이지 않는
+          것이 정상입니다.
+        </p>
+        <p>
+          이 글은 <strong className="text-[#e8e8f0]">구간·단가 확인 → 청구서 항목과
+          실제 금액 계산 → 절약할 곳 고르기</strong> 순서로 읽도록 구성했습니다.
+          마지막 항목은 계산 결과가 실제 고지서와 다르게 나오는 이유입니다.
+        </p>
+      </Sec>
+
       <Sec title="누진제란 무엇인가?">
         <p>
           주택용 전기요금은 <strong className="text-[#e8e8f0]">쓰면 쓸수록 단가가 비싸지는
@@ -100,6 +115,28 @@ export default function ElectricityProgressiveGuide() {
           에서 저압/고압을 선택해 비교해보세요.
         </p>
       </Sec>
+      <Sec title="주의사항 — 계산 결과가 실제 고지서와 어긋나는 이유">
+        <p>
+          <strong className="text-[#e8e8f0]">검침 기간이 달력상의 한 달과 다릅니다.</strong>{" "}
+          한전 검침일이 매달 1일이 아닌 세대는 같은 8월에 쓴 전기가 7월 고지서와
+          8월 고지서로 나뉘어 들어갑니다. 누진 구간은 검침 주기가 바뀔 때마다
+          1구간부터 다시 시작하지만, 검침일이 월 중순이면 더웠던 며칠이 어느
+          주기에 들어가느냐에 따라 같은 생활 패턴에서도 월별 금액이 달라집니다.
+        </p>
+        <p>
+          <strong className="text-[#e8e8f0]">연료비조정단가는 분기마다 바뀝니다.</strong>{" "}
+          이 글의 단가·요금은 2026년 4분기(10~12월) 한국전력 주택용 요금표 기준이고,
+          연료비조정단가는 매 분기 고시됩니다. 새 분기가 시작되면 같은 사용량이라도
+          몇 원씩 달라질 수 있습니다.
+        </p>
+        <p>
+          <strong className="text-[#e8e8f0]">아파트 관리비 고지서의 전기료는 다릅니다.</strong>{" "}
+          단지 전체가 고압으로 계약한 아파트는 세대 전기료 외에 공용부 전기료가
+          관리비에 따로 붙습니다. 고지서의 세대 전기료만 계산기와 비교하면 차이가
+          나는 이유입니다.
+        </p>
+      </Sec>
+
       <WorkedExamples
         id="guide:electricity-progressive"
         inline
