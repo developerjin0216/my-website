@@ -1,16 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BRAND, CONTACT_EMAIL } from "@/lib/site";
+import { BRAND, CONTACT_EMAIL, INFO_SITE_NAME } from "@/lib/site";
 
 // 문의 페이지 — 애드센스 심사와 E-E-A-T 에서 "연락할 수 있는 운영자"의 증거가 됩니다.
 // 2026-11-18: 퀴즈 서비스가 삭제되었는데도 문의 항목에 "퀴즈 문제·해설 오류",
 // "퀴즈 카테고리"가 남아 있었습니다. 지금 실제로 운영하는 서비스 기준으로 다시 썼습니다.
 
+const CONTACT_TITLE = `문의하기 - ${BRAND}`;
+const CONTACT_DESCRIPTION =
+  "8282114 생활안내 문의 — 계산기·안내 내용의 오류 제보, 콘텐츠 제안, 광고·제휴, 개인정보 관련 문의를 받습니다.";
+
 export const metadata: Metadata = {
-  title: { absolute: `문의하기 - ${BRAND}` },
-  description:
-    "8282114 생활안내 문의 — 계산기·안내 내용의 오류 제보, 콘텐츠 제안, 광고·제휴, 개인정보 관련 문의를 받습니다.",
+  title: { absolute: CONTACT_TITLE },
+  description: CONTACT_DESCRIPTION,
   alternates: { canonical: "/contact" },
+  openGraph: {
+    title: CONTACT_TITLE,
+    description: CONTACT_DESCRIPTION,
+    url: "/contact",
+    siteName: INFO_SITE_NAME,
+    locale: "ko_KR",
+    type: "website",
+  },
 };
 
 export default function ContactPage() {
@@ -139,6 +150,81 @@ export default function ContactPage() {
               날짜도 그날로 바꿉니다. 그 번호가 어느 안내에서 나온 것인지(기관
               홈페이지 주소나 공지 링크)를 같이 보내주시면 바로 대조할 수 있습니다.
             </p>
+          </section>
+
+          <section>
+            <h2 className="text-base font-bold text-white mb-2">자주 묻는 문의</h2>
+            <div className="space-y-4">
+              <div>
+                <h3 className="text-sm font-semibold text-[#e8e8f0] mb-1 break-keep">
+                  Q. 계산 결과가 실제와 다르다고 느껴요
+                </h3>
+                <p className="text-[#a0a0b0] leading-relaxed break-keep">
+                  어떤 계산기에 어떤 값을 넣었을 때 무엇이 나왔는지, 맞다고 보는
+                  근거(고시·공식 안내 링크)를 함께 보내주세요. 확인 후 계산식과
+                  설명글을 함께 고치거나, 왜 그 값이 나오는지 회신드립니다.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold text-[#e8e8f0] mb-1 break-keep">
+                  Q. 광고·제휴 문의는 어떻게 하나요?
+                </h3>
+                <p className="text-[#a0a0b0] leading-relaxed break-keep">
+                  제목에 &lsquo;광고&rsquo;나 &lsquo;제휴&rsquo;를 적고 매체명·내용·희망
+                  지면을 함께 보내주세요. 광고는 콘텐츠 열람을 방해하지 않는
+                  위치로 한정하며, 돈을 받고 본문을 쓰는 대가성 의뢰는 받지
+                  않습니다.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold text-[#e8e8f0] mb-1 break-keep">
+                  Q. 글을 인용하거나 소개해도 되나요?
+                </h3>
+                <p className="text-[#a0a0b0] leading-relaxed break-keep">
+                  출처(8282114.xyz)와 링크를 밝히고 일부를 인용하는 것은
+                  허용됩니다. 글 전체를 복제하거나 상업적으로 재배포하려면 사전에
+                  문의해 주세요.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold text-[#e8e8f0] mb-1 break-keep">
+                  Q. 개인정보가 걱정돼요
+                </h3>
+                <p className="text-[#a0a0b0] leading-relaxed break-keep">
+                  회원가입과 로그인이 없고 이름·연락처를 수집하지 않습니다. 문의
+                  메일은 답변 후 필요 없으면 삭제합니다. 자세한 내용은{" "}
+                  <Link href="/privacy" className="text-accent hover:underline">
+                    개인정보처리방침
+                  </Link>
+                  에 있습니다.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-base font-bold text-white mb-2">문의 전에 확인해 보세요</h2>
+            <ul className="list-disc pl-5 space-y-1 text-[#a0a0b0]">
+              <li>
+                {" "}
+                <Link href="/about" className="text-accent hover:underline">
+                  사이트 소개
+                </Link>
+                {" — "}운영자·콘텐츠 작성 기준·검증 절차
+              </li>
+              <li>
+                <Link href="/terms" className="text-accent hover:underline">
+                  이용약관
+                </Link>
+                {" — "}이용 조건·광고·저작권·면책 범위
+              </li>
+              <li>
+                <Link href="/privacy" className="text-accent hover:underline">
+                  개인정보처리방침
+                </Link>
+                {" — "}쿠키·통계·문의 메일 처리
+              </li>
+            </ul>
           </section>
 
           <section>

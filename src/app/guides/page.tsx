@@ -4,7 +4,7 @@ import AdBanner from "@/components/AdBanner";
 import SiteNav from "@/components/SiteNav";
 import { guides } from "@/data/guides";
 import { getCalc } from "@/data/calculators";
-import { BRAND, CALC_URL } from "@/lib/site";
+import { BRAND, CALC_URL, INFO_SITE_NAME } from "@/lib/site";
 
 // 허브 페이지가 링크 목록만으로 끝나면 색인되지 않습니다. 실제로 이 페이지는
 // 사람이 읽는 글자가 806자뿐이라 "Crawled - currently not indexed" 후보였습니다.
@@ -50,11 +50,22 @@ const SITUATIONS: { when: string; go: string; href: string; why: string }[] = [
   },
 ];
 
+const GUIDES_TITLE = `생활 가이드 - ${BRAND}`;
+const GUIDES_DESCRIPTION =
+  "4대보험 요율, 전기요금 누진제, 퇴직금 지급 기준까지 — 생활 계산기와 함께 보는 알기 쉬운 생활 정보 가이드입니다.";
+
 export const metadata: Metadata = {
-  title: { absolute: `생활 가이드 - ${BRAND}` },
-  description:
-    "4대보험 요율, 전기요금 누진제, 퇴직금 지급 기준까지 — 생활 계산기와 함께 보는 알기 쉬운 생활 정보 가이드입니다.",
+  title: { absolute: GUIDES_TITLE },
+  description: GUIDES_DESCRIPTION,
   alternates: { canonical: `${CALC_URL}/guides` },
+  openGraph: {
+    title: GUIDES_TITLE,
+    description: GUIDES_DESCRIPTION,
+    url: `${CALC_URL}/guides`,
+    siteName: INFO_SITE_NAME,
+    locale: "ko_KR",
+    type: "website",
+  },
 };
 
 export default function GuidesPage() {

@@ -1,16 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BRAND, CONTACT_EMAIL } from "@/lib/site";
+import { BRAND, CONTACT_EMAIL, INFO_SITE_NAME } from "@/lib/site";
 
 // 이용약관 — 2026-11-18: 삭제된 퀴즈·퀴즈 배틀 조항을 지우고 실제 서비스 기준으로 다시 썼습니다.
 // 광고·제휴와 저작권 조항을 더했습니다 — 이 사이트는 쿠팡 파트너스 배너로 운영되고,
 // 글을 그대로 복사해 가는 곳이 있어 기준을 약관에 적어두는 편이 낫습니다.
 
+const TERMS_TITLE = `이용약관 - ${BRAND}`;
+const TERMS_DESCRIPTION =
+  "8282114 생활안내 이용약관입니다. 긴급 상황 안내, 생활 계산기, 생활·서류 도구, 도로 CCTV, 영문 가이드의 이용 조건과 광고·저작권·면책 범위를 정합니다.";
+
 export const metadata: Metadata = {
-  title: { absolute: `이용약관 - ${BRAND}` },
-  description:
-    "8282114 생활안내 이용약관입니다. 긴급 상황 안내, 생활 계산기, 생활·서류 도구, 도로 CCTV, 영문 가이드의 이용 조건과 광고·저작권·면책 범위를 정합니다.",
+  title: { absolute: TERMS_TITLE },
+  description: TERMS_DESCRIPTION,
   alternates: { canonical: "/terms" },
+  openGraph: {
+    title: TERMS_TITLE,
+    description: TERMS_DESCRIPTION,
+    url: "/terms",
+    siteName: INFO_SITE_NAME,
+    locale: "ko_KR",
+    type: "website",
+  },
 };
 
 export default function TermsPage() {
@@ -21,10 +32,22 @@ export default function TermsPage() {
           ← 홈으로
         </Link>
         <h1 className="text-2xl font-bold text-accent">이용약관</h1>
+        <p className="text-xs text-[#606070] mt-1">시행일 2026-05-07 · 개정 2026-12-19</p>
       </header>
 
       <div className="flex-1 px-5 py-6">
         <div className="bg-card rounded-2xl p-5 text-sm text-[#c0c8d8] leading-relaxed space-y-5">
+          <section className="border border-[#2a3a5a] rounded-xl p-4">
+            <h2 className="text-base font-bold text-white mb-2">핵심 요약</h2>
+            <ul className="list-disc pl-5 space-y-1 text-[#a0a0b0]">
+              <li>모든 기능은 무료이고 회원가입·로그인이 없습니다</li>
+              <li>안내 글과 계산 결과는 참고용이며 법률·의료·세무 자문이 아닙니다</li>
+              <li>서비스는 Google AdSense 광고와 쿠팡 파트너스 제휴 배너로 운영됩니다</li>
+              <li>출처를 밝힌 일부 인용은 환영하며, 글 전체 복제·상업 재배포는 사전 문의가 필요합니다</li>
+              <li>본문에 적힌 조항이 기준이며, 아래는 이해를 돕기 위한 요약입니다</li>
+            </ul>
+          </section>
+
           <section>
             <h2 className="text-base font-bold text-white mb-2">제1조 (목적)</h2>
             <p>
@@ -121,16 +144,38 @@ export default function TermsPage() {
           </section>
 
           <section>
-            <h2 className="text-base font-bold text-white mb-2">제9조 (약관의 변경)</h2>
+            <h2 className="text-base font-bold text-white mb-2">제9조 (개인정보의 보호)</h2>
             <p>
-              본 약관은 2026년 5월 7일부터 시행됩니다. 약관이 변경될 경우 본
-              페이지를 통해 공지하며, 변경된 약관은 공지 후 7일이 경과한 시점부터
-              효력이 발생합니다.
+              서비스는 이용자의 개인정보를 개인정보처리방침에 따라 취급합니다.
+              회원가입 절차가 없어 계정 정보를 수집하지 않으며, 계산기 입력값과 도구에
+              올린 파일은 서버로 전송되지 않습니다. 자세한 내용은{" "}
+              <Link href="/privacy" className="text-accent underline">
+                개인정보처리방침
+              </Link>
+              을 참고하세요.
             </p>
           </section>
 
           <section>
-            <h2 className="text-base font-bold text-white mb-2">제10조 (문의)</h2>
+            <h2 className="text-base font-bold text-white mb-2">제10조 (준거법 및 분쟁 해결)</h2>
+            <p>
+              본 약관은 대한민국 법률에 따라 해석됩니다. 서비스 이용과 관련하여 분쟁이
+              발생한 경우 운영자와 이용자는 성실히 협의하여 해결하도록 하며, 협의가
+              이루어지지 않으면 민사소송법에 따른 관할 법원을 제1심 법원으로 합니다.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-base font-bold text-white mb-2">제11조 (약관의 변경)</h2>
+            <p>
+              본 약관은 2026년 5월 7일부터 시행되었고, 2026년 12월 19일 일부 조항(개인정보·
+              준거법·저작권 안내)을 보완했습니다. 약관이 변경될 경우 본 페이지를 통해
+              공지하며, 변경된 약관은 공지 후 7일이 경과한 시점부터 효력이 발생합니다.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-base font-bold text-white mb-2">제12조 (문의)</h2>
             <p>
               서비스 이용 관련 문의:{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent underline">

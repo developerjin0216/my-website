@@ -36,9 +36,9 @@ export const enGuides: EnGuide[] = [
   {
     id: "emergency-numbers",
     title: "Emergency Numbers in Korea",
-    metaTitle: "Emergency Numbers in Korea (2026) - 112, 119 & English Help Lines",
+    metaTitle: "Emergency Numbers in Korea: 112, 119 & 1330",
     description:
-      "Every emergency number that works in Korea: 112 police, 119 fire and ambulance, plus the English-speaking help lines (1330, 1345, BBB) that interpret for you when you cannot speak Korean.",
+      "Korea's emergency numbers: 112 police, 119 fire and ambulance, plus English help lines like 1330, 1345 and BBB that interpret when you cannot speak Korean.",
     icon: "🚨",
     date: "2026-09-09",
     koId: "emergency-numbers",
@@ -71,9 +71,9 @@ export const enGuides: EnGuide[] = [
   {
     id: "night-hospital",
     title: "Sick at Night or on a Holiday in Korea",
-    metaTitle: "24-Hour Hospitals & Night Pharmacies in Korea - E-Gen Guide for Foreigners",
+    metaTitle: "Night Hospitals & Pharmacies in Korea",
     description:
-      "How to find an open hospital, emergency room, or late-night pharmacy anywhere in Korea using the official E-Gen service, what you can buy at convenience stores, and what an ER visit costs without Korean insurance.",
+      "How to find an open hospital, ER or late-night pharmacy in Korea with the official E-Gen service — and what an ER visit costs without Korean insurance.",
     icon: "🏥",
     date: "2026-09-09",
     koId: "night-hospital",
@@ -105,9 +105,9 @@ export const enGuides: EnGuide[] = [
   {
     id: "lost-card",
     title: "Lost Wallet, Card or ARC in Korea",
-    metaTitle: "Lost Your Wallet or Card in Korea - Freeze, Police Lost & Found, ARC Reissue",
+    metaTitle: "Lost Card or Wallet in Korea: Freeze & Report",
     description:
-      "The exact order to follow after losing a wallet in Korea: freeze every card with one call, search the national police Lost & Found portal (Lost112), and reissue your ARC or passport correctly.",
+      "Lost your wallet in Korea? Freeze every card with one call, search the police Lost & Found portal (Lost112), and reissue your ARC or passport.",
     icon: "💳",
     date: "2026-09-09",
     koId: "lost-card",
@@ -139,9 +139,9 @@ export const enGuides: EnGuide[] = [
   {
     id: "lost-phone",
     title: "Lost Phone in Korea",
-    metaTitle: "Lost Your Phone in Korea - Track, Suspend, IMEI Block & Where to Look",
+    metaTitle: "Lost Phone in Korea: Track, Suspend, Block IMEI",
     description:
-      "Track it, lock it, suspend the line, and block the IMEI so the phone is a brick to anyone else — plus where lost phones actually turn up in Korea: subway lost centers, taxis, and Lost112.",
+      "Track, lock, suspend the line and block the IMEI so a lost phone is useless to anyone else — plus where phones turn up: subway lost centers, taxis and Lost112.",
     icon: "📱",
     date: "2026-09-09",
     koId: "lost-phone",
@@ -168,9 +168,9 @@ export const enGuides: EnGuide[] = [
   {
     id: "jeonse-scam",
     title: "Renting in Korea Without Getting Scammed",
-    metaTitle: "Jeonse & Rental Scams in Korea - Deposit Safety Checklist for Foreigners",
+    metaTitle: "Jeonse & Rental Scams in Korea: Deposit Safety",
     description:
-      "Korea's jeonse and wolse deposits are huge by global standards — and so are the scams. How to read the property register, verify the landlord, protect your deposit with a fixed-date stamp and insurance, and the red flags that mean walk away.",
+      "Jeonse and wolse deposits in Korea are huge — and so are the scams. Read the property register, verify the landlord, protect your deposit and spot red flags.",
     icon: "🏠",
     date: "2026-09-09",
     koId: "jeonse-check",
@@ -202,9 +202,9 @@ export const enGuides: EnGuide[] = [
   {
     id: "scam-calls",
     title: "Scam Calls & Smishing in Korea",
-    metaTitle: "Phone Scams Targeting Foreigners in Korea - Voice Phishing, Smishing, Money Mules",
+    metaTitle: "Phone Scams in Korea: Voice Phishing & Smishing",
     description:
-      "The scripts scammers use on foreigners in Korea — fake immigration officers, delivery smishing, prosecutor impersonation — what to do in the first 10 minutes if you paid, and why 'easy money transfer jobs' can make you a criminal.",
+      "Scam scripts used on foreigners in Korea — fake immigration officers, delivery smishing, prosecutor impersonation — and what to do in the first 10 minutes.",
     icon: "🎣",
     date: "2026-09-09",
     koId: "voice-phishing",
@@ -236,7 +236,7 @@ export const enGuides: EnGuide[] = [
   {
     "id": "medical-cost",
     "title": "Hospital Bills You Cannot Pay in Korea",
-    "metaTitle": "Can't Pay Your Hospital Bill in Korea? Emergency Medical Costs Guide for Foreigners",
+    "metaTitle": "Can't Pay a Hospital Bill in Korea? What to Do",
     "description": "No money for an ER or hospital bill in Korea? How foreigners can use deferred payment, 129 emergency welfare, NHIS rules, and travel insurance claims.",
     "icon": "💸",
     "date": "2026-09-09",
@@ -293,7 +293,7 @@ export const enGuides: EnGuide[] = [
   {
     "id": "unpaid-wages",
     "title": "Unpaid Wages in Korea",
-    "metaTitle": "Unpaid Wages in Korea: How Foreign Workers Get Paid (2026 Guide)",
+    "metaTitle": "Unpaid Wages in Korea: Foreign Worker Guide",
     "description": "Employer not paying you in Korea? How foreign workers — including E-9 and part-timers — file a labor complaint, get free help, and recover unpaid wages.",
     "icon": "💼",
     "date": "2026-09-09",
@@ -351,7 +351,7 @@ export const enGuides: EnGuide[] = [
   {
     "id": "car-accident",
     "title": "Car Accident in Korea",
-    "metaTitle": "Car Accident in Korea: What to Do — Step-by-Step Guide for Foreigners",
+    "metaTitle": "Car Accident in Korea: What to Do, Step by Step",
     "description": "What to do after a car accident in Korea: 112/119 calls, insurer dispatch, dashcam evidence, Jeju rental cars, fault ratios, and hit-and-run compensation.",
     "icon": "🚗",
     "date": "2026-09-09",
@@ -408,7 +408,7 @@ export const enGuides: EnGuide[] = [
   {
     "id": "natural-disaster",
     "title": "Typhoons, Floods & Earthquakes in Korea",
-    "metaTitle": "Korea Emergency Alerts in English: Typhoon, Flood & Earthquake Guide for Foreigners",
+    "metaTitle": "Korea Emergency Alerts in English: What to Do",
     "description": "How to get Korea's emergency alerts in English, what the alert levels mean, and exactly what to do in a typhoon, flood, or earthquake as a foreigner.",
     "icon": "🌊",
     "date": "2026-09-09",
@@ -465,8 +465,8 @@ export const enGuides: EnGuide[] = [
   {
     "id": "korean-etiquette",
     "title": "Korean Etiquette for Everyday Situations",
-    "metaTitle": "Korean Etiquette Guide: What to Do at a Funeral, Wedding, Dinner Table and on the Subway",
-    "description": "Invited to a Korean funeral and not sure whether to bow? This practical guide covers the funeral hall step by step (bowing or a moment of silence, condolence money, what to wear and say), weddings, greetings, the dinner table, visiting a home, and subway manners — for foreigners living in Korea.",
+    "metaTitle": "Korean Etiquette: Funerals, Weddings & Dining",
+    "description": "Invited to a Korean funeral and not sure whether to bow? Practical tips for funeral halls, condolence money, weddings, greetings, table manners and the subway.",
     "icon": "🙇",
     "date": "2026-11-05",
     "related": [

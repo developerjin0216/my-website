@@ -8,16 +8,56 @@ import { helpTopics } from "@/data/help";
 // 섹션 규모는 데이터에서 셉니다. 손으로 적어 두면 "계산기 19종"(실제 20종),
 // "대처 매뉴얼 18편"(실제 27편)처럼 소개글이 조용히 사실과 어긋납니다.
 
+const ABOUT_TITLE = "사이트 소개 - 8282114";
+const ABOUT_DESCRIPTION =
+  "8282114 소개 — 급할 때 찾는 생활 안내와 계산기를 누가, 어떤 기준으로 만드는지, 정보 출처와 갱신 원칙을 안내합니다.";
+
 export const metadata: Metadata = {
-  title: { absolute: "사이트 소개 - 8282114" },
-  description:
-    "8282114 소개 — 급할 때 찾는 생활 안내와 계산기를 누가, 어떤 기준으로 만드는지, 정보 출처와 갱신 원칙을 안내합니다.",
+  title: { absolute: ABOUT_TITLE },
+  description: ABOUT_DESCRIPTION,
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: ABOUT_TITLE,
+    description: ABOUT_DESCRIPTION,
+    url: "/about",
+    siteName: INFO_SITE_NAME,
+    locale: "ko_KR",
+    type: "website",
+  },
 };
 
 // 사이트 소개는 E-E-A-T의 뿌리입니다. 누가 어떤 기준으로 만드는지가
 // 구조화 데이터로도 드러나야 합니다 (기존에는 스키마가 전혀 없었습니다).
 const OPERATOR = "뚱피바라";
+
+// 2026-12-19 — 사이트 소개 보강. "누가·무엇을·어떻게"를 묻는 질문에 짧게 답합니다.
+// 사실과 어긋나는 내용(운영 기간·인증·수상 등)은 넣지 않습니다.
+const ABOUT_FAQ: { q: string; a: string }[] = [
+  {
+    q: "8282114는 무료인가요?",
+    a: "무료입니다. 회원가입·로그인·결제가 없고 모든 안내·계산기·도구를 제한 없이 이용할 수 있습니다. 서비스는 광고와 쿠팡 파트너스 제휴 배너로 운영합니다.",
+  },
+  {
+    q: "누가 만드나요?",
+    a: "개인 운영자 뚱피바라(개발자, 필명)가 2026년부터 기획·집필·개발·검수를 혼자 맡고 있습니다. 회사나 기관이 아니라 개인 사이트입니다.",
+  },
+  {
+    q: "수치는 어디서 확인하나요?",
+    a: "법령·고시와 소관 기관(고용노동부·금융감독원·국세청·국민건강보험공단·한국전력 등)의 공식 안내를 먼저 확인합니다. 요율은 공용 파일 한 곳에 두어 계산기·예시·가이드가 같은 값을 쓰게 하고, 각 페이지 하단에 출처와 확인 날짜를 적습니다.",
+  },
+  {
+    q: "계산기 결과가 실제와 다른데요?",
+    a: "계산기는 공개된 요율에 입력값을 넣어 계산하는 참고 도구입니다. 실제 수급 자격·세액·보상은 개별 사정에 따라 달라지므로, 판정이 필요하면 1350(고용노동부)·1332(금융감독원)·110(국민콜) 같은 공식 창구에 문의하세요.",
+  },
+  {
+    q: "글을 인용하거나 소개해도 되나요?",
+    a: "출처(8282114.xyz)와 링크를 밝히고 일부를 인용하는 것은 환영합니다. 글 전체를 복제하거나 상업적으로 재배포하려면 사전에 문의해 주세요.",
+  },
+  {
+    q: "개인정보를 수집하나요?",
+    a: "회원가입 절차가 없고 이름·연락처를 직접 수집하지 않습니다. 계산기 입력값과 도구에 올린 파일은 브라우저 안에서만 처리되어 서버로 전송되지 않습니다. 자세한 내용은 개인정보처리방침에 있습니다.",
+  },
+];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -49,6 +89,14 @@ const jsonLd = {
         "전기요금",
         "한국 생활 정보",
       ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: ABOUT_FAQ.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
     },
   ],
 };
@@ -174,7 +222,7 @@ export default function AboutPage() {
             <h2 className="text-base font-bold text-white mb-2">운영 원칙</h2>
             <ul className="list-disc pl-5 space-y-1 text-[#a0a0b0]">
               <li>계산기 입력값과 도구에 올린 파일은 서버로 전송하지 않습니다 — 브라우저 안에서만 처리됩니다</li>
-              <li>광고와 제휴 수수료로 운영합니다. 현재 노출되는 것은 쿠팡 파트너스 제휴 배너이며, 제휴 링크에는 수수료를 받는다는 사실을 함께 표시합니다</li>
+              <li>광고와 제휴 수수료로 운영합니다. 광고는 Google AdSense와 쿠팡 파트너스 제휴 배너로 게재하며, 제휴 링크에는 수수료를 받는다는 사실을 함께 표시합니다</li>
               <li>광고·제휴는 콘텐츠 열람을 방해하지 않는 위치에만 배치합니다. 본문 중간을 끊거나 화면을 덮는 형태는 쓰지 않습니다</li>
               <li>오류·개선 제보를 환영하며, 확인 후 빠르게 반영합니다</li>
             </ul>
@@ -231,6 +279,20 @@ export default function AboutPage() {
               각 페이지 아래에는 마지막으로 확인한 날짜와 근거 기관을 적어둡니다.
               오래된 날짜가 보이면 그만큼 의심하고 보셔도 됩니다.
             </p>
+          </section>
+
+          <section>
+            <h2 className="text-base font-bold text-white mb-2">자주 묻는 질문</h2>
+            <div className="space-y-4">
+              {ABOUT_FAQ.map((f) => (
+                <div key={f.q}>
+                  <h3 className="text-sm font-semibold text-[#e8e8f0] mb-1 break-keep">
+                    Q. {f.q}
+                  </h3>
+                  <p className="text-[#a0a0b0] leading-relaxed break-keep">{f.a}</p>
+                </div>
+              ))}
+            </div>
           </section>
 
           <section>
