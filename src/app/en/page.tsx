@@ -7,7 +7,7 @@ import { ROOT_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: `${EN_SITE_NAME} - Practical English Guides for Living in Korea` },
   description:
-    "Emergency numbers, late-night hospitals and pharmacies, lost cards and phones, rental deposit safety, and phone scams — practical, sourced guides in English for foreigners living in or visiting Korea.",
+    "Emergency numbers, night hospitals, lost cards, rental deposit safety and phone scams — practical, sourced guides in English for foreigners in Korea.",
   alternates: {
     canonical: `${ROOT_URL}/en`,
     languages: {

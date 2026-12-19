@@ -95,13 +95,39 @@ export default async function HighwayPage({
   const gap = worstGapOf(h);
   const url = `${ROOT_URL}${pathOf(h.slug)}`;
 
+  // 2026-12-19 — 대표 노선에만 적어 둔 구간 안내·FAQ (data/cctvRoadNotes.ts).
+  // FAQ 답변의 {name}·{count}·{snapshot} 은 지금 이 페이지의 값으로 치환합니다.
+  const faq = (note?.faq ?? []).map((f) => ({
+    q: f.q,
+    a: f.a
+      .replace(/\{name\}/g, h.name)
+      .replace(/\{count\}/g, String(cams.length))
+      .replace(/\{snapshot\}/g, SNAPSHOT_DATE),
+  }));
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: ROOT_SITE_NAME, item: ROOT_URL },
-      { "@type": "ListItem", position: 2, name: "전국 도로 CCTV", item: `${ROOT_URL}/tools/cctv` },
-      { "@type": "ListItem", position: 3, name: `${h.name} CCTV`, item: url },
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: ROOT_SITE_NAME, item: ROOT_URL },
+          { "@type": "ListItem", position: 2, name: "전국 도로 CCTV", item: `${ROOT_URL}/tools/cctv` },
+          { "@type": "ListItem", position: 3, name: `${h.name} CCTV`, item: url },
+        ],
+      },
+      ...(faq.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: faq.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 
@@ -208,6 +234,38 @@ export default async function HighwayPage({
             <p className="text-sm text-[#c0c8d8] leading-relaxed break-keep">
               {note.watch}
             </p>
+          </section>
+        )}
+
+        {/* 2026-12-19 — 노선별 구간 안내(대표 노선만). 노선 이름·지점 이름으로 확인되는
+            사실과 일반적인 운전 주의만 적습니다. */}
+        {note?.sections?.map((s) => (
+          <section key={s.heading} className="bg-card rounded-2xl p-5">
+            <h2 className="text-base font-bold text-accent mb-3">{s.heading}</h2>
+            <div className="space-y-2">
+              {s.paragraphs.map((p, i) => (
+                <p key={i} className="text-sm text-[#c0c8d8] leading-relaxed break-keep">
+                  {p}
+                </p>
+              ))}
+            </div>
+          </section>
+        ))}
+
+        {/* 2026-12-19 — 노선별 FAQ(대표 노선만) + FAQPage 구조화 데이터 */}
+        {faq.length > 0 && (
+          <section className="bg-card rounded-2xl p-5">
+            <h2 className="text-base font-bold text-accent mb-3">자주 묻는 질문</h2>
+            <div className="space-y-4">
+              {faq.map((f) => (
+                <div key={f.q}>
+                  <h3 className="text-sm font-semibold text-[#e8e8f0] mb-1 break-keep">
+                    Q. {f.q}
+                  </h3>
+                  <p className="text-sm text-[#a0a0b0] leading-relaxed break-keep">{f.a}</p>
+                </div>
+              ))}
+            </div>
           </section>
         )}
 

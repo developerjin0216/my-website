@@ -14,6 +14,76 @@ import { CONTACT_EMAIL, ROOT_SITE_NAME, ROOT_URL } from "@/lib/site";
 const PATH = "/tools/cctv/national-parks";
 const parks = [...new Set(PARK_CAMS.map((c) => c.park))];
 
+// 공원별로 카메라를 묶습니다 — 목록(ParkViewer)은 18대를 평면으로 늘어놓기 때문에
+// "지리산 카메라가 몇 대인지, 어느 지점인지"는 표로 따로 보여줍니다(2026-12-19).
+const CAM_GROUPS = parks.map((park) => {
+  const cams = PARK_CAMS.filter((c) => c.park === park);
+  return {
+    park,
+    region: cams[0].region,
+    kind: cams[0].kind,
+    spots: cams.map((c) => c.spot),
+  };
+});
+
+// 계절·상황별로 먼저 볼 공원 — 데이터(PARK_CAMS)에 없는 공원 이름을 적으면 빌드가 멈춥니다.
+const SEASONS: { title: string; parks: string[]; note: string }[] = [
+  {
+    title: "🍁 가을 단풍 (10~11월)",
+    parks: ["내장산", "설악산", "치악산", "주왕산", "소백산", "계룡산", "덕유산", "무등산"],
+    note: "내장산 108 단풍길처럼 이름에 단풍길이 들어간 카메라가 단풍을 보기 가장 직접적입니다. 같은 공원에서도 해발과 사면에 따라 물드는 시기가 다르니 정상 부근 영상으로 얼마나 들었는지 본 뒤, 입구·탐방로 상황은 국립공원공단 공원별 알림에서 확인하세요.",
+  },
+  {
+    title: "❄️ 겨울 눈꽃·설경 (12~2월)",
+    parks: ["설악산", "태백산", "오대산", "덕유산", "소백산", "지리산"],
+    note: "눈꽃·설경은 정상 부근 카메라가 가장 확실합니다. 영상에 눈이 보이면 탐방로는 이미 얼어 있을 수 있으니 아이젠·장갑을 챙기고, 대설 특보와 통제 구간을 먼저 확인하세요. 해가 짧은 계절이라 하산 시간을 넉넉히 잡아야 합니다.",
+  },
+  {
+    title: "🌅 일출·해돋이",
+    parks: ["지리산", "태백산", "설악산", "주왕산", "계룡산"],
+    note: "일출 명소로 알려진 정상·능선 카메라입니다. 해 뜨기 직전에 구름이 낮게 깔려 있으면 해는 보이지 않습니다. 전날 저녁과 출발 직전에 한 번 더 확인하고, 새벽 산행은 헤드랜턴과 보온 장비를 준비하세요.",
+  },
+  {
+    title: "🌊 바다·해안",
+    parks: ["태안해안", "변산반도", "한려해상", "다도해해상"],
+    note: "산 정상 카메라와 달리 해변·갯벌·해안 탐방로를 비춥니다. 물때와 너울성 파랑은 영상만으로 판단하기 어렵습니다. 기상청 해상 특보를 함께 보고, 갯벌에 들어갈 때는 밀물 시각을 확인하세요.",
+  },
+];
+
+const unknownSeasonParks = SEASONS.flatMap((s) => s.parks).filter((p) => !parks.includes(p));
+if (unknownSeasonParks.length > 0) {
+  throw new Error(
+    `국립공원 CCTV 계절 안내에 없는 공원 이름: ${[...new Set(unknownSeasonParks)].join(", ")}`
+  );
+}
+
+const FAQ: { q: string; a: string }[] = [
+  {
+    q: "국립공원 CCTV 영상은 무료인가요?",
+    a: "무료입니다. 국립공원공단이 누리집에 공개한 실시간 영상을 브라우저가 그대로 받아 보여줍니다. 회원가입이나 앱 설치가 필요 없고, 운영자를 거치지 않습니다.",
+  },
+  {
+    q: "영상이 '잠시 멈춤'으로 나오는 이유는 무엇인가요?",
+    a: "공단 안내대로 현장 기상과 통신 상황에 따라 송출이 잠시 멈출 수 있습니다. 공원에 안개가 끼거나 비·눈이 강할 때도 화면이 멈추거나 흐려질 수 있으니 잠시 후 다시 확인하세요.",
+  },
+  {
+    q: "단풍·눈꽃은 어느 카메라로 보는 게 좋나요?",
+    a: "가을에는 내장산 108 단풍길·설악산 울산바위·주왕산 기암·치악산 상원사, 겨울에는 설악산 울산바위·태백산 천제단·덕유산 설천봉·오대산 두로령·소백산 연화봉 같은 정상·능선 카메라가 참고가 됩니다. 같은 시기라도 해발에 따라 차이가 크니 위의 '공원별 카메라'에서 위치와 구분(산/바다)을 확인하세요.",
+  },
+  {
+    q: "CCTV로 입산 통제 여부를 알 수 있나요?",
+    a: "알 수 없습니다. 카메라 한 대는 한 지점만 비추므로 탐방로 전체가 열려 있는지는 영상으로 판단할 수 없습니다. 국립공원공단 누리집의 공원별 알림에서 통제 구간을 확인하세요.",
+  },
+  {
+    q: "산행 중 다치거나 조난하면 어디로 연락하나요?",
+    a: "긴급 구조는 119입니다. 등산로 이정표에 적힌 위치 번호나 간판을 알려주면 위치 전달이 빠릅니다. 산행 전 준비와 야외 상해 대처는 급할 때 생활안내의 야외 상해·응급 처치 안내를 참고하세요.",
+  },
+  {
+    q: "바다를 비추는 카메라는 몇 곳인가요?",
+    a: `${PARK_CAMS.filter((c) => c.kind === "바다").length}곳입니다. 태안해안 학암포, 변산반도 죽막탐방로, 한려해상 각산, 다도해해상 지리청송해변으로 모두 해안 탐방로·해변을 비춥니다. 나머지 ${PARK_CAMS.filter((c) => c.kind === "산").length}곳은 산 정상·능선입니다.`,
+  },
+];
+
 const title = `국립공원 실시간 CCTV ${PARK_CAMS.length}곳 - 설악산·지리산·북한산·내장산 지금 날씨`;
 const description = `설악산 울산바위, 지리산 천왕봉, 북한산 백운대, 내장산 단풍길, 태안 학암포 등 국립공원 ${parks.length}곳의 실시간 영상을 한 곳에 모았습니다. 단풍·눈꽃·일출 보러 가기 전에 지금 산 위 날씨를 확인하세요.`;
 
@@ -35,11 +105,23 @@ export const metadata: Metadata = {
 export default function NationalParksCctvPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: ROOT_SITE_NAME, item: ROOT_URL },
-      { "@type": "ListItem", position: 2, name: "전국 도로 CCTV", item: `${ROOT_URL}/tools/cctv` },
-      { "@type": "ListItem", position: 3, name: "국립공원 CCTV", item: `${ROOT_URL}${PATH}` },
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: ROOT_SITE_NAME, item: ROOT_URL },
+          { "@type": "ListItem", position: 2, name: "전국 도로 CCTV", item: `${ROOT_URL}/tools/cctv` },
+          { "@type": "ListItem", position: 3, name: "국립공원 CCTV", item: `${ROOT_URL}${PATH}` },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: FAQ.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
     ],
   };
 
@@ -166,6 +248,119 @@ export default function NationalParksCctvPage() {
               경향신문 2025.11.6(과태료) ↗
             </a>
           </p>
+        </section>
+
+        <section className="bg-card rounded-2xl p-5">
+          <h2 className="text-base font-bold text-accent mb-3">공원별 카메라 — 어디를 보나요</h2>
+          <ul className="text-sm text-[#c0c8d8] leading-relaxed space-y-1.5 break-keep">
+            {CAM_GROUPS.map((g) => (
+              <li key={g.park}>
+                · <strong className="text-[#e8e8f0]">{g.park}</strong>{" "}
+                <span className="text-xs text-[#8a90a0]">({g.region})</span> —{" "}
+                {g.spots.join(", ")}{" "}
+                <span className="text-xs text-[#8a90a0]">
+                  · {g.kind === "바다" ? "해안" : "산 정상·능선"}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-[#8a90a0] leading-relaxed mt-3 break-keep">
+            공원 {parks.length}곳, 카메라 {PARK_CAMS.length}대입니다. 같은 공원에 카메라가 여러 대면 목록에서
+            공원 이름이 같은 항목을 이어서 보면 됩니다.
+          </p>
+        </section>
+
+        <section className="bg-card rounded-2xl p-5">
+          <h2 className="text-base font-bold text-accent mb-3">언제, 어느 카메라를 보나요</h2>
+          <div className="space-y-4">
+            {SEASONS.map((s) => (
+              <div key={s.title}>
+                <h3 className="text-sm font-semibold text-[#e8e8f0] mb-1">{s.title}</h3>
+                <p className="text-xs text-[#a0a0b0] mb-1.5 break-keep">
+                  {s.parks.join(" · ")}
+                </p>
+                <p className="text-sm text-[#c0c8d8] leading-relaxed break-keep">{s.note}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="bg-card rounded-2xl p-5">
+          <h2 className="text-base font-bold text-accent mb-3">산행 전 확인 체크리스트</h2>
+          <ul className="text-sm text-[#c0c8d8] leading-relaxed space-y-2 break-keep">
+            <li>
+              1. <strong className="text-[#e8e8f0]">기상 특보</strong> — 대설·한파·강풍·호우 특보가 내려졌는지
+              기상청 날씨누리에서 확인합니다. 정상·능선은 도심보다 기온이 낮고 바람이 강합니다.
+            </li>
+            <li>
+              2. <strong className="text-[#e8e8f0]">탐방로 통제</strong> — 국립공원공단 누리집의 공원별
+              알림에서 가려는 구간이 통제 중인지 확인합니다. 카메라로 날씨를 봤더라도 통제 여부는
+              따로 확인해야 합니다.
+            </li>
+            <li>
+              3. <strong className="text-[#e8e8f0]">일몰 시각과 하산 시간</strong> — 겨울에는 해가 이르게
+              집니다. 정상 체류 시간보다 하산에 걸리는 시간을 먼저 빼고 출발 시각을 정하세요.
+            </li>
+            <li>
+              4. <strong className="text-[#e8e8f0]">장비</strong> — 영상에 눈이 보이면 아이젠·장갑·모자·여벌 옷을
+              챙깁니다. 손전등(헤드랜턴), 보조배터리, 따뜻한 물도 도움이 됩니다.
+            </li>
+            <li>
+              5. <strong className="text-[#e8e8f0]">위치 전달 준비</strong> — 산행 중 사고는 119에 연락하고,
+              등산로 이정표의 위치 번호나 주변 지형을 알려줍니다. 통신이 약한 구간이 있으니 지도를
+              미리 내려받아 두면 좋습니다.
+            </li>
+            <li>
+              6. <strong className="text-[#e8e8f0]">공원 규칙</strong> — 국립공원 안에서는 흡연·취사·야영이
+              제한되며, 위반 시 과태료가 부과됩니다(위 산불조심기간 안내 참고).
+            </li>
+          </ul>
+        </section>
+
+        <section className="bg-card rounded-2xl p-5">
+          <h2 className="text-base font-bold text-accent mb-3">자주 묻는 질문</h2>
+          <div className="space-y-4">
+            {FAQ.map((f) => (
+              <div key={f.q}>
+                <h3 className="text-sm font-semibold text-[#e8e8f0] mb-1 break-keep">Q. {f.q}</h3>
+                <p className="text-sm text-[#a0a0b0] leading-relaxed break-keep">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="bg-card rounded-2xl p-5">
+          <h2 className="text-base font-bold text-accent mb-3">산행 중 문제가 생겼다면</h2>
+          <ul className="text-sm text-[#c0c8d8] leading-relaxed space-y-2 break-keep">
+            <li>
+              ·{" "}
+              <Link href="/help/outdoor-injury" className="text-accent underline">
+                야외 상해·응급 처치
+              </Link>{" "}
+              — 넘어지거나 다쳤을 때의 순서
+            </li>
+            <li>
+              ·{" "}
+              <Link href="/help/natural-disaster" className="text-accent underline">
+                대설·호우 행동요령
+              </Link>{" "}
+              — 기상 특보가 떴을 때
+            </li>
+            <li>
+              ·{" "}
+              <Link href="/help/emergency-kit" className="text-accent underline">
+                비상용품 챙기기
+              </Link>{" "}
+              — 차·집·산행에 두는 물품
+            </li>
+            <li>
+              ·{" "}
+              <Link href="/help/emergency-numbers" className="text-accent underline">
+                긴급 전화번호
+              </Link>{" "}
+              — 119·112·1330
+            </li>
+          </ul>
         </section>
 
         <section className="bg-card rounded-2xl p-5">

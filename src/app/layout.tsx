@@ -39,11 +39,14 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   alternates: { canonical: "/" },
+  // url 은 여기 두지 않습니다. 루트에 url: "/" 를 두면 openGraph 를 따로 선언하지 않은
+  // 자식 페이지(about·contact·privacy·terms·guides)가 이 값을 상속해, canonical 은
+  // 자기 경로인데 og:url 만 루트로 나오는 일이 생깁니다(2026-12-19 진단). 각 페이지가
+  // 자기 openGraph.url 을 적고, 여기에는 기본값(siteName·locale·type)만 남깁니다.
   openGraph: {
     siteName: ROOT_SITE_NAME,
     locale: "ko_KR",
     type: "website",
-    url: "/",
   },
   twitter: { card: "summary_large_image" },
   // Search Console·네이버 서치어드바이저 소유 확인 — Vercel env에 코드만 넣으면 됨

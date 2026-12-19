@@ -19,7 +19,17 @@ import { ROOT_URL, INFO_SITE_NAME } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: "8282114 - 급할 때 바로 찾는 생활 긴급 안내" },
   description: `카드 분실, 보이스피싱, 야간 병원·약국, 병원비·임금체불까지 — 급할 때 필요한 전화번호와 대처법 ${helpTopics.length}편, 실업급여·퇴직금 등 생활 계산기 ${CALC_COUNT}종을 한 곳에 모았습니다.`,
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    // /en 허브가 ko → 루트, en → /en, x-default → /en 을 내보내고 있어 홈(ko) 쪽에도
+    // 같은 3개를 대칭으로 둡니다(2026-12-19 hreflang 정리). /help ↔ /en 쌍과 같은
+    // 관례(x-default = 영문판)를 따릅니다.
+    languages: {
+      ko: `${ROOT_URL}/`,
+      en: `${ROOT_URL}/en`,
+      "x-default": `${ROOT_URL}/en`,
+    },
+  },
   openGraph: {
     title: "8282114 - 급할 때 바로 찾는 생활 긴급 안내",
     description:
