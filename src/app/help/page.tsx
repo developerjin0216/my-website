@@ -166,7 +166,7 @@ export default function HelpHubPage() {
           </section>
         ))}
 
-        <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+        <AdBanner format="horizontal" />
 
         <section className="bg-card rounded-2xl p-5">
           <h2 className="text-base font-bold mb-3 text-accent">

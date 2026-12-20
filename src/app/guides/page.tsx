@@ -180,7 +180,7 @@ export default function GuidesPage() {
       </div>
 
       <div className="px-5 pb-6">
-        <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+        <AdBanner format="horizontal" />
       </div>
 
       <section className="px-5 pb-6 space-y-3">

@@ -106,7 +106,7 @@ export default function ToolShell({
           <CoupangGoldbox placement={`tool_nogear_${tool.id}`} />
         )}
 
-        <AdBanner slot="XXXXXXXXXX" format="rectangle" />
+        <AdBanner format="rectangle" />
 
         {/* 소개 */}
         <section className="bg-card rounded-2xl p-5">
@@ -198,7 +198,7 @@ export default function ToolShell({
           </section>
         )}
 
-        <AdBanner slot="XXXXXXXXXX" format="auto" />
+        <AdBanner format="auto" />
 
         {/* 푸터 */}
         <footer className="text-center text-xs text-[#606070] pb-8 space-y-2">

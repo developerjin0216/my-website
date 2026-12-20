@@ -42,6 +42,10 @@ const SEO_UPDATED = "2026-12-19";
 // 검색어형("~ 계산 방법 / ~ 하는 법 / ~ 해결 방법")으로 바꾸고, 주요 페이지 본문을 3단
 // 구조로 보강한 날입니다. 이 값 하나를 더해 바뀐 HTML 의 lastmod 를 모두 맞춥니다.
 const HOWTO_UPDATED = "2026-12-19";
+// 2026-12-21 애드센스 재심사 PR — 광고 스크립트를 404·법적 고지 화면에서 빼고 더미 슬롯
+// 플레이스홀더를 없앤 날입니다(모든 색인 페이지의 HTML 이 바뀝니다). 같은 PR 에서 노선
+// CCTV 3개(경부·영동·서해안)와 계산기·영문 허브 본문을 보강했습니다. 바뀐 HTML 의 lastmod 를 맞춥니다.
+const ADSENSE_UPDATED = "2026-12-21";
 // 12-12 PR #10 에서 도구 안내(tools.ts)와 ToolShell(쿠팡 배너 교체)이 바뀐 날 — /tools/cctv 허브
 const TOOLS_HUB_CHANGED = "2026-12-12";
 
@@ -77,27 +81,27 @@ function rootEntries(): Entry[] {
   return [
     // 홈·허브도 lastmod 를 갖습니다 — "이 사이트가 언제 바뀌었나"를 구글이
     // 사이트맵만 보고 알 수 있게. 값은 그 섹션 데이터의 마지막 갱신일입니다.
-    { url: ROOT_URL, lastmod: latest(REVIEWED.help, SEO_UPDATED, HOWTO_UPDATED), changefreq: "weekly", priority: 1 },
+    { url: ROOT_URL, lastmod: latest(REVIEWED.help, SEO_UPDATED, HOWTO_UPDATED, ADSENSE_UPDATED), changefreq: "weekly", priority: 1 },
     // /help 허브는 PR #11(12-15, help.ts·HelpShell 변경)에 바뀌었고 이번에는 그대로입니다.
-    { url: `${ROOT_URL}/help`, lastmod: latest(REVIEWED.help, CONTENT_CHANGED, HOWTO_UPDATED), changefreq: "weekly", priority: 0.9 },
+    { url: `${ROOT_URL}/help`, lastmod: latest(REVIEWED.help, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED), changefreq: "weekly", priority: 0.9 },
     ...helpTopics.map((t) => ({
       url: `${ROOT_URL}/help/${t.id}`,
-      lastmod: latest(t.date, CONTENT_CHANGED, HOWTO_UPDATED),
+      lastmod: latest(t.date, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED),
       changefreq: "monthly" as const,
       priority: 0.8,
     })),
     // 외국인용 영문 가이드 — 12-19 메타 단축·언어 표시 수정으로 전 페이지 HTML 변경
-    { url: `${ROOT_URL}/en`, lastmod: latest(latestEnDate(), SEO_UPDATED), changefreq: "weekly", priority: 0.8 },
+    { url: `${ROOT_URL}/en`, lastmod: latest(latestEnDate(), SEO_UPDATED, ADSENSE_UPDATED), changefreq: "weekly", priority: 0.8 },
     ...enGuides.map((g) => ({
       url: `${ROOT_URL}/en/${g.id}`,
-      lastmod: latest(g.date, CONTENT_CHANGED, SEO_UPDATED),
+      lastmod: latest(g.date, CONTENT_CHANGED, SEO_UPDATED, ADSENSE_UPDATED),
       changefreq: "monthly" as const,
       priority: 0.7,
     })),
-    { url: `${ROOT_URL}/about`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED), changefreq: "yearly", priority: 0.4 },
-    { url: `${ROOT_URL}/contact`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED), changefreq: "yearly", priority: 0.4 },
-    { url: `${ROOT_URL}/privacy`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED), changefreq: "yearly", priority: 0.3 },
-    { url: `${ROOT_URL}/terms`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED), changefreq: "yearly", priority: 0.3 },
+    { url: `${ROOT_URL}/about`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED, ADSENSE_UPDATED), changefreq: "yearly", priority: 0.4 },
+    { url: `${ROOT_URL}/contact`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED, ADSENSE_UPDATED), changefreq: "yearly", priority: 0.4 },
+    { url: `${ROOT_URL}/privacy`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED, ADSENSE_UPDATED), changefreq: "yearly", priority: 0.3 },
+    { url: `${ROOT_URL}/terms`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED, ADSENSE_UPDATED), changefreq: "yearly", priority: 0.3 },
   ];
 }
 
@@ -111,20 +115,20 @@ function quizEntries(): Entry[] {
 
 function calcEntries(): Entry[] {
   return [
-    { url: `${CALC_URL}/calculators`, lastmod: latest(REVIEWED.calculators, CONTENT_CHANGED), changefreq: "weekly", priority: 1 },
+    { url: `${CALC_URL}/calculators`, lastmod: latest(REVIEWED.calculators, CONTENT_CHANGED, ADSENSE_UPDATED), changefreq: "weekly", priority: 1 },
     ...calculators.map((c) => ({
       url: `${CALC_URL}/calculators/${c.id}`,
       // 2026-11-20 까지 계산기 URL 에는 lastmod 가 아예 없었습니다. 사이트맵에서
       // 날짜가 빠지면 구글은 크롤 주기를 추측으로 정합니다. 값은 그 계산기의
       // 요율·내용을 마지막으로 대조한 날입니다(rate 기반이면 그 요율 파일의 날짜).
-      lastmod: latest(calcReviewedDate(c.id), CONTENT_CHANGED, HOWTO_UPDATED),
+      lastmod: latest(calcReviewedDate(c.id), CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED),
       changefreq: "monthly" as const,
       priority: 0.8,
     })),
-    { url: `${CALC_URL}/guides`, lastmod: latest(latestGuideDate(), CONTENT_CHANGED, SEO_UPDATED, HOWTO_UPDATED), changefreq: "monthly", priority: 0.6 },
+    { url: `${CALC_URL}/guides`, lastmod: latest(latestGuideDate(), CONTENT_CHANGED, SEO_UPDATED, HOWTO_UPDATED, ADSENSE_UPDATED), changefreq: "monthly", priority: 0.6 },
     ...guides.map((g) => ({
       url: `${CALC_URL}/guides/${g.id}`,
-      lastmod: latest(g.updated, CONTENT_CHANGED, HOWTO_UPDATED),
+      lastmod: latest(g.updated, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED),
       changefreq: "monthly" as const,
       priority: 0.7,
     })),
@@ -138,7 +142,7 @@ function toolsEntries(): Entry[] {
       url: `${TOOLS_URL}/tools/${t.id}`,
       // 색인되는 것은 /tools/cctv 뿐이라 나머지는 필터에서 빠집니다(그래도 값을 답니다).
       // CCTV 허브는 지점 스냅샷을 다시 받은 날이 곧 내용이 바뀠 날입니다.
-      lastmod: t.id === "cctv" ? latest(SNAPSHOT_DATE, REVIEWED.tools, TOOLS_HUB_CHANGED) : REVIEWED.tools,
+      lastmod: t.id === "cctv" ? latest(SNAPSHOT_DATE, REVIEWED.tools, TOOLS_HUB_CHANGED, ADSENSE_UPDATED) : latest(REVIEWED.tools, ADSENSE_UPDATED),
       changefreq: "monthly" as const,
       priority: 0.9,
     })),
@@ -146,7 +150,7 @@ function toolsEntries(): Entry[] {
     // 12-19 본문 보강(공원별 목록·계절 안내·FAQ)으로 HTML이 바뀌었습니다.
     {
       url: `${TOOLS_URL}/tools/cctv/national-parks`,
-      lastmod: SEO_UPDATED,
+      lastmod: latest(SEO_UPDATED, ADSENSE_UPDATED),
       changefreq: "monthly" as const,
       priority: 0.8,
     },
@@ -154,7 +158,7 @@ function toolsEntries(): Entry[] {
     // 12-19 구간 안내·FAQ 를 보강한 노선은 roadContentUpdated 값을 더해 그 날짜로 둡니다.
     ...HIGHWAYS.map((h) => ({
       url: `${TOOLS_URL}/tools/cctv/${h.slug}`,
-      lastmod: latest(SNAPSHOT_DATE, CONTENT_CHANGED, roadContentUpdated(h.slug) ?? SNAPSHOT_DATE),
+      lastmod: latest(SNAPSHOT_DATE, CONTENT_CHANGED, roadContentUpdated(h.slug) ?? SNAPSHOT_DATE, ADSENSE_UPDATED),
       changefreq: "monthly" as const,
       priority: 0.8,
     })),

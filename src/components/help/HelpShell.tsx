@@ -279,7 +279,7 @@ export default function HelpShell({
       )}
 
       <div className="px-5 pb-4">
-        <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+        <AdBanner format="horizontal" />
         {/* 카카오 애드핏 — 매체 심사를 위해 실제 광고 요청이 필요합니다(components/AdFitBanner.tsx). */}
         <AdFitBanner className="mt-3" />
       </div>
@@ -321,7 +321,7 @@ export default function HelpShell({
           2026-10: 범용 캐러셀(CoupangBanner)에서 CoupangGoldbox 로 교체했습니다 —
           캐러셀은 쿠팡 iframe 이라 클릭 추적이 아예 안 돼 성과를 알 수 없었습니다. */}
       <div className="px-5 pb-6">
-        <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+        <AdBanner format="horizontal" />
         {gear ? (
           <div className="mt-4">
             <CoupangProducts

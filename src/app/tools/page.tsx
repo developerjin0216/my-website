@@ -136,7 +136,7 @@ export default function ToolsHubPage() {
           ))}
         </div>
 
-        <AdBanner slot="XXXXXXXXXX" format="auto" />
+        <AdBanner format="auto" />
 
         <CoupangGoldbox placement="tools" />
 
