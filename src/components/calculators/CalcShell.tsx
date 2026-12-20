@@ -134,7 +134,7 @@ export default function CalcShell({
           같은 자리에 네이티브 링크 카드(CoupangGoldbox)를 씁니다 — /help 와 같은 기준. */}
       <div className="px-5 pb-2">
         <CoupangGoldbox className="mb-3" placement="calculator" />
-        <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+        <AdBanner format="horizontal" />
         {/* 카카오 애드핏 — 매체 심사를 위해 실제 광고 요청이 필요합니다(components/AdFitBanner.tsx). */}
         <AdFitBanner className="mt-3" />
       </div>
@@ -419,7 +419,7 @@ export default function CalcShell({
       )}
 
       <div className="px-5 pb-6">
-        <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+        <AdBanner format="horizontal" />
       </div>
 
       <footer className="px-5 py-4 text-center border-t border-[#2a3a5a]">

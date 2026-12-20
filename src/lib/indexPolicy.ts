@@ -85,3 +85,27 @@ export function robotsFor(path: string) {
     ? { index: true, follow: true }
     : { index: false, follow: true };
 }
+
+// ── 광고 노출 범위 (2026-12-21) ───────────────────────────────────────────────
+//
+// 광고(애드센스 스크립트·애드센스 광고 단위·애드핏 배너)는 "색인 대상이고 실제 내용이
+// 있는 화면"에만 겁니다. `isIndexable` 만으로는 두 가지가 빠졌습니다:
+//   1) 없는 주소(404) — isIndexable 은 목록에 없는 경로를 색인 대상으로 봅니다.
+//      Next 의 not-found 화면은 robots noindex 지만, usePathname 은 그 주소를 그대로
+//      돌려주므로 404 화면에 adsbygoogle.js 가 실렸습니다(2026-12-21 감사).
+//   2) 개인정보처리방침·이용약관·문의·소개 — 색인은 되지만 내용 없이 절차·고지만
+//      있는 화면이라 광고를 걸지 않습니다(AdSense "내용 없는 화면 광고" 정책).
+
+/** 내용 없이 절차·법적 고지만 있는 화면 — 광고 금지 */
+const AD_FREE_PAGES = new Set(["/about", "/contact", "/privacy", "/terms"]);
+
+/** 광고를 걸 수 있는 실제 콘텐츠 경로 모양 — 목록에 있는 한 단계 경로까지만 */
+const AD_CONTENT_ROUTE = /^\/(?:calculators|help|guides|en|tools\/cctv)(?:\/[a-z0-9-]+)?$/;
+
+/** 이 경로에 광고(스크립트·광고 단위·애드핏)를 걸어도 되는지 */
+export function isAdPage(path: string): boolean {
+  const p = path.length > 1 ? path.replace(/\/+$/, "") : path;
+  if (!isIndexable(p)) return false;
+  if (AD_FREE_PAGES.has(p)) return false;
+  return p === "/" || AD_CONTENT_ROUTE.test(p);
+}

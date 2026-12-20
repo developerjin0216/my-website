@@ -118,7 +118,7 @@ export default function EnShell({
       <div className="flex flex-col gap-4">{children}</div>
 
       <div className="my-6">
-        <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+        <AdBanner format="horizontal" />
         {/* 카카오 애드핏 — 매체 심사를 위해 실제 광고 요청이 필요합니다(components/AdFitBanner.tsx). */}
         <AdFitBanner className="mt-3" />
       </div>
@@ -205,7 +205,7 @@ export default function EnShell({
         and hours change, so use the links above before you rely on them.
       </p>
 
-      <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+      <AdBanner format="horizontal" />
     </div>
   );
 }

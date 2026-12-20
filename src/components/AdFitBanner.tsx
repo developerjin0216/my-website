@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { isIndexable } from "@/lib/indexPolicy";
+import { isAdPage } from "@/lib/indexPolicy";
 
 // 카카오 애드핏 배너 — 8282114.xyz 매체(2026-12-05 등록, 매체 고유값 NMk)의
 // 광고단위 "8282114 본문 상단 배너"(배너 320x100)를 그립니다.
@@ -17,7 +17,7 @@ import { isIndexable } from "@/lib/indexPolicy";
 //
 // 애드핏 운영정책 5.2: 한 페이지에 애드핏 광고 4개 초과 금지, 타 광고 네트워크
 // 스크립트를 "동시에 여러 개" 게재 금지. 그래서 페이지당 한 개(본문 상단)만 두고,
-// 애드센스 광고 단위는 여전히 플레이스홀더(슬롯 XXXXXXXXXX)라 실제 노출되지 않습니다.
+// 애드센스 광고 단위는 슬롯 ID(NEXT_PUBLIC_ADSENSE_SLOT)가 아직 없어 렌더되지 않습니다.
 const ADFIT_SCRIPT = "https://t1.kakaocdn.net/kas/static/ba.min.js";
 
 /** 광고단위 코드는 애드핏 광고관리 > 광고단위에서 확인합니다. */
@@ -40,8 +40,9 @@ export default function AdFitBanner({
 }) {
   const pathname = usePathname();
 
-  // 색인 제외 화면(/omok, /moktak, /tools/* 등)에는 걸지 않습니다.
-  if (!isIndexable(pathname || "/")) return null;
+  // 광고를 걸 수 있는 화면(색인 대상 + 실제 내용)에만 겁니다 — 애드센스와 같은 기준
+  // (lib/indexPolicy.ts 의 isAdPage). 색인 제외·법적 고지·404 화면에는 걸지 않습니다.
+  if (!isAdPage(pathname || "/")) return null;
 
   return (
     <div className={`flex justify-center overflow-hidden ${className}`}>

@@ -9,6 +9,29 @@ import { CALC_URL, SPLIT, CALC_SITE_NAME, BRAND } from "@/lib/site";
 
 // 서버 컴포넌트 — 계산기 허브. 크롤러가 읽을 수 있는 정적 콘텐츠 포함
 // 도메인 분리 시 계산기 도메인의 홈 역할을 겸합니다 (proxy가 / 를 여기로 rewrite)
+
+// 2026-12-21 — 허브 본문 보강. 카드 목록과 짧은 소개만으로는 본문이 2,500자 안팎이라
+// 애드센스 심사의 "가치가 별로 없는 콘텐츠" 기준에 걸릴 여지가 있었습니다. 계산기 허브에서
+// 자주 나오는 질문을 고유한 문장으로 적고 FAQPage 구조화 데이터로 함께 냅니다.
+const CALC_FAQ: { q: string; a: string }[] = [
+  {
+    q: "계산 결과는 실제 금액과 얼마나 다른가요?",
+    a: "계산기는 법령·고시 요율과 공공기관 공개 자료를 기준으로 합니다. 다만 개인의 가입 조건·회사 규정·지자체 조례에 따라 달라질 수 있어, 결과 카드 아래에 계산 근거와 기준일을 함께 적었습니다. 실제 납부나 신청 전에는 공식 기관 안내를 한 번 더 확인하세요.",
+  },
+  {
+    q: "입력한 정보는 어디에 저장되나요?",
+    a: "저장하지 않습니다. 계산은 지금 쓰는 브라우저 안에서만 처리되고, 입력한 값이 서버로 전송되지 않습니다. 페이지를 닫으면 입력값도 그대로 남지 않습니다.",
+  },
+  {
+    q: "요율이 바뀌면 계산기는 언제 바뀌나요?",
+    a: "금액이 법령·고시로 정해지는 계산기는 '고시 요율을 쓰는 계산기' 목록에 마지막 대조일을 적어 두었습니다. 요율이 개정되면 계산식과 설명글을 같은 자료를 보고 함께 고치기 때문에, 기준일이 오래된 계산기는 결과를 참고용으로만 보세요.",
+  },
+  {
+    q: "어떤 계산기부터 쓰면 좋나요?",
+    a: "급여명세서가 궁금하면 연봉 실수령액, 퇴사를 앞두면 퇴직금과 연차, 전월세 계약 전이면 전세보증금·복비·전월세 전환율 계산기부터 보세요. 각 계산기가 다루는 제도는 짝이 되는 생활 가이드에서 더 자세히 설명합니다.",
+  },
+];
+
 export default function CalculatorsPage() {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -40,6 +63,14 @@ export default function CalculatorsPage() {
             url: `${CALC_URL}/calculators/${c.id}`,
           })),
         },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: CALC_FAQ.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
       },
     ],
   };
@@ -73,7 +104,7 @@ export default function CalculatorsPage() {
       </header>
 
       <div className="px-5 pt-4 pb-2">
-        <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+        <AdBanner format="horizontal" />
         <CoupangGoldbox className="mt-3" placement="calculators" />
       </div>
 
@@ -198,8 +229,26 @@ export default function CalculatorsPage() {
         </div>
       </section>
 
+      <section className="px-5 pb-6" aria-labelledby="calc-faq">
+        <div className="bg-card rounded-2xl p-5">
+          <h2 id="calc-faq" className="text-base font-bold mb-3 text-accent">
+            계산기 사용 전에 자주 묻는 질문
+          </h2>
+          <div className="space-y-4">
+            {CALC_FAQ.map((f) => (
+              <div key={f.q}>
+                <h3 className="text-sm font-semibold text-[#e8e8f0] mb-1 break-keep">
+                  Q. {f.q}
+                </h3>
+                <p className="text-xs text-[#a0a0b0] leading-relaxed break-keep">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <div className="px-5 pb-6">
-        <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+        <AdBanner format="horizontal" />
       </div>
 
       <footer className="px-5 py-4 text-center border-t border-[#2a3a5a]">

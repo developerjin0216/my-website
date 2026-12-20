@@ -28,15 +28,49 @@ export const metadata: Metadata = {
   },
 };
 
+// 2026-12-21 — 영문 허브 본문 보강. 카드 목록과 짧은 안내만으로는 본문이 2,700자 안팎이라
+// "가치가 별로 없는 콘텐츠" 기준에 걸릴 여지가 있었습니다. 이 허브에서 자주 나오는 질문을
+// 영어로 직접 쓰고(기계 번역이 아니라 영문판 집필) FAQPage 구조화 데이터로 함께 냅니다.
+const EN_FAQ: { q: string; a: string }[] = [
+  {
+    q: "Who are these guides for?",
+    a: "They are written for foreigners living in, working in, or visiting Korea — tourists, students, E-9 and other workers, and long-term residents — who need the practical steps and phone numbers when something goes wrong.",
+  },
+  {
+    q: "Are the English guides machine-translated?",
+    a: "No. Each guide is an English edition written for non-Korean speakers from official sources — police, fire, immigration and financial regulators — and adapted rather than translated line by line.",
+  },
+  {
+    q: "Do I need to speak Korean to use them?",
+    a: "No. Every guide lists English-capable help lines such as 1330, 1345 and BBB Korea, and explains what to say when the person who answers does not speak English.",
+  },
+  {
+    q: "How current are the phone numbers and rules?",
+    a: "Each guide shows the date it was last checked against official sources. When a hotline or rule changes, we re-verify the guide and update that date.",
+  },
+];
+
 export default function EnHubPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: EN_SITE_NAME,
-    url: `${ROOT_URL}/en`,
-    description:
-      "Practical English guides for emergencies and everyday problems in Korea",
-    inLanguage: "en",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        name: EN_SITE_NAME,
+        url: `${ROOT_URL}/en`,
+        description:
+          "Practical English guides for emergencies and everyday problems in Korea",
+        inLanguage: "en",
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: EN_FAQ.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
   };
 
   return (
@@ -78,7 +112,7 @@ export default function EnHubPage() {
       </div>
 
       <div className="mb-6">
-        <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+        <AdBanner format="horizontal" />
       </div>
 
       <section className="bg-card rounded-2xl p-5 mb-6">
@@ -101,6 +135,22 @@ export default function EnHubPage() {
         </p>
       </section>
 
+      <section className="bg-card rounded-2xl p-5 mb-6">
+        <h2 className="text-base font-bold text-accent mb-3">
+          Common questions
+        </h2>
+        <div className="space-y-4">
+          {EN_FAQ.map((f) => (
+            <div key={f.q}>
+              <h3 className="text-sm font-semibold text-[#e8e8f0] mb-1">
+                Q. {f.q}
+              </h3>
+              <p className="text-xs text-[#a0a0b0] leading-relaxed">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <Link
         href="/"
         className="flex items-center justify-between rounded-xl px-4 py-3 mb-6 bg-card border border-[#2a3a5a] hover:border-accent transition-colors"
@@ -112,7 +162,7 @@ export default function EnHubPage() {
         <span className="text-accent text-sm shrink-0 ml-2">→</span>
       </Link>
 
-      <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+      <AdBanner format="horizontal" />
     </div>
   );
 }

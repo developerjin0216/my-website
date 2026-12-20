@@ -372,7 +372,7 @@ export default function InfoHome() {
 
       {/* Ad */}
       <div className="px-5 pb-4">
-        <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+        <AdBanner format="horizontal" />
         {/* 카카오 애드핏 — 매체 심사를 위해 실제 광고 요청이 필요합니다(components/AdFitBanner.tsx). */}
         <AdFitBanner className="mt-3" />
         <CoupangGoldbox className="mt-3" placement="home" />
@@ -415,7 +415,7 @@ export default function InfoHome() {
           캐러셀 iframe(CoupangBanner)은 Access Denied 노출·클릭 미추적 때문에
           골드박스 링크 카드로 교체했습니다. */}
       <div className="px-5 pb-6">
-        <AdBanner slot="XXXXXXXXXX" format="horizontal" />
+        <AdBanner format="horizontal" />
         <CoupangGoldbox className="mt-4" placement="home" />
       </div>
 
