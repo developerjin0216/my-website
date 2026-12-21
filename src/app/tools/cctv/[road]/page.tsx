@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import HighwayViewer from "@/components/tools/HighwayViewer";
+import CctvRoadActions from "@/components/tools/CctvRoadActions";
+import CctvDriverCards from "@/components/tools/CctvDriverCards";
 import CoupangProducts from "@/components/CoupangProducts";
 import {
   HIGHWAYS,
@@ -152,12 +154,17 @@ export default async function HighwayPage({
           반대쪽 끝 &lsquo;{names[names.length - 1]}&rsquo;까지 노선 순서대로 놓았고,
           지점을 누르면 지금 영상이 나옵니다.
         </p>
+        {/* ★ 즐겨찾기(재방문) + 이 노선 교통상황 공유(전달) — 클라이언트 컴포넌트 */}
+        <CctvRoadActions slug={h.slug} name={h.name} url={url} />
       </header>
 
       <main className="px-5 py-5 flex-1 space-y-4">
         <HighwayViewer line={h.line} name={h.name} cams={cams} />
 
-        {/* 뷰어 바로 아래 — ToolShell 이 도구 본체 직후에 배너를 두는 것과 같은 자리.
+        {/* CCTV 화면 바로 아래 — 운전자에게 직결되는 실제 8282114 정상 페이지 4곳 */}
+        <CctvDriverCards roadName={h.name} />
+
+        {/* 뷰어·상황 카드 아래 — ToolShell 이 도구 본체 직후에 배너를 두는 것과 같은 자리.
             이 페이지에는 다른 쇼핑 블록이 없습니다(페이지당 하나). 노선 페이지를 보는
             사람은 눈·비 오는 날 그 길을 가려는 사람이라 겨울 차량 용품으로 좁혔습니다.
             키워드·문구는 helpGear 원칙과 같습니다 — 본문이 권하는 물건, 효능 주장 없음. */}
@@ -349,37 +356,6 @@ export default async function HighwayPage({
             </Link>
             에 있습니다.
           </p>
-        </section>
-
-        {/* 영상을 보고 나서 필요해지는 것들 — 노선 이름을 넣어 20개 페이지가
-            같은 문장을 복제하지 않게 합니다. */}
-        <section className="bg-card rounded-2xl p-5">
-          <h2 className="text-base font-bold text-accent mb-3">
-            {h.name}에서 일이 생겼다면
-          </h2>
-          <ul className="text-sm text-[#c0c8d8] leading-relaxed space-y-2 break-keep">
-            <li>
-              ·{" "}
-              <Link href="/help/car-accident" className="text-accent underline">
-                교통사고 직후 순서
-              </Link>{" "}
-              — 갓길로 옮기기부터
-            </li>
-            <li>
-              ·{" "}
-              <Link href="/help/natural-disaster" className="text-accent underline">
-                대설·호우 행동요령
-              </Link>{" "}
-              — 통제구간 우회로 먼저
-            </li>
-            <li>
-              ·{" "}
-              <Link href="/help/emergency-numbers" className="text-accent underline">
-                긴급 전화번호
-              </Link>{" "}
-              — 한국도로공사 1588-2504
-            </li>
-          </ul>
         </section>
 
         {/* 공식 출처 — 영상과 지점 목록의 출처를 다른 섹션과 같은 블록으로 밝힙니다 */}

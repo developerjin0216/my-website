@@ -237,6 +237,34 @@ export default function InfoHome() {
             </Link>
           ))}
         </div>
+        {/* 실시간 도로 CCTV — 유입이 있는 도구라 홈 첫 화면에서 바로 들어가게 둡니다.
+            노선을 ★ 저장해 두면 /tools/cctv 맨 위 '내 즐겨찾기 노선'으로 다시 옵니다. */}
+        <Link
+          href="/tools/cctv"
+          className="mt-2.5 flex items-center gap-3 rounded-2xl bg-card border border-[#2a3a5a] px-4 py-3.5 transition-colors hover:border-accent"
+        >
+          <span
+            aria-hidden="true"
+            className="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center text-lg"
+            style={{ backgroundColor: "#0891B220" }}
+          >
+            📹
+          </span>
+          <span className="min-w-0">
+            <span className="block text-[11px] text-[#707080]">
+              출발하기 전에 본다면
+            </span>
+            <span className="block text-sm font-bold mt-0.5">
+              실시간 고속도로 CCTV · 내 즐겨찾기 노선
+            </span>
+            <span className="block text-[11px] text-[#a0a0b0] mt-0.5 leading-relaxed">
+              지금 그곳 날씨·노면을 영상으로 — 노선을 ★ 저장해 두면 다음에 한 번에
+            </span>
+          </span>
+          <span aria-hidden="true" className="ml-auto text-accent text-sm shrink-0">
+            →
+          </span>
+        </Link>
       </div>
 
       {/* 긴급번호 퀵 그리드 — 서버 렌더링 */}
@@ -395,7 +423,7 @@ export default function InfoHome() {
             <li>• 긴급 전화번호 총정리 — 신고·상담·민원 번호 한 페이지에</li>
             <li>• 상황별 대처 안내 {helpTopics.length}편 — 분실·사기·응급·체불·병원비</li>
             <li>• 생활 계산기 {CALC_COUNT}종 — 실업급여·퇴직금부터 전기요금까지</li>
-            <li>• 전국 도로 CCTV — 고속도로·국도 실시간 영상</li>
+            <li>• 전국 도로 CCTV — 고속도로·국도 실시간 영상, 노선 ★ 즐겨찾기</li>
             <li>• English guides — 한국에 사는 외국인을 위한 같은 안내의 영문판</li>
           </ul>
           <p className="text-xs text-[#a0a0b0] mt-4 leading-relaxed">
