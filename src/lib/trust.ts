@@ -186,6 +186,11 @@ export const CALC_SOURCES: Record<string, SourceLink[]> = {
     { name: "보건복지부 — 기준 중위소득 고시", url: "https://www.mohw.go.kr" },
     { name: "복지로 — 복지서비스 모의계산", url: "https://www.bokjiro.go.kr" },
   ],
+  "hometown-tax": [
+    { name: "국세청 — 기부금 세액공제 안내", url: "https://www.nts.go.kr" },
+    { name: "행정안전부 — 고향사랑기부제 (고향사랑e음)", url: "https://ilovegohyang.go.kr" },
+    { name: "국가법령정보센터 — 조세특례제한법 제58조", url: "https://www.law.go.kr" },
+  ],
 };
 
 /** 요율이 바뀌면 값이 달라지는 계산기 — 기준일을 함께 표기합니다 */
@@ -202,6 +207,10 @@ export const RATE_BASED: Record<string, string> = {
   // 전월세 전환율 법정 상한 — 2026-12-05 한국은행 기준금리 추이를 다시 확인했습니다.
   //   2026.11.26 3.00% → 3.25% 인상 → 상한 3.25% + 2%p = 5.25%
   "rent-conversion": "2026-12-05",
+  // 고향사랑기부제 2026년 귀속 — 조특법 제58조(2025-12-23 개정, 법률 제21223호 부칙 제13조로
+  //   2026-01-01 이후 기부분 10만원 초과~20만원 이하 44% 상향) · 고향사랑 기부금에 관한 법률
+  //   (연 2,000만원 한도, 답례품 30% 한도, 주민 거주지 기부 불가)을 2026-12-21 대조했습니다.
+  "hometown-tax": "2026-12-21",
 };
 
 export function calcReviewedDate(id: string): string {
