@@ -73,9 +73,10 @@ function monthlyGuides(month: number) {
 }
 
 // 이번 달에 함께 보여줄 계산기 — MONTHLY_GUIDES 와 같은 편집 선택입니다.
-// 12월에 신용카드 소득공제 계산기를 넣은 이유: 연말정산 전 마지막 달이라 총급여 25%
-// 문턱(최저사용금액)을 채웠는지, 남은 지출을 신용·체크 중 어디로 쓸지 정하는 시기이기
-// 때문입니다. 계산기 자신이 그 목적으로 만들어진 페이지라 카드 설명을 그대로 씁니다.
+// 12월에는 고향사랑기부제 계산기를 넣었습니다(2026-12-21). 2026년 귀속 세액공제가
+// 12월 31일 밤 11시 30분 결제 완료분까지라, 10만·20만원 환급액과 답례품을 비교해
+// 이번 달 안에 결정해야 하는 시기이기 때문입니다. 11월까지는 카드 소득공제 계산기를
+// 두었고, 9~10월·1~2월 등 연말정산 준비 구간에서 다시 카드 공제로 돌아갑니다.
 // 없는 id 를 적으면 가이드와 같은 방식으로 빌드가 깨집니다.
 const MONTHLY_CALC: Record<number, string> = {
   1: "card-deduction",
@@ -89,7 +90,7 @@ const MONTHLY_CALC: Record<number, string> = {
   9: "card-deduction",
   10: "card-deduction",
   11: "card-deduction",
-  12: "card-deduction",
+  12: "hometown-tax",
 };
 
 const missingCalcIds = [...new Set(Object.values(MONTHLY_CALC))].filter(
