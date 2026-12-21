@@ -5,6 +5,12 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { HIGHWAYS } from "@/data/cctvHighwayList";
 import HlsPlayer from "@/components/tools/HlsPlayer";
+import CctvDriverCards from "@/components/tools/CctvDriverCards";
+import {
+  CCTV_FAVORITES_EVENT,
+  readFavorites,
+  toggleFavorite,
+} from "@/lib/cctvFavorites";
 import {
   REGIONS,
   findRegion,
@@ -39,6 +45,25 @@ export default function CctvPage() {
   const [picked, setPicked] = useState<Cam | null>(null);
   const [nonce, setNonce] = useState(0);
   const [view, setView] = useState<"list" | "map">("list");
+  // 즐겨찾기 노선 — SSR 과 첫 클라이언트 렌더는 null(아직 모름)로 같게 두고
+  // useEffect 뒤에만 localStorage 를 읽습니다(hydration mismatch 방지).
+  const [favs, setFavs] = useState<string[] | null>(null);
+
+  useEffect(() => {
+    const sync = () => setFavs(readFavorites());
+    sync();
+    window.addEventListener(CCTV_FAVORITES_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(CCTV_FAVORITES_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+
+  const favHighways = useMemo(
+    () => (favs ? HIGHWAYS.filter((h) => favs.includes(h.slug)) : []),
+    [favs]
+  );
 
   const choose = (id: string) => {
     if (id === regionId) return;
@@ -107,6 +132,43 @@ export default function CctvPage() {
 
   return (
     <div className="space-y-4">
+      {/* 내 즐겨찾기 노선 — 노선 페이지에서 ★ 를 누른 노선이 맨 위에 모입니다 */}
+      {favHighways.length > 0 && (
+        <div className="bg-card rounded-2xl p-4 border border-accent/50">
+          <p className="text-xs font-semibold text-accent mb-2">
+            <span aria-hidden="true">★</span> 내 즐겨찾기 노선
+          </p>
+          <div className="grid grid-cols-2 gap-1.5">
+            {favHighways.map((h) => (
+              <div
+                key={h.slug}
+                className="flex items-center justify-between gap-1 min-w-0 rounded-xl border border-[#2a3a5a] bg-[#16213e] pl-3 pr-1.5 py-2"
+              >
+                <Link
+                  href={`/tools/cctv/${h.slug}`}
+                  className="text-sm text-[#e8e8f0] hover:text-accent truncate"
+                >
+                  {h.name}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setFavs(toggleFavorite(h.slug))}
+                  aria-pressed="true"
+                  aria-label={`${h.name} 즐겨찾기 해제`}
+                  className="shrink-0 text-accent text-sm leading-none px-1.5 py-1"
+                >
+                  ★
+                </button>
+              </div>
+            ))}
+          </div>
+          <p className="text-[11px] text-[#606070] mt-2">
+            이름을 누르면 그 노선 CCTV가 바로 열립니다. ★를 다시 누르면 이
+            목록에서 빠집니다.
+          </p>
+        </div>
+      )}
+
       <div className="bg-card rounded-2xl p-4">
         <p className="text-xs text-[#a0a0b0] mb-2">지역</p>
         <div className="grid grid-cols-4 gap-1.5">
@@ -147,19 +209,53 @@ export default function CctvPage() {
         <span className="text-accent text-sm shrink-0 ml-2">→</span>
       </Link>
 
-      {/* 노선별 페이지 — 귀성길·폭설 때는 지역보다 '내가 탈 고속도로'로 찾습니다 */}
+      {/* 노선별 페이지 — 귀성길·폭설 때는 지역보다 '내가 탈 고속도로'로 찾습니다.
+          노선마다 ☆ 를 붙여 즐겨찾기(재방문)로 보냅니다. */}
       <div className="bg-card rounded-2xl p-4">
-        <p className="text-xs text-[#a0a0b0] mb-2">고속도로별로 보기</p>
+        <div className="flex items-baseline justify-between gap-2 mb-2">
+          <p className="text-xs text-[#a0a0b0]">고속도로별로 보기</p>
+          <span className="text-[11px] text-[#606070] text-right">
+            ☆ 를 누르면 맨 위 즐겨찾기에 고정
+          </span>
+        </div>
         <div className="flex flex-wrap gap-1.5">
-          {HIGHWAYS.map((h) => (
-            <Link
-              key={h.slug}
-              href={`/tools/cctv/${h.slug}`}
-              className="text-xs rounded-full px-3 py-1.5 border border-[#2a3a5a] bg-[#16213e] text-[#c0c8d8] hover:border-accent"
-            >
-              {h.name.replace(/고속도로$/, "")}
-            </Link>
-          ))}
+          {HIGHWAYS.map((h) => {
+            const on = favs?.includes(h.slug) ?? false;
+            return (
+              <span
+                key={h.slug}
+                className={`inline-flex items-center rounded-full border transition-colors ${
+                  on
+                    ? "border-accent bg-[#3d2e00]/40"
+                    : "border-[#2a3a5a] bg-[#16213e]"
+                }`}
+              >
+                <Link
+                  href={`/tools/cctv/${h.slug}`}
+                  className={`text-xs rounded-full pl-3 pr-1.5 py-1.5 hover:text-accent ${
+                    on ? "text-accent font-semibold" : "text-[#c0c8d8]"
+                  }`}
+                >
+                  {h.name.replace(/고속도로$/, "")}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setFavs(toggleFavorite(h.slug))}
+                  aria-pressed={on}
+                  aria-label={
+                    on
+                      ? `${h.name} 즐겨찾기 해제`
+                      : `${h.name} 즐겨찾기 추가`
+                  }
+                  className={`pr-2.5 pl-1 py-1.5 text-xs leading-none hover:scale-110 transition-transform ${
+                    on ? "text-accent" : "text-[#8a90a0] hover:text-accent"
+                  }`}
+                >
+                  {on ? "★" : "☆"}
+                </button>
+              </span>
+            );
+          })}
         </div>
       </div>
 
@@ -302,6 +398,9 @@ export default function CctvPage() {
           </>
         )}
       </div>
+
+      {/* CCTV 화면 아래 — 운전자에게 바로 이어지는 8282114 정상 페이지 4곳 */}
+      <CctvDriverCards />
 
       <p className="text-[11px] text-[#606070] leading-relaxed px-1">
         영상 출처: 국토교통부 국가교통정보센터(ITS) 공개 CCTV. 목록과 영상 모두
