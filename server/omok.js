@@ -12,6 +12,8 @@ const WIN = 5;
 /** roomId -> room */
 const omokRooms = new Map();
 
+const MAX_ROOMS = 500;
+
 function emptyBoard() {
   return Array.from({ length: SIZE }, () => Array(SIZE).fill(0)); // 0=빈칸 1=흑 2=백
 }
@@ -132,9 +134,13 @@ function register(io, socket) {
 
   socket.on("omok:leave-lobby", () => socket.leave("omok:lobby"));
 
-  socket.on("omok:create", ({ nickname }, cb) => {
-    const name = String(nickname || "").trim().slice(0, 12);
+  socket.on("omok:create", (payload, cb) => {
+    const name = String(payload?.nickname || "").trim().slice(0, 12);
     if (!name) return cb?.({ error: "닉네임을 입력해 주세요." });
+    if (omokRooms.size >= MAX_ROOMS)
+      return cb?.({ error: "방이 너무 많습니다. 잠시 후 다시 시도해 주세요." });
+    // 이미 방에 있으면 먼저 나가기 — 방을 계속 만들며 쌓는 것을 막습니다.
+    leaveRoom(io, socket);
 
     const id = makeCode((c) => omokRooms.has(c));
     const room = {
@@ -157,15 +163,20 @@ function register(io, socket) {
     io.to("omok:lobby").emit("omok:list", listWaiting());
   });
 
-  socket.on("omok:join", ({ roomId, nickname }, cb) => {
-    const id = String(roomId || "").trim().toUpperCase();
-    const name = String(nickname || "").trim().slice(0, 12);
+  socket.on("omok:join", (payload, cb) => {
+    const id = String(payload?.roomId || "").trim().toUpperCase().slice(0, 12);
+    const name = String(payload?.nickname || "").trim().slice(0, 12);
     const room = omokRooms.get(id);
     if (!room) return cb?.({ error: "방을 찾을 수 없습니다." });
     if (room.players.length >= 2) return cb?.({ error: "이미 두 명이 차 있습니다." });
     if (!name) return cb?.({ error: "닉네임을 입력해 주세요." });
     if (room.players.some((p) => p.nickname === name))
       return cb?.({ error: "같은 방에 같은 닉네임이 있습니다." });
+    if (room.players.some((p) => p.socketId === socket.id))
+      return cb?.({ error: "이미 이 방에 있습니다." });
+    leaveRoom(io, socket);
+    // leaveRoom이 방을 지웠을 수 있어 다시 확인합니다.
+    if (!omokRooms.has(id)) return cb?.({ error: "방을 찾을 수 없습니다." });
 
     const taken = room.players[0].stone;
     room.players.push({
@@ -191,7 +202,8 @@ function register(io, socket) {
     io.to("omok:lobby").emit("omok:list", listWaiting());
   });
 
-  socket.on("omok:place", ({ x, y }) => {
+  socket.on("omok:place", (payload) => {
+    const { x, y } = payload || {};
     const room = omokRooms.get(socket.data.omokRoom);
     if (!room || room.status !== "playing") return;
     const me = room.players.find((p) => p.socketId === socket.id);
