@@ -313,6 +313,41 @@ export default function AboutPage() {
               또는 <Link href="/contact" className="text-accent underline">문의 페이지</Link>를
               이용해 주세요.
             </p>
+            <ul className="list-disc pl-5 mt-3 space-y-1 text-[#a0a0b0]">
+              <li>
+                개발 기록:{" "}
+                <a
+                  href="https://github.com/developerjin0216"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent underline"
+                >
+                  GitHub @developerjin0216
+                </a>
+              </li>
+              <li>
+                직접 써본 제품·장소 리뷰:{" "}
+                <a
+                  href="https://blog.naver.com/ddungpbara"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent underline"
+                >
+                  네이버 블로그 뚱피바라
+                </a>
+              </li>
+              <li>
+                개발 블로그:{" "}
+                <a
+                  href="https://developerjin.tistory.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent underline"
+                >
+                  티스토리
+                </a>
+              </li>
+            </ul>
           </section>
 
           {/* 2026-11: 홈 푸터에 있던 '쉬어가기' 줄을 여기로 옮겼습니다.

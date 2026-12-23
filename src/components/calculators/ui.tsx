@@ -1,18 +1,30 @@
 "use client";
 
-import { useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 
 // 계산기 공용 UI 프리미티브 — 모든 계산기 페이지에서 재사용
 
 // URL 쿼리와 동기화되는 입력 상태 — 계산 결과를 링크로 공유·북마크 가능하게 함
-// 주의: useSearchParams를 쓰므로 사용하는 페이지는 <Suspense>로 감싸야 합니다.
+//
+// useSearchParams를 쓰지 않습니다. 그걸 쓰면 정적 페이지에서 이 컴포넌트 전체가
+// 클라이언트 렌더링으로 밀려나(Suspense fallback) 서버 HTML에 계산기 UI가
+// 비어 있게 되고, 크롤러·심사자에게는 "도구 없는 페이지"로 보입니다.
+// 대신 기본값으로 서버 렌더링한 뒤, 마운트 후 URL 쿼리가 있으면 그 값으로
+// 한 번 교체합니다. 공유 링크로 들어온 경우에만 화면이 한 번 바뀝니다.
 export function useUrlState(
   key: string,
   initial: string
 ): [string, (v: string) => void] {
-  const searchParams = useSearchParams();
-  const [value, setValue] = useState(() => searchParams.get(key) ?? initial);
+  const [value, setValue] = useState(initial);
+
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get(key);
+    // 외부 시스템(URL)을 읽어 상태에 반영하는 동기화라 effect가 맞습니다.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (fromUrl !== null && fromUrl !== initial) setValue(fromUrl);
+    // 최초 마운트 때 한 번만 URL을 읽습니다.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const set = (v: string) => {
     setValue(v);
