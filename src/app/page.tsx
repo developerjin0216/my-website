@@ -399,14 +399,6 @@ export default function InfoHome() {
         </ul>
       </section>
 
-      {/* Ad */}
-      <div className="px-5 pb-4">
-        <AdBanner format="horizontal" />
-        {/* 카카오 애드핏 — 매체 심사를 위해 실제 광고 요청이 필요합니다(components/AdFitBanner.tsx). */}
-        <AdFitBanner className="mt-3" />
-        <CoupangGoldbox className="mt-3" placement="home" />
-      </div>
-
       {/* SEO 콘텐츠 — 크롤러용 정적 텍스트 */}
       <section className="px-5 pb-6">
         <div className="bg-card rounded-2xl p-5">
@@ -445,6 +437,8 @@ export default function InfoHome() {
           골드박스 링크 카드로 교체했습니다. */}
       <div className="px-5 pb-6">
         <AdBanner format="horizontal" />
+        {/* 카카오 애드핏 — 매체 심사를 위해 실제 광고 요청이 필요합니다(components/AdFitBanner.tsx). */}
+        <AdFitBanner className="mt-3" />
         <CoupangGoldbox className="mt-4" placement="home" />
       </div>
 

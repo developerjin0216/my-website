@@ -127,18 +127,6 @@ export default function CalcShell({
 
       <main className="px-5 py-5">{children}</main>
 
-      {/* 계산 결과 확인 직후 — 노출·클릭 최적 지점.
-          쿠팡 캐러셀 iframe 은 (1) Akamai 가 막은 클라이언트에서 "Access Denied"
-          에러 박스가 그대로 보이고 교차 출처라 코드에서 감지·숨김도 불가능하며,
-          (2) 클릭이 잡히지 않아 어느 계산기가 파는지 알 수 없습니다.
-          같은 자리에 네이티브 링크 카드(CoupangGoldbox)를 씁니다 — /help 와 같은 기준. */}
-      <div className="px-5 pb-2">
-        <CoupangGoldbox className="mb-3" placement="calculator" />
-        <AdBanner format="horizontal" />
-        {/* 카카오 애드핏 — 매체 심사를 위해 실제 광고 요청이 필요합니다(components/AdFitBanner.tsx). */}
-        <AdFitBanner className="mt-3" />
-      </div>
-
       {/* 하우투 3단 — 문제 상황 → 단계별 계산 방법 → 주의사항 (2026-12-19).
           계산기마다 상황·숫자가 달라 howTo 가 있는 페이지만 그립니다. */}
       {calc.howTo && (
@@ -330,6 +318,16 @@ export default function CalcShell({
           </div>
         </div>
       </section>
+
+      {/* 광고·제휴는 설명·예시·FAQ를 다 읽은 뒤에 — 본문보다 광고가 먼저
+          보이는 첫인상을 피합니다(애드센스 심사 대비). 쿠팡 캐러셀 iframe은
+          Akamai 차단 시 에러 박스가 그대로 보여 네이티브 링크 카드를 씁니다. */}
+      <div className="px-5 pb-4">
+        <CoupangGoldbox className="mb-3" placement="calculator" />
+        <AdBanner format="horizontal" />
+        {/* 카카오 애드핏 — 매체 심사를 위해 실제 광고 요청이 필요합니다(components/AdFitBanner.tsx). */}
+        <AdFitBanner className="mt-3" />
+      </div>
 
       {/* 관련 계산기 — 내부 링크 */}
       {calc.related.length > 0 && (
