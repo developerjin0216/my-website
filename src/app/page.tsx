@@ -45,8 +45,8 @@ export const metadata: Metadata = {
 // 철마다 사람들이 실제로 찾는 주제가 달라서(연초 최저임금·4대보험, 여름 전기요금)
 // 달마다 세 편을 골라 맨 위에 둡니다. 없는 id를 적으면 빌드가 깨집니다.
 const MONTHLY_GUIDES: Record<number, string[]> = {
-  1: ["minimum-wage-2027", "insurance-rates", "severance"],
-  2: ["minimum-wage-2027", "insurance-rates", "severance"],
+  1: ["year-end-tax-2026", "car-tax-annual-prepay", "minimum-wage-2027"],
+  2: ["car-tax-annual-prepay", "year-end-tax-2026", "insurance-rates"],
   3: ["insurance-rates", "severance", "unemployment-benefits"],
   4: ["insurance-rates", "severance", "unemployment-benefits"],
   5: ["severance", "unemployment-benefits", "insurance-rates"],
@@ -56,7 +56,7 @@ const MONTHLY_GUIDES: Record<number, string[]> = {
   9: ["electricity-progressive", "severance", "pension-reform"],
   10: ["severance", "unemployment-benefits", "pension-reform"],
   11: ["severance", "unemployment-benefits", "pension-reform"],
-  12: ["insurance-rates", "severance", "minimum-wage-2027"],
+  12: ["year-end-tax-2026", "car-tax-annual-prepay", "minimum-wage-2027"],
 };
 
 const missingGuideIds = [...new Set(Object.values(MONTHLY_GUIDES).flat())].filter(
