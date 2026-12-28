@@ -4,6 +4,7 @@
 import type { Metadata } from "next";
 import { robotsFor } from "@/lib/indexPolicy";
 import { TOOLS_URL, TOOLS_SITE_NAME } from "@/lib/site";
+import { editorialOgImage } from "@/data/editorial";
 import { toolDetails } from "./toolsDetail";
 
 export interface ToolFaq {
@@ -934,6 +935,7 @@ export function getTool(id: string): ToolInfo {
 export function buildToolMetadata(id: string): Metadata {
   const tool = getTool(id);
   const url = `${TOOLS_URL}/tools/${id}`;
+  const editorialOg = editorialOgImage(`/tools/${id}`);
   return {
     title: { absolute: tool.metaTitle },
     description: tool.metaDescription,
@@ -948,7 +950,7 @@ export function buildToolMetadata(id: string): Metadata {
       locale: "ko_KR",
       type: "website",
       images: [
-        {
+        editorialOg ?? {
           // 도구 전용 이미지가 있으면 그쪽 — 공유되는 카드에 도구 이름이 보입니다
           url: tool.ownOgImage
             ? `${TOOLS_URL}/tools/${id}/opengraph-image`

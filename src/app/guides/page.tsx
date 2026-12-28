@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AdBanner from "@/components/AdBanner";
 import SiteNav from "@/components/SiteNav";
+import EditorialImage from "@/components/EditorialImage";
+import { editorialOgImage } from "@/data/editorial";
 import { guides } from "@/data/guides";
 import { getCalc } from "@/data/calculators";
 import { BRAND, CALC_URL, INFO_SITE_NAME } from "@/lib/site";
@@ -65,6 +67,9 @@ export const metadata: Metadata = {
     siteName: INFO_SITE_NAME,
     locale: "ko_KR",
     type: "website",
+    images: editorialOgImage("/guides")
+      ? [editorialOgImage("/guides")!]
+      : undefined,
   },
 };
 
@@ -87,6 +92,7 @@ export default function GuidesPage() {
         <p className="text-sm text-[#a0a0b0] mt-1">
           계산기 뒤에 숨은 제도와 요율, 알기 쉽게 풀었습니다
         </p>
+        <EditorialImage path="/guides" className="mt-4 text-left" />
       </header>
 
       <div className="px-5 py-4 flex-1 space-y-3">

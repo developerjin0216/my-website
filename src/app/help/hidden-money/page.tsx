@@ -1,6 +1,7 @@
 import HelpShell from "@/components/help/HelpShell";
 import Drill from "@/components/help/Drill";
 import DecisionFlow from "@/components/help/DecisionFlow";
+import EditorialImage from "@/components/EditorialImage";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
 
@@ -9,6 +10,7 @@ export const metadata = buildHelpMetadata("hidden-money");
 export default function HiddenMoneyPage() {
   return (
     <HelpShell id="hidden-money">
+      <EditorialImage path="/help/hidden-money" />
       <Drill topic="hidden-money" />
       <Sec title="5분 조회 코스 — 이 순서대로만">
         <GuideTable
@@ -74,6 +76,47 @@ export default function HiddenMoneyPage() {
           },
         ]}
       />
+
+      <Sec title="조회는 됐는데 지급이 안 될 때 — 막히는 곳 네 군데">
+        <p>
+          <strong className="text-[#e8e8f0]">① 휴대폰 명의와 다른 계좌·보험</strong> — 본인인증이 되는 번호는 반드시
+          본인 명의여야 합니다. 가족 명의 휴대폰을 쓰고 있다면 해당 금융사 창구에서
+          신분증으로 조회와 지급을 신청하세요.
+        </p>
+        <p>
+          <strong className="text-[#e8e8f0]">② 숨은 보험금의 지급 조건</strong> — 내보험찾아줌에서
+          금액이 보여도 실제 지급은 보험사 앱·창구에서 별도로 청구해야 합니다. 청구
+          서류(신분증, 본인 명의 통장 사본)를 미리 준비해 두면 한 번에 끝납니다.
+        </p>
+        <p>
+          <strong className="text-[#e8e8f0]">③ 오래된 휴면예금</strong> — 은행에서
+          서민금융진흥원으로 이관된 예금은 파인에서 함께 조회되지만, 지급 안내에 따라
+          해당 기관의 청구 절차를 거쳐야 합니다. 이관되었다고 사라진 돈이 아닙니다.
+        </p>
+        <p>
+          <strong className="text-[#e8e8f0]">④ 가족이 세상을 떠난 경우</strong> — 안심상속
+          원스톱 서비스는 사망신고와 함께 신청하면 예금·보험·주식·연금을 한 번에
+          조회해 줍니다. 가족관계증명서와 신분증이 필요하니 주민센터 방문 전에 준비하세요.
+        </p>
+      </Sec>
+
+      <Sec title="1년에 10분 — 연말 점검 순서">
+        <GuideTable
+          headers={["순서", "할 일", "걸리는 시간"]}
+          rows={[
+            ["1", "파인에서 휴면 금융자산 조회 → 나온 금액은 바로 지급 신청", "약 3분"],
+            ["2", "내보험찾아줌에서 숨은 보험금 확인", "약 2분"],
+            ["3", "카드포인트 통합조회 → 소멸 예정 포인트부터 계좌입금", "약 2분"],
+            ["4", "홈택스·위택스·건보공단·스마트초이스 환급금 확인", "약 3분"],
+            ["5", "보조금24에서 받지 않은 지원금 확인", "해당 시"],
+          ]}
+        />
+        <p>
+          매년 12월 말이나 연초 정산 시즌처럼 날짜를 정해 두면 잊지 않습니다. 카드
+          포인트처럼 소멸 시한이 정해진 것부터 처리하고, 나머지는 조회 결과를 휴대폰
+          메모에 올려 두고 다음 주에 지급 신청을 마무리해도 됩니다.
+        </p>
+      </Sec>
 
       <Sec title="절대 하지 마세요">
         <p>❌ <strong className="text-[#e8e8f0]">&ldquo;숨은 돈 찾아드립니다&rdquo; 광고·문자 이용</strong> — 위 공식 서비스로 전부 무료 조회되는 것을 수수료 받고 대행하거나, 개인정보를 수집하는 미끼입니다. 링크를 눌렀다면 개인정보 유출 대처 페이지를 참고하세요.</p>

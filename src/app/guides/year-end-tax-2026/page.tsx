@@ -1,5 +1,6 @@
 import Link from "next/link";
 import GuideShell, { Sec, GuideTable } from "@/components/guides/GuideShell";
+import EditorialImage from "@/components/EditorialImage";
 import { buildGuideMetadata } from "@/data/guides";
 
 export const metadata = buildGuideMetadata("year-end-tax-2026");
@@ -7,6 +8,7 @@ export const metadata = buildGuideMetadata("year-end-tax-2026");
 export default function YearEndTax2026Guide() {
   return (
     <GuideShell id="year-end-tax-2026">
+      <EditorialImage path="/guides/year-end-tax-2026" />
       <Sec title="문제 상황 — 1월 간소화 개통 전에 뭘 준비해야 할지 모를 때">
         <p>
           2026년 한 해 월급에 대한 연말정산은{" "}
@@ -87,6 +89,41 @@ export default function YearEndTax2026Guide() {
         <p>
           부양가족 자료는 가족 본인의 동의가 있어야 조회됩니다. 부모님
           자료가 안 보이면 동의 절차부터 확인하세요.
+        </p>
+      </Sec>
+
+      <Sec title="제출 전 3분 자가점검 — 숫자로 확인">
+        <ul className="list-disc pl-5 space-y-1.5">
+          <li>
+            <strong className="text-[#e8e8f0]">총급여와 카드 문턱</strong> — 카드공제는 총급여의
+            25%를 넘긴 금액부터 적용됩니다. 총급여 4,000만원이면 문턱은 1,000만원입니다.
+            내 사용액이 문턱을 넘었는지 먼저 확인하세요.
+          </li>
+          <li>
+            <strong className="text-[#e8e8f0]">의료비 기준</strong> — 총급여의 3%를 넘는
+            의료비부터 세액공제 대상입니다. 지출이 적은 해라면 모든 영수증을 훑을 필요 없이
+            문턱을 넘었는지만 보면 됩니다.
+          </li>
+          <li>
+            <strong className="text-[#e8e8f0]">연금저축·IRP 한도</strong> — 세액공제 한도까지
+            채울 수 있는지 납입 내역을 확인하고, 남은 금액이 있다면 12월 31일 전에 납입해야
+            반영됩니다.
+          </li>
+          <li>
+            <strong className="text-[#e8e8f0]">이직·휴직이 있었다</strong> — 전 직장 원천징수영수증이
+            빠지지 않았는지, 4대보험 정산 내역이 반영되었는지 확인하세요.
+          </li>
+          <li>
+            <strong className="text-[#e8e8f0]">부양가족 형제·자매 간 중복</strong> — 부모님
+            인적공제는 형제자매 중 한 명만 받을 수 있다고 합의를 먼저 정하세요.
+          </li>
+        </ul>
+        <p>
+          내 공제액이 대략 얼마인지 감이 안 오면{" "}
+          <Link href="/calculators/benefit-finder" className="text-accent underline">
+            10초 정부지원금·절세 파인더
+          </Link>
+          에서 나이·소득·주거 조건만 고를어 해당 항목을 추릴 수 있습니다.
         </p>
       </Sec>
 

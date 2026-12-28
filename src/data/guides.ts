@@ -4,6 +4,7 @@
 import type { Metadata } from "next";
 import { CALC_URL, CALC_SITE_NAME } from "@/lib/site";
 import { REVIEWED } from "@/lib/trust";
+import { editorialOgImage } from "@/data/editorial";
 
 export interface GuideInfo {
   id: string;
@@ -255,9 +256,10 @@ export function buildGuideMetadata(id: string): Metadata {
       siteName: CALC_SITE_NAME,
       locale: "ko_KR",
       type: "article",
-      // 자식 세그먼트의 openGraph가 부모의 파일 기반 이미지를 대체하므로 명시 지정
+      // 자식 세그먼트의 openGraph가 부모의 파일 기반 이미지를 대체하므로 명시 지정.
+      // 페이지 전용 에디토리얼 일러스트가 있으면 그쪽을 공유 카드로 씁니다(2026-12-28).
       images: [
-        {
+        editorialOgImage(`/guides/${id}`) ?? {
           url: `${CALC_URL}/guides/opengraph-image`,
           width: 1200,
           height: 630,

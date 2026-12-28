@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BRAND, CALC_URL, CALC_SITE_NAME } from "@/lib/site";
 import { CALC_COUNT } from "@/data/calculators";
+import { editorialOgImage } from "@/data/editorial";
 
 export const metadata: Metadata = {
   title: { absolute: `생활 계산기 모음 - ${BRAND}` },
@@ -21,6 +22,9 @@ export const metadata: Metadata = {
     siteName: CALC_SITE_NAME,
     locale: "ko_KR",
     type: "website",
+    images: editorialOgImage("/calculators")
+      ? [editorialOgImage("/calculators")!]
+      : undefined,
   },
 };
 

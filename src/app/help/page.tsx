@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AdBanner from "@/components/AdBanner";
 import SiteNav from "@/components/SiteNav";
+import EditorialImage from "@/components/EditorialImage";
+import { editorialOgImage } from "@/data/editorial";
 import { helpTopics, HELP_GROUPS } from "@/data/help";
 import { ROOT_URL, INFO_SITE_NAME } from "@/lib/site";
 import { authorship } from "@/lib/trust";
@@ -52,8 +54,31 @@ export const metadata: Metadata = {
     siteName: INFO_SITE_NAME,
     locale: "ko_KR",
     type: "website",
+    images: editorialOgImage("/help") ? [editorialOgImage("/help")!] : undefined,
   },
 };
+
+// 허브에서만 쓰는 질문 — 각 주제 페이지의 FAQ 와 다르게, "허브를 쓰는 법"에
+// 답합니다. 2026-12-28 보강: 목록 카드가 상세 페이지 설명을 그대로 복제하지
+// 않도록 카드는 제목만 보여 주고, 그 대신 허브 자체의 안내와 FAQ 를 둡니다.
+const HUB_FAQ: { q: string; a: string }[] = [
+  {
+    q: "급한 상황인데 어떤 글부터 봐야 하나요?",
+    a: "생명·안전이 걸렸으면 글보다 먼저 119·112에 연락하세요. 그 밖의 일은 위 묶음에서 지금 겪는 상황을 누르면 맨 위 '지금 할 일'과 연락처가 먼저 나옵니다.",
+  },
+  {
+    q: "전화번호와 절차는 언제 기준인가요?",
+    a: "글마다 상단의 최종 확인 날짜와 하단의 공식 출처를 함께 적었습니다. 제도가 바뀌면 기관 안내를 다시 대조해 날짜와 내용을 함께 고칩니다.",
+  },
+  {
+    q: "여기 없는 상황은 어디에 물어보나요?",
+    a: "정부 민원은 110(국민콜), 금융 분쟁은 1332(금융감독원), 노동 문제는 1350(고용노동부)에서 상담받을 수 있습니다. 상황이 여러 개 겹치면 급한 것부터 순서대로 처리하세요.",
+  },
+  {
+    q: "상황이 이미 지나갔는데 아직 확인할 것이 있나요?",
+    a: "네. 청약철회 7일, 임금체불 진정, 보이스피싱 지급정지처럼 기한이 있는 절차가 많습니다. 지나간 일이라도 기한 안이면 늦지 않았으니 해당 글의 '기한'부터 확인하세요.",
+  },
+];
 
 export default function HelpHubPage() {
   const jsonLd = {
@@ -82,6 +107,14 @@ export default function HelpHubPage() {
           position: i + 1,
           name: t.title,
           url: `${ROOT_URL}/help/${t.id}`,
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: HUB_FAQ.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
         })),
       },
     ],
@@ -114,6 +147,7 @@ export default function HelpHubPage() {
         <p className="text-sm text-[#a0a0b0] mt-1">
           상황별 대처법 {helpTopics.length}가지
         </p>
+        <EditorialImage path="/help" className="mt-4 text-left" />
       </header>
 
       <div className="px-5 py-5 flex-1 space-y-5">
@@ -137,6 +171,22 @@ export default function HelpHubPage() {
           </p>
         </section>
 
+        {/* 허브만의 안내 — 목록 카드가 상세 설명을 복제하지 않는 대신 허브 자체에
+            실제로 도움이 되는 첫 행동 순서를 둡니다(2026-12-28). */}
+        <section className="bg-card rounded-2xl p-5">
+          <h2 className="text-base font-bold text-accent mb-3">
+            전화하기 전에 손에 쥐고 있으면 좋은 것
+          </h2>
+          <ul className="text-sm text-[#a0a0b0] leading-relaxed space-y-2 break-keep">
+            <li>• <strong className="text-[#e8e8f0]">사건이 일어난 시각과 장소</strong> — 보험·경찰·카드사 모두 첫 질문이 이것입니다. 휴대폰 메모에 한 줄로 적어 두세요.</li>
+            <li>• <strong className="text-[#e8e8f0]">관련 번호와 계약서</strong> — 카드 끝 네 자리, 계약 상대방 이름, 접수 번호처럼 통화 때 바로 읽을 수 있는 것.</li>
+            <li>• <strong className="text-[#e8e8f0]">이미 한 조치의 기록</strong> — 어디에 몇 시에 전화했는지 적어 두면 나중에 환급·보상 다툼에서 증거가 됩니다.</li>
+          </ul>
+          <p className="text-xs text-[#8a90a0] leading-relaxed mt-3 break-keep">
+            급한 상황에서도 통화는 조용한 곳에서 받는 편이 좋습니다. 대화 내용은 통화 끝난 직후에 메모해 두면 세부가 흐려지지 않습니다.
+          </p>
+        </section>
+
         {HELP_GROUPS.map((g) => (
           <section key={g.title}>
             <div className="flex items-baseline justify-between mb-1">
@@ -155,9 +205,6 @@ export default function HelpHubPage() {
                   >
                     <p className="font-semibold text-sm text-[#e8e8f0]">
                       <span aria-hidden="true">{t.icon}</span> {t.title}
-                    </p>
-                    <p className="text-xs text-[#a0a0b0] mt-1.5 leading-relaxed line-clamp-3">
-                      {t.description}
                     </p>
                   </Link>
                 );
@@ -254,6 +301,24 @@ export default function HelpHubPage() {
                 — 한국 생활 안내 영문판 (for foreigners in Korea)
               </span>
             </p>
+          </div>
+        </section>
+
+        <section className="bg-card rounded-2xl p-5">
+          <h2 className="text-base font-bold mb-4 text-accent">
+            이 안내를 쓰기 전에 자주 묻는 질문
+          </h2>
+          <div className="space-y-4">
+            {HUB_FAQ.map((f) => (
+              <div key={f.q}>
+                <h3 className="text-sm font-semibold text-[#e8e8f0] mb-1 break-keep">
+                  Q. {f.q}
+                </h3>
+                <p className="text-xs text-[#a0a0b0] leading-relaxed break-keep">
+                  {f.a}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
       </div>

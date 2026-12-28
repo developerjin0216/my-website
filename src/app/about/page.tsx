@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import EditorialImage from "@/components/EditorialImage";
+import { editorialOgImage } from "@/data/editorial";
 import { CONTACT_EMAIL, INFO_SITE_NAME, ROOT_URL } from "@/lib/site";
 import { publisher, AUTHOR_SAMEAS, VERIFICATION_POLICY } from "@/lib/trust";
 import { CALC_COUNT } from "@/data/calculators";
@@ -23,6 +25,7 @@ export const metadata: Metadata = {
     siteName: INFO_SITE_NAME,
     locale: "ko_KR",
     type: "website",
+    images: editorialOgImage("/about") ? [editorialOgImage("/about")!] : undefined,
   },
 };
 
@@ -116,6 +119,10 @@ export default function AboutPage() {
         />
         <h1 className="text-2xl font-bold text-accent">사이트 소개</h1>
       </header>
+
+      <div className="px-5 pt-5">
+        <EditorialImage path="/about" />
+      </div>
 
       <div className="flex-1 px-5 py-6">
         <div className="bg-card rounded-2xl p-5 text-sm text-[#c0c8d8] leading-relaxed space-y-5">
