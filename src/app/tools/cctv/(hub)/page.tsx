@@ -6,6 +6,7 @@ import Link from "next/link";
 import { HIGHWAYS } from "@/data/cctvHighwayList";
 import HlsPlayer from "@/components/tools/HlsPlayer";
 import CctvDriverCards from "@/components/tools/CctvDriverCards";
+import EditorialImage from "@/components/EditorialImage";
 import {
   CCTV_FAVORITES_EVENT,
   readFavorites,
@@ -132,6 +133,11 @@ export default function CctvPage() {
 
   return (
     <div className="space-y-4">
+      <EditorialImage
+        path="/tools/cctv"
+        sizes="(max-width: 768px) 100vw, 768px"
+        caption="출발 전에 노선별 실시간 CCTV로 먼 안개와 노면 상태를 확인하세요 — 광고는 이 뷰어 화면에 걸지 않습니다."
+      />
       {/* 내 즐겨찾기 노선 — 노선 페이지에서 ★ 를 누른 노선이 맨 위에 모입니다 */}
       {favHighways.length > 0 && (
         <div className="bg-card rounded-2xl p-4 border border-accent/50">

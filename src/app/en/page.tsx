@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AdBanner from "@/components/AdBanner";
+import EditorialImage from "@/components/EditorialImage";
+import { editorialOgImage } from "@/data/editorial";
 import { enGuides, EN_SITE_NAME } from "@/data/guidesEn";
 import { ROOT_URL } from "@/lib/site";
 
@@ -24,7 +26,9 @@ export const metadata: Metadata = {
     siteName: EN_SITE_NAME,
     locale: "en_US",
     type: "website",
-    images: [{ url: `${ROOT_URL}/opengraph-image`, width: 1200, height: 630 }],
+    images: editorialOgImage("/en")
+      ? [editorialOgImage("/en")!]
+      : [{ url: `${ROOT_URL}/opengraph-image`, width: 1200, height: 630 }],
   },
 };
 
@@ -89,6 +93,8 @@ export default function EnHubPage() {
           start here. Practical, sourced, written for foreigners.
         </p>
       </header>
+
+      <EditorialImage path="/en" className="mb-6" />
 
       {/* 2026-11: 슬랭 사전 배너를 이 자리에서 뺐습니다.
           /en 에서 가장 눈에 띄는 요소가 색인 대상이 아닌 53개짜리 섹션으로

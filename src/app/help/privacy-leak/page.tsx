@@ -2,6 +2,7 @@ import Link from "next/link";
 import HelpShell from "@/components/help/HelpShell";
 import Drill from "@/components/help/Drill";
 import DecisionFlow from "@/components/help/DecisionFlow";
+import EditorialImage from "@/components/EditorialImage";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
 
@@ -10,6 +11,7 @@ export const metadata = buildHelpMetadata("privacy-leak");
 export default function PrivacyLeakPage() {
   return (
     <HelpShell id="privacy-leak">
+      <EditorialImage path="/help/privacy-leak" />
       <Drill topic="privacy-leak" />
       <DecisionFlow
         question="어떤 정보가 유출됐나요?"
@@ -81,6 +83,39 @@ export default function PrivacyLeakPage() {
             공식 내보내기 파일로 로그인 없이
           </Link>{" "}
           할 수 있습니다. 이미 입력한 적이 있다면 비밀번호 변경과 연동 해제를 먼저 하세요.</p>
+      </Sec>
+
+      <Sec title="유출을 알게 된 뒤 24시간 — 시간대별 순서">
+        <GuideTable
+          headers={["시점", "할 일"]}
+          rows={[
+            ["0~30분", "같은 비밀번호를 쓰는 이메일·금융 계정부터 변경하고 2단계 인증 켜기"],
+            ["1시간 안", "카드사·은행 콜센터에 카드 정지·재발급, 이상거래 모니터링 요청"],
+            ["당일", "pd.fss.or.kr(개인정보노출자 등록)과 엠세이퍼 가입제한 신청"],
+            ["3일 안", "payinfo·msafer에서 모르는 계좌·개통 확인, 신분증 분실이면 정부24 분실신고"],
+            ["1주~1달", "통장 거래내역·신용정보를 다시 확인하고 미처 못 막은 개설이 없는지 점검"],
+          ]}
+        />
+        <p>
+          신고를 마졌더라도 모르는 개설은 시간이 지난 뒤에 나타나기 때문에 최소 한
+          달은 신용정보와 거래내역을 확인하는 것이 안전합니다.
+        </p>
+      </Sec>
+
+      <Sec title="어떤 조합이 더 위험한가">
+        <p>
+          <strong className="text-[#e8e8f0]">주민등록번호 + 휴대폰 본인인증</strong>이
+          한꺼번에 샜다면 가장 위험합니다 — 남의 명의로 계좌·카드·휴대폰을 개통하는 데
+          바로 쓰이기 때문입니다. 이 경우 pd.fss.or.kr 등록과 엠세이퍼 가입제한을 버로
+          하고, 통신사에도 명의도용 의심 사실을 알려 주세요.
+        </p>
+        <p>
+          <strong className="text-[#e8e8f0]">신분증 사진 + 셀카</strong>가 함께 샜다면
+          본인인증을 우회당할 수 있으므로 금융사에도 사진 유출 사실을 알리고,
+          <strong className="text-[#e8e8f0]">비밀번호 재사용</strong>이 많았다면
+          이메일부터 순서대로 전부 바꿉니다. 가족이 같은 비밀번호를 쓰고 있다면 함께
+          바꾸는 것이 좋습니다.
+        </p>
       </Sec>
 
       <Sec title="피해가 이미 생겼다면">

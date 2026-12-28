@@ -3,6 +3,7 @@
 
 import type { Metadata } from "next";
 import { ROOT_URL, INFO_SITE_NAME } from "@/lib/site";
+import { editorialOgImage } from "@/data/editorial";
 
 export interface HelpFaq {
   q: string;
@@ -1077,9 +1078,14 @@ export function buildHelpMetadata(id: string): Metadata {
       siteName: INFO_SITE_NAME,
       locale: "ko_KR",
       type: "article",
-      // 자식 openGraph가 부모 파일 기반 이미지를 대체하므로 명시 (shallow merge)
+      // 자식 openGraph가 부모 파일 기반 이미지를 대체하므로 명시 (shallow merge).
+      // 페이지 전용 에디토리얼 일러스트가 있으면 그쪽을 공유 카드로 씁니다(2026-12-28).
       images: [
-        { url: `${ROOT_URL}/opengraph-image`, width: 1200, height: 630 },
+        editorialOgImage(`/help/${id}`) ?? {
+          url: `${ROOT_URL}/opengraph-image`,
+          width: 1200,
+          height: 630,
+        },
       ],
     },
   };

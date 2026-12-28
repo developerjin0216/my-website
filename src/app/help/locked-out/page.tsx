@@ -1,6 +1,7 @@
 import Link from "next/link";
 import HelpShell from "@/components/help/HelpShell";
 import Drill from "@/components/help/Drill";
+import EditorialImage from "@/components/EditorialImage";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
 
@@ -9,6 +10,7 @@ export const metadata = buildHelpMetadata("locked-out");
 export default function LockedOutPage() {
   return (
     <HelpShell id="locked-out">
+      <EditorialImage path="/help/locked-out" />
       <Drill topic="locked-out" />
       <Sec title="1분 요약 — 부수기 전에 확인하세요">
         <p>1. <strong className="text-[#e8e8f0]">방문(실내문)이면 공구 없이 열립니다</strong> — 손잡이 바깥쪽의 작은 구멍에 실핀·클립을 수직으로 밀어넣거나, 일자(-) 홈을 동전으로 돌리면 대부분 풀립니다.</p>

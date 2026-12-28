@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import EditorialImage from "@/components/EditorialImage";
 import {
   Card,
   Field,
@@ -126,6 +127,7 @@ function HometownTaxCalc() {
 
   return (
     <>
+      <EditorialImage path="/calculators/hometown-tax" className="mb-4" />
       <Card>
         <p className="text-sm font-bold text-[#e8e8f0] mb-2">
           빠른 금액 선택
