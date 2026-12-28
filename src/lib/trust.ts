@@ -191,6 +191,16 @@ export const CALC_SOURCES: Record<string, SourceLink[]> = {
     { name: "행정안전부 — 고향사랑기부제 (고향사랑e음)", url: "https://ilovegohyang.go.kr" },
     { name: "국가법령정보센터 — 조세특례제한법 제58조", url: "https://www.law.go.kr" },
   ],
+  // 10초 정부지원금·절세 파인더에 담긴 제도의 소관 기관 — 항목별 링크 대신 한곳에 모읍니다
+  "benefit-finder": [
+    { name: "국세청 — 연말정산 종합안내", url: "https://www.nts.go.kr" },
+    { name: "홈택스 — 연말정산 간소화·미리보기", url: "https://www.hometax.go.kr" },
+    { name: "금융위원회 — 청년미래적금", url: "https://www.fsc.go.kr" },
+    { name: "주택도시기금 — 기금e든든 (청년 버팀목 전세대출)", url: "https://nhuf.molit.go.kr" },
+    { name: "국토교통부 — 전세보증금반환보증 보증료 지원", url: "https://www.molit.go.kr" },
+    { name: "정부24 — 보조금·지원금 신청", url: "https://www.gov.kr" },
+    { name: "복지로 — 복지서비스 모의계산", url: "https://www.bokjiro.go.kr" },
+  ],
 };
 
 /** 요율이 바뀌면 값이 달라지는 계산기 — 기준일을 함께 표기합니다 */
@@ -211,6 +221,8 @@ export const RATE_BASED: Record<string, string> = {
   //   2026-01-01 이후 기부분 10만원 초과~20만원 이하 44% 상향) · 고향사랑 기부금에 관한 법률
   //   (연 2,000만원 한도, 답례품 30% 한도, 주민 거주지 기부 불가)을 2026-12-21 대조했습니다.
   "hometown-tax": "2026-12-21",
+  // 10초 정부지원금·절세 파인더 — 2026-12-27 기준 공개 제도·공고(연말정산 12/31 마감, 2027년 예정 항목 포함)를 대조했습니다.
+  "benefit-finder": "2026-12-27",
 };
 
 export function calcReviewedDate(id: string): string {

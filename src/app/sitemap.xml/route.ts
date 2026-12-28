@@ -48,6 +48,8 @@ const HOWTO_UPDATED = "2026-12-19";
 const ADSENSE_UPDATED = "2026-12-21";
 // 12-12 PR #10 에서 도구 안내(tools.ts)와 ToolShell(쿠팡 배너 교체)이 바뀐 날 — /tools/cctv 허브
 const TOOLS_HUB_CHANGED = "2026-12-12";
+// 2026-12-27 「10초 정부지원금·절세 파인더」 추가 — calculators.ts·홈·계산기 허브 HTML 이 바뀐 날
+const FINDER_ADDED = "2026-12-27";
 
 /** 데이터의 검증일과 실제 수정일 중 나중 값 — lastmod가 검증일보다 과거로 가지 않게 */
 function latest(...dates: string[]): string {
@@ -81,7 +83,7 @@ function rootEntries(): Entry[] {
   return [
     // 홈·허브도 lastmod 를 갖습니다 — "이 사이트가 언제 바뀌었나"를 구글이
     // 사이트맵만 보고 알 수 있게. 값은 그 섹션 데이터의 마지막 갱신일입니다.
-    { url: ROOT_URL, lastmod: latest(REVIEWED.help, SEO_UPDATED, HOWTO_UPDATED, ADSENSE_UPDATED), changefreq: "weekly", priority: 1 },
+    { url: ROOT_URL, lastmod: latest(REVIEWED.help, SEO_UPDATED, HOWTO_UPDATED, ADSENSE_UPDATED, FINDER_ADDED), changefreq: "weekly", priority: 1 },
     // /help 허브는 PR #11(12-15, help.ts·HelpShell 변경)에 바뀌었고 이번에는 그대로입니다.
     { url: `${ROOT_URL}/help`, lastmod: latest(REVIEWED.help, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED), changefreq: "weekly", priority: 0.9 },
     ...helpTopics.map((t) => ({
@@ -115,7 +117,7 @@ function quizEntries(): Entry[] {
 
 function calcEntries(): Entry[] {
   return [
-    { url: `${CALC_URL}/calculators`, lastmod: latest(REVIEWED.calculators, CONTENT_CHANGED, ADSENSE_UPDATED), changefreq: "weekly", priority: 1 },
+    { url: `${CALC_URL}/calculators`, lastmod: latest(REVIEWED.calculators, CONTENT_CHANGED, ADSENSE_UPDATED, FINDER_ADDED), changefreq: "weekly", priority: 1 },
     ...calculators.map((c) => ({
       url: `${CALC_URL}/calculators/${c.id}`,
       // 2026-11-20 까지 계산기 URL 에는 lastmod 가 아예 없었습니다. 사이트맵에서
