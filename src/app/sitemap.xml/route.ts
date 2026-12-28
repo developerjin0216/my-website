@@ -50,6 +50,14 @@ const ADSENSE_UPDATED = "2026-12-21";
 const TOOLS_HUB_CHANGED = "2026-12-12";
 // 2026-12-27 「10초 정부지원금·절세 파인더」 추가 — calculators.ts·홈·계산기 허브 HTML 이 바뀐 날
 const FINDER_ADDED = "2026-12-27";
+// 2026-12-28 PR #23 — 실유입 /help 2편(locked-out·medical-cost)에 연관 대처법 카드·계산기·
+// 티스토리 상세 가이드 섹션을 보강한 날입니다. crossLinks 로 이어진 페이지
+// (rental-repair·emergency-numbers ↔ locked-out / medical-cost, benefit-finder·salary·
+// year-end-tax-2026 ↔ medical-cost)의 관련 섹션도 함께 바뀌었습니다.
+const HELP_LINKS_UPDATED = "2026-12-28";
+const HELP_LINKS_HELP = new Set(["locked-out", "medical-cost", "rental-repair", "emergency-numbers"]);
+const HELP_LINKS_CALC = new Set(["benefit-finder", "salary"]);
+const HELP_LINKS_GUIDE = new Set(["year-end-tax-2026"]);
 
 /** 데이터의 검증일과 실제 수정일 중 나중 값 — lastmod가 검증일보다 과거로 가지 않게 */
 function latest(...dates: string[]): string {
@@ -88,7 +96,7 @@ function rootEntries(): Entry[] {
     { url: `${ROOT_URL}/help`, lastmod: latest(REVIEWED.help, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED), changefreq: "weekly", priority: 0.9 },
     ...helpTopics.map((t) => ({
       url: `${ROOT_URL}/help/${t.id}`,
-      lastmod: latest(t.date, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED),
+      lastmod: latest(t.date, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED, HELP_LINKS_HELP.has(t.id) ? HELP_LINKS_UPDATED : ""),
       changefreq: "monthly" as const,
       priority: 0.8,
     })),
@@ -123,14 +131,14 @@ function calcEntries(): Entry[] {
       // 2026-11-20 까지 계산기 URL 에는 lastmod 가 아예 없었습니다. 사이트맵에서
       // 날짜가 빠지면 구글은 크롤 주기를 추측으로 정합니다. 값은 그 계산기의
       // 요율·내용을 마지막으로 대조한 날입니다(rate 기반이면 그 요율 파일의 날짜).
-      lastmod: latest(calcReviewedDate(c.id), CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED),
+      lastmod: latest(calcReviewedDate(c.id), CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED, HELP_LINKS_CALC.has(c.id) ? HELP_LINKS_UPDATED : ""),
       changefreq: "monthly" as const,
       priority: 0.8,
     })),
     { url: `${CALC_URL}/guides`, lastmod: latest(latestGuideDate(), CONTENT_CHANGED, SEO_UPDATED, HOWTO_UPDATED, ADSENSE_UPDATED), changefreq: "monthly", priority: 0.6 },
     ...guides.map((g) => ({
       url: `${CALC_URL}/guides/${g.id}`,
-      lastmod: latest(g.updated, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED),
+      lastmod: latest(g.updated, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED, HELP_LINKS_GUIDE.has(g.id) ? HELP_LINKS_UPDATED : ""),
       changefreq: "monthly" as const,
       priority: 0.7,
     })),

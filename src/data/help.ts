@@ -14,6 +14,12 @@ export interface HelpSource {
   url: string;
 }
 
+/** 같은 주제를 더 길게 다룬 운영 티스토리 글 (전부 라이브 HTTP 200 확인) */
+export interface HelpTistoryLink {
+  url: string;
+  label: string;
+}
+
 export interface HelpInfo {
   id: string;
   title: string; // 카드 제목 · 짧은 이름
@@ -28,6 +34,7 @@ export interface HelpInfo {
   enId?: string; // 짝이 되는 영문 가이드 id (/en/<enId>) — hreflang 쌍방 연결
   faq?: HelpFaq[]; // 있으면 FAQ 섹션 + FAQPage 구조화 데이터 출력
   sources?: HelpSource[]; // 있으면 '공식 출처' 섹션 출력 (E-E-A-T)
+  tistory?: HelpTistoryLink[]; // 있으면 '티스토리 상세 가이드' 섹션 출력 (2026-12-28)
   /** 제철이 있는 글의 노출 월(1~12). 철이 지나면 목록 뒤로 내려갑니다. */
   season?: number[];
 }
@@ -186,7 +193,7 @@ export const helpTopics: HelpInfo[] = [
     icon: "📞",
     date: "2026-12-19",
     keywords: ["긴급 전화번호", "신고 전화번호", "112 119", "상담 전화번호", "정부 민원 전화"],
-    related: ["car-accident", "missing-person", "voice-phishing"],
+    related: ["car-accident", "missing-person", "voice-phishing", "locked-out", "medical-cost"],
     faq: [
       { q: "112와 119 중 어디에 걸어야 할지 모르겠어요.", a: "고민하지 말고 아무 쪽이나 거세요. 두 기관은 신고를 서로 이관·공동대응하는 체계라, 잘못 걸어도 필요한 곳으로 연결됩니다. 범죄는 112, 구조·구급·화재는 119가 기본입니다." },
       { q: "말을 할 수 없는 상황이면 어떻게 신고하나요?", a: "112는 문자 신고가 가능하고, 통화 상태에서 말없이 버튼을 누르는 방식의 '보이는 112'(경찰이 보낸 링크로 카메라·위치 공유)도 운영됩니다. 119도 문자·앱 신고를 받습니다." },
@@ -287,7 +294,7 @@ export const helpTopics: HelpInfo[] = [
     icon: "💊",
     date: "2026-12-02",
     keywords: ["병원비 지원", "응급의료비 대지급", "긴급복지 의료지원", "재난적의료비", "129 의료비"],
-    related: ["night-hospital", "emergency-numbers", "voice-phishing"],
+    related: ["night-hospital", "emergency-numbers", "voice-phishing", "hidden-money"],
     faq: [
       { q: "응급의료비 대지급을 나중에 못 갚으면 어떻게 되나요?", a: "심평원과 분할 상환(최대 12개월)을 협의할 수 있고, 상환 능력이 정말 없으면 상환 유예 등을 상담할 수 있습니다. 갚지 않고 방치하면 독촉·법적 절차가 진행될 수 있으니 어렵더라도 심평원과 먼저 협의하세요." },
       { q: "긴급복지는 신청하면 언제 지원되나요?", a: "'선지원 후조사'가 원칙이라 위기 사유가 확인되면 신속히 지원됩니다. 다만 원칙적으로 퇴원(정산) 전에 신청해야 하니 병원비가 걱정되는 즉시 129로 전화하는 것이 중요합니다." },
@@ -300,6 +307,11 @@ export const helpTopics: HelpInfo[] = [
       { name: "찾기쉬운 생활법령정보 — 긴급복지 의료지원", url: "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=90&ccfNo=3&cciNo=1&cnpClsNo=2" },
       { name: "건강보험심사평가원 — 응급의료비 대지급제도", url: "https://www.hira.or.kr" },
       { name: "보건복지상담센터 129", url: "https://www.129.go.kr" },
+    ],
+    // 2026-12-28 PR #23 — 티스토리 상세 가이드 (라이브 HTTP 200 확인)
+    tistory: [
+      { url: "https://developerjin.tistory.com/238", label: "2026 연말정산 의료비·교육비 세액공제 총정리" },
+      { url: "https://developerjin.tistory.com/330", label: "연말정산 12월 31일까지 끝낼 체크리스트" },
     ],
   },
   {
@@ -383,7 +395,7 @@ export const helpTopics: HelpInfo[] = [
     icon: "🔑",
     date: "2026-12-02",
     keywords: ["문 잠겼을 때", "도어락 건전지 방전", "열쇠 출장비", "도어락 9V 건전지", "방문 잠김"],
-    related: ["rental-repair", "utility-outage", "emergency-numbers"],
+    related: ["rental-repair", "utility-outage", "emergency-numbers", "moving-checklist"],
     faq: [
       { q: "도어락 방전은 미리 알 수 없나요?", a: "대부분의 도어락은 방전 몇 주 전부터 열 때마다 경고음(삐— 연속음)을 냅니다. 경고음이 들리면 그날 바로 건전지를 전부 새 알카라인으로 교체하세요. 일부만 갈면 금방 다시 방전됩니다." },
       { q: "한밤중인데 열쇠업체 비용이 무서워요. 119를 부르면 안 되나요?", a: "안에 사람이 갇혔거나 불이 켜진 가스레인지 같은 위급 상황이 아니면 119는 단순 개문 출동을 거절할 수 있습니다(법령 근거 있음). 야간 출장은 할증이 붙으니, 급하지 않다면 아침까지 기다리는 것도 비용 면에서 합리적 선택입니다." },
@@ -394,6 +406,10 @@ export const helpTopics: HelpInfo[] = [
       { name: "119구조·구급에 관한 법률 시행령 (단순 개문 거절 근거)", url: "https://www.law.go.kr/법령/119구조ㆍ구급에관한법률시행령" },
       { name: "소비자상담센터 1372 (요금 분쟁)", url: "https://www.ccn.go.kr" },
       { name: "숨고 — 열쇠·도어락 시공 가격 데이터", url: "https://soomgo.com/prices/열쇠-도어락-설치-수리" },
+    ],
+    // 2026-12-28 PR #23 — 티스토리 상세 가이드 (라이브 HTTP 200 확인)
+    tistory: [
+      { url: "https://developerjin.tistory.com/305", label: "전세·월세 집수리 수리비 기준 — 도어락 건전지·수리비 집주인 vs 세입자" },
     ],
   },
   {
@@ -574,7 +590,7 @@ export const helpTopics: HelpInfo[] = [
     icon: "🔧",
     date: "2026-08-25",
     keywords: ["전세 수리비 부담", "월세 보일러 고장 집주인", "임대인 수선의무", "누수 수리 책임", "집주인 수리 거부"],
-    related: ["jeonse-check", "moving-checklist", "utility-outage"],
+    related: ["jeonse-check", "moving-checklist", "utility-outage", "locked-out"],
     faq: [
       { q: "'모든 수리는 세입자 부담' 특약에 서명했는데 어쩌죠?", a: "소모품·간단한 수선 정도를 세입자가 부담하는 특약은 유효하지만, 보일러 교체·누수 같은 대규모 수선까지 몽땅 세입자에게 넘기는 특약은 임대인의 법적 의무를 무력화하는 것으로 무효로 판단될 수 있습니다(대법원 판례 취지). 특약이 있어도 큰 수리는 집주인에게 청구해 보세요." },
       { q: "집주인이 연락을 안 받거나 수리를 미뤄요.", a: "문자·내용증명으로 수리 요청을 기록으로 남기고 기한을 정해 통보하세요. 그래도 안 하면 직접 수리한 뒤 비용(필요비)을 청구할 수 있고(민법 제626조), 월세에서 공제하거나 심하면 계약 해지·손해배상까지 가능합니다. 분쟁이 되면 주택임대차분쟁조정위원회가 소송보다 빠르고 쌉니다." },

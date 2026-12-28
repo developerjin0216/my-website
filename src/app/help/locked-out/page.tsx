@@ -132,6 +132,14 @@ export default function LockedOutPage() {
           교체</strong>하는 습관이 최선입니다. 스마트폰 앱 연동 도어락은 원격
           개문이 가능한 모델도 있으니 교체 시기에 고려해볼 만합니다.
         </p>
+        <p className="text-xs text-[#606070]">
+          이사 온 집이라면 비밀번호 변경과 함께 등록된 카드키·지문을 전부
+          초기화해야 합니다. 이사 전 확인 순서는{" "}
+          <Link href="/help/moving-checklist" className="text-accent underline">
+            이사 체크리스트
+          </Link>
+          에 정리해 두었습니다.
+        </p>
       </Sec>
     </HelpShell>
   );
