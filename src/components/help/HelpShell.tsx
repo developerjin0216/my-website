@@ -308,6 +308,33 @@ export default function HelpShell({
         items={toolItems}
       />
 
+      {/* 티스토리 상세 가이드 — 같은 주제를 더 길게 다룬 운영 블로그 글.
+          도움말은 "지금 뭘 해야 하나"에 집중하고, 배경·사례는 티스토리로 넘깁니다.
+          data/help.ts 의 tistory 는 전부 라이브 HTTP 200 을 확인한 글만 담습니다. */}
+      {topic.tistory && topic.tistory.length > 0 && (
+        <section className="px-5 pb-4">
+          <div className="bg-card rounded-2xl p-5">
+            <h2 className="text-base font-bold text-accent mb-2">
+              📝 티스토리 상세 가이드
+            </h2>
+            <ul className="space-y-1.5">
+              {topic.tistory.map((t) => (
+                <li key={t.url}>
+                  <a
+                    href={t.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-[#c0c8d8] hover:text-accent underline underline-offset-2 leading-relaxed break-keep"
+                  >
+                    {t.label} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* 광고·제휴는 콘텐츠가 끝난 뒤에 — 애드센스 심사 대비 배치.
           쇼핑 블록은 페이지당 하나: 상황에 맞는 물건이 정해진 주제는 그 상품만(data/helpGear.ts),
           위기 상황 주제(NO_SHOPPING)와 본문이 자체 블록을 가진 주제(OWN_SHOPPING)는 없음,

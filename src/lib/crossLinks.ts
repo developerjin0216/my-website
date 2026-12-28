@@ -60,8 +60,13 @@ const TOPIC_PAIRS: TopicPair[] = [
     // 병원비: 긴급복지·재난적의료비는 '기준 중위소득 몇 %'로 대상을 정합니다.
     // 내 가구가 그 선에 얼마나 가까운지 금액으로 확인하는 계산기가 median-income 이라
     // "병원비 글을 읽다가 내 소득 기준을 확인하는" 흐름이 성립합니다. 2026-12-02.
+    // 2026-12-28 PR #23 — 같은 상황에서 이어지는 계산기 둘을 더했습니다.
+    //   · benefit-finder: 의료비 세액공제·지원금을 조건별로 추려 주는 10초 파인더
+    //   · salary: 의료비 세액공제의 '총급여 3% 문턱'을 확인하는 연봉 실수령액
+    //   · year-end-tax-2026: 의료비 공제를 포함한 연말정산 일정·준비물 가이드
     help: "medical-cost",
-    calc: ["median-income"],
+    calc: ["median-income", "benefit-finder", "salary"],
+    guide: ["year-end-tax-2026"],
   },
 ];
 

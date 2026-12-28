@@ -112,6 +112,17 @@ export default function MedicalCostPage() {
           </Link>
           에서 가구원 수별 금액으로 확인할 수 있습니다.
         </p>
+        <p className="text-xs text-[#606070]">
+          내 조건에 맞는 의료비 세액공제·지원금을 한 번에 추리려면{" "}
+          <Link href="/calculators/benefit-finder" className="text-accent underline">
+            정부지원금·절세 10초 파인더
+          </Link>
+          를, 의료비 세액공제의 총급여 3% 문턱은{" "}
+          <Link href="/calculators/salary" className="text-accent underline">
+            연봉 실수령액 계산기
+          </Link>
+          에서 확인할 수 있습니다.
+        </p>
         <GuideTable
           headers={["항목", "내용"]}
           rows={[
@@ -177,7 +188,12 @@ export default function MedicalCostPage() {
           의료비의 연간 본인부담이 소득별 상한을 넘으면 초과분을 건보공단이
           이듬해 돌려줍니다. 별도 신청 없이도 공단이 안내문을 보내지만,
           1577-1000에서 미리 확인할 수 있습니다. 재난적의료비와는 대상이 다르므로
-          두 제도를 함께 확인해 볼 수 있습니다.
+          두 제도를 함께 확인해 볼 수 있습니다. 아직 돌려받지 못한 다른 환급금까지
+          한 번에 찾으려면{" "}
+          <Link href="/help/hidden-money" className="text-accent underline">
+            숨은 내 돈 찾기
+          </Link>
+          를 보세요.
         </p>
         <p>
           <strong className="text-[#e8e8f0]">퇴원하고 나서 알게 된 경우</strong> —
