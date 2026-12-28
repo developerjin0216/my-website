@@ -2,6 +2,7 @@ import Link from "next/link";
 import AdBanner from "@/components/AdBanner";
 import CoupangGoldbox from "@/components/CoupangGoldbox";
 import SiteNav from "@/components/SiteNav";
+import EditorialImage from "@/components/EditorialImage";
 import { calculators, calcGroups, CALC_COUNT } from "@/data/calculators";
 import { guides } from "@/data/guides";
 import { RATE_BASED } from "@/lib/trust";
@@ -101,12 +102,41 @@ export default function CalculatorsPage() {
         <p className="text-sm text-[#a0a0b0] mt-1">
           월급·퇴직금·대출·전기요금까지 {CALC_COUNT}종 — 회원가입 없이 바로 계산합니다
         </p>
+        <EditorialImage path="/calculators" className="mt-4 text-left" />
       </header>
 
       <div className="px-5 pt-4 pb-2">
         <AdBanner format="horizontal" />
         <CoupangGoldbox className="mt-3" placement="calculators" />
       </div>
+
+      {/* 상황에서 계산기로 들어가는 길잡이 — 2026-12-28 보강. 목록은 '무엇이
+          있나'를 보는 사람에게, 이 표는 '내 상황에 무엇을 써야 하나'를 묻는
+          사람에게 답합니다. 계산기별 카드 설명과 다른 문장으로 씁니다. */}
+      <section className="px-5 pb-4">
+        <div className="bg-card rounded-2xl p-5">
+          <h2 className="text-base font-bold text-accent mb-3">
+            지금 내 상황에는 이 계산기부터
+          </h2>
+          <ul className="space-y-2.5 text-sm text-[#a0a0b0] leading-relaxed break-keep">
+            <li>• <strong className="text-[#e8e8f0]">이직·연봉협상 앞두고 있다</strong> →{" "}
+              <Link href="/calculators/salary" className="text-accent underline underline-offset-2">연봉 실수령액</Link>으로 세후 월급을 먼저 확인한 뒤 <Link href="/calculators/severance" className="text-accent underline underline-offset-2">퇴직금</Link>까지 비교하세요.
+            </li>
+            <li>• <strong className="text-[#e8e8f0]">전월세 계약을 앞두고 있다</strong> →{" "}
+              <Link href="/calculators/jeonse-fee" className="text-accent underline underline-offset-2">전세·월세 복비</Link>와 <Link href="/calculators/rent-conversion" className="text-accent underline underline-offset-2">전월세 전환율</Link>을 나란히 놓고 보면 월세로 돌릴 때 적정한지 가늠할 수 있습니다.
+            </li>
+            <li>• <strong className="text-[#e8e8f0]">카드값과 연말정산이 궁금하다</strong> →{" "}
+              <Link href="/calculators/card-deduction" className="text-accent underline underline-offset-2">카드 소득공제</Link>로 총급여 25% 문턱을 넘겼는지부터 확인하세요.
+            </li>
+            <li>• <strong className="text-[#e8e8f0]">여름·겨울 전기요금 고지서를 받았다</strong> →{" "}
+              <Link href="/calculators/electricity" className="text-accent underline underline-offset-2">전기요금</Link>에 사용량을 넣으면 누진 구간이 어디서 뛰는지 보입니다.
+            </li>
+            <li>• <strong className="text-[#e8e8f0]">받을 수 있는 돈이 있는지 궁금하다</strong> →{" "}
+              <Link href="/calculators/benefit-finder" className="text-accent underline underline-offset-2">10초 정부지원금·절세 파인더</Link>에서 5번 클릭으로 내 해당 항목만 추리세요.
+            </li>
+          </ul>
+        </div>
+      </section>
 
       {/* 계산기 그리드 — 서버 렌더링. 묶음마다 개수를 붙여 목록이 얼마나
           남았는지 보이게 정리했습니다(링크만 늘어놓으면 끝이 안 보입니다). */}

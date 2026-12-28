@@ -4,6 +4,8 @@ import AdBanner from "@/components/AdBanner";
 import AdFitBanner from "@/components/AdFitBanner";
 import CoupangGoldbox from "@/components/CoupangGoldbox";
 import SiteNav from "@/components/SiteNav";
+import EditorialImage from "@/components/EditorialImage";
+import { editorialOgImage } from "@/data/editorial";
 import { helpTopics, orderedHelpTopics, type HelpInfo } from "@/data/help";
 import { guides } from "@/data/guides";
 
@@ -38,6 +40,7 @@ export const metadata: Metadata = {
     siteName: INFO_SITE_NAME,
     locale: "ko_KR",
     type: "website",
+    images: editorialOgImage("/") ? [editorialOgImage("/")!] : undefined,
   },
 };
 
@@ -105,8 +108,12 @@ function monthlyCalc(month: number) {
   return id ? calculators.find((c) => c.id === id) : undefined;
 }
 
-/** 상황 카드 하나 — 대표 목록과 접힌 목록이 같은 모양을 씁니다 */
-function TopicCard({ topic }: { topic: HelpInfo }) {
+/** 상황 카드 하나 — 대표 목록과 접힌 목록이 같은 모양을 씁니다.
+ *  홈 카드 문구는 상세 페이지 설명(topic.description)을 그대로 옮기지 않고
+ *  홈에서만 쓰는 짧은 안내(HOME_TEASERS)를 씁니다 — 같은 문장이 홈·허브·상세
+ *  화면에 세 번 반복되던 중복을 줄이기 위해서입니다(2026-12-28).
+ *  접힌 나머지 목록은 제목만 보여 카드가 길어지지 않게 합니다. */
+function TopicCard({ topic, teaser }: { topic: HelpInfo; teaser?: string }) {
   return (
     <Link
       href={`/help/${topic.id}`}
@@ -115,12 +122,76 @@ function TopicCard({ topic }: { topic: HelpInfo }) {
       <p className="font-semibold text-sm">
         <span aria-hidden="true">{topic.icon}</span> {topic.title}
       </p>
-      <p className="text-xs text-[#a0a0b0] mt-1 leading-relaxed">
-        {topic.description}
-      </p>
+      {teaser && (
+        <p className="text-xs text-[#a0a0b0] mt-1 leading-relaxed">{teaser}</p>
+      )}
     </Link>
   );
 }
+
+// 홈 전용 한 줄 안내 — 도움말 37편 각각에 대해 "언제 눌러야 하는지"만 적었습니다.
+// 상세 페이지의 description 과 다른 문장이라, 홈과 /help·상세가 같은 문장을
+// 나눠 갖지 않습니다.
+const HOME_TEASERS: Record<string, string> = {
+  "chuseok-gift": "설 선물 예산·법정 한도·배송 마감을 한 번에 비교",
+  "emergency-numbers": "112·119·1332 등 상황별로 누를 번호만 모음",
+  "lost-card": "카드사 일괄 분실신고, 한 통화로 끝내는 순서",
+  "lost-phone": "원격 잠금 → 회선 정지 → 명의도용 차단 3단계",
+  "night-hospital": "지금 문 연 병원·당번 약국을 찾는 공식 방법",
+  "medical-cost": "돈이 없어도 진료받는 대지급·지원 제도",
+  "voice-phishing": "이체 직후 1분 — 지급정지부터 환급까지",
+  "utility-outage": "정전·단수·가스 냄새, 신고 전화와 첫 확인",
+  "frozen-pipes": "계량기 유리부터 보고 녹이는 순서",
+  "locked-out": "업체 부르기 전 3분 — 9V 건전지와 비상해제",
+  "secondhand-scam": "증거 확보부터 ECRM 신고·피해금 회수까지",
+  "car-accident": "사고 직후 1분 — 비상등·사진·보험 접수",
+  "unpaid-wages": "진정 접수, 증거, 대지급금까지 순서대로",
+  "noise-complaint": "당장 시끄러울 때 할 수 있는 일과 1661-2642",
+  "outdoor-injury": "벌침·뱀·개 물림, 응급처치와 배상 청구",
+  "urgent-passport": "출국 임박 — 인천공항 긴급여권 당일 발급",
+  "privacy-leak": "유출된 정보별 5가지 무료 차단 서비스",
+  "rental-repair": "누수·보일러·곰팡이, 집주인과 세입자 부담",
+  "moving-checklist": "2주 전 예약부터 전입신고·확정일자까지",
+  "missing-person": "182 즉시 신고와 골든타임 준비",
+  "jeonse-check": "등기부등본 3가지와 안전 특약 문구",
+  "natural-disaster": "홍수·산사태·지진해일 대피와 재난지원금",
+  "supplement-guide": "영양제별 복용 시간과 피해야 할 조합",
+  "hidden-money": "5분이면 끝나는 휴면예금·숨은 보험금 조회",
+  "gym-refund": "위약금 10% 법정 상한과 환불 계산법",
+  "online-refund": "단순변심도 7일 — 반품비·거절 대응",
+  "telecom-cancel": "약정 위약금 계산과 분쟁조정 신청",
+  "flight-delay": "지연 2시간부터 보상 기준과 청구 방법",
+  "fire": "소화기 하나 vs 대피, 연기 속 이동법",
+  "car-wont-start": "배터리인지 구분하는 소리와 점프 순서",
+  "boiler-breakdown": "에러 코드별 확인과 가스 냄새 대처",
+  "parcel-lost": "배송완료인데 없을 때 확인 순서와 배상",
+  "transit-lost": "택시·지하철·버스별 유실물 찾는 곳",
+  "phone-water": "전원 끄고 유심 빼고 세워 말리기",
+  "parking-blocked": "연락처→관리사무소→112, 공공도로 신고",
+  "emergency-kit": "정전·한파 때 먼저 품절되는 것들",
+  "report-rewards": "2026년 포상금 한도와 신고처 정리",
+};
+
+// 홈의 이번 달 가이드·계산기 카드에만 쓰는 한 줄 — guides·calculators 데이터의
+// 설명을 그대로 쓰지 않아 같은 문장이 홈과 목록 페이지에 겹치지 않습니다.
+const HOME_GUIDE_LINES: Record<string, string> = {
+  "year-end-tax-2026": "1월 15일 간소화 개통 전에 챙길 날짜와 공제",
+  "car-tax-annual-prepay": "1월 16일~2월 1일, 연세액 4.58% 할인",
+  "minimum-wage-2027": "2027년 최저임금과 월 환산액 계산",
+  "insurance-rates": "2027년 4대보험 요율과 내 부담액",
+  "severance": "마지막 3개월 평균임금으로 계산하는 법",
+  "unemployment-benefits": "수급 조건과 2026년 상한 68,100원",
+  "electricity-progressive": "누진제 구간별 단가와 절약 포인트",
+  "pension-reform": "보험료율 인상 일정과 소득대체율 43%",
+};
+
+const HOME_CALC_LINES: Record<string, string> = {
+  "card-deduction": "총급여 25% 초과분부터 — 내 공제액 바로 계산",
+  salary: "4대보험·소득세 떼고 통장에 들어오는 월급",
+  "freelancer-tax": "3.3% 떼는 금액과 환급 가능성 확인",
+  electricity: "누진제 포함 이번 달 예상 전기요금",
+  "hometown-tax": "10만 원은 공제 100%, 답례품까지 합친 실효 혜택",
+};
 
 // 첫 화면 진입로 — 이 사이트가 하는 일 세 가지를 먼저 보여 줍니다.
 // 아래 섹션으로 내려가기 전에 "내가 지금 어느 축에 있는지"를 정하는 자리입니다.
@@ -161,6 +232,31 @@ const QUICK_NUMBERS = [
   { num: "129", label: "보건복지 상담", color: "#8E44AD" },
 ];
 
+// 홈에서 처음 오는 사람이 가장 많이 묻는 질문 — 다른 페이지 FAQ 와 겹치지 않게
+// 홈 이용 방법만 답합니다(2026-12-28). FAQPage 구조화 데이터와 1:1로 같습니다.
+const HOME_FAQ: { q: string; a: string }[] = [
+  {
+    q: "지금 무슨 일이 벌어졌는데 어디부터 봐야 하나요?",
+    a: "119·112가 필요한 일이면 번호를 먼저 누르고, 그 밖에는 아래 '상황별 대처 안내'에서 지금 겪는 상황을 고르세요. 각 글 맨 위에 지금 할 일과 연락처가 순서대로 있습니다.",
+  },
+  {
+    q: "얼마를 받을 수 있는지 궁금합니다.",
+    a: "실업급여·퇴직금·연말정산처럼 금액이 걸린 일은 생활 계산기에서 숫자로 먼저 확인하세요. 계산기 아래에는 같은 제도를 설명하는 생활 가이드가 연결돼 있습니다.",
+  },
+  {
+    q: "여기 적힌 번호와 절차를 믿어도 되나요?",
+    a: "전화번호와 절차는 소관 기관의 공식 안내만 대조해 적었고, 각 글 아래에 출처와 확인 날짜를 남겼습니다. 기준이 바뀌면 해당 글과 계산기를 같은 날 함께 고칩니다.",
+  },
+  {
+    q: "제가 입력한 정보는 어디로 가나요?",
+    a: "계산기 입력값과 파일 도구에 올린 파일은 내 브라우저 안에서만 처리됩니다. 회원가입이 없고, 입력한 값을 서버에 저장하지 않습니다.",
+  },
+  {
+    q: "휴대폰에서도 쓸 수 있나요?",
+    a: "네. 화면 폭에 맞춰 카드가 세로로 정리되고, 바로 거는 번호는 누르면 전화 앱이 열립니다. 브라우저의 홈 화면에 추가해 두면 앱처럼 바로 열 수 있습니다.",
+  },
+];
+
 export default function InfoHome() {
   const month = new Date().getMonth() + 1;
   const ordered = orderedHelpTopics(month);
@@ -180,10 +276,22 @@ export default function InfoHome() {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: INFO_SITE_NAME,
-    url: ROOT_URL,
-    inLanguage: "ko",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        name: INFO_SITE_NAME,
+        url: ROOT_URL,
+        inLanguage: "ko",
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: HOME_FAQ.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
   };
 
   return (
@@ -206,6 +314,7 @@ export default function InfoHome() {
         <p className="text-xs text-[#707080] mt-1">
           급할 때 필요한 번호와 순서, 돈 계산을 한 화면에
         </p>
+        <EditorialImage path="/" priority className="mt-4 text-left" />
       </header>
 
       {/* 진입로 3개 — 급한 일 / 계산 / 제도 */}
@@ -319,6 +428,21 @@ export default function InfoHome() {
         </div>
       </div>
 
+      {/* 빠른 대처 5줄 — 홈에서만 쓰는 짧은 요약. 카드로 들어가기 전에 가장 흔한
+          다섯 상황의 첫 행동만 미리 보여 줍니다(2026-12-28). */}
+      <section className="px-5 pb-5">
+        <div className="bg-card rounded-2xl p-5">
+          <h2 className="text-base font-bold mb-3">지금 벌어졌다면 — 첫 행동 다섯 가지만</h2>
+          <ul className="space-y-2 text-sm text-[#a0a0b0] leading-relaxed break-keep">
+            <li>• <strong className="text-[#e8e8f0]">카드를 잃어버렸다</strong> — 카드사 콜센터에 일괄 분실신고를 요청하고, 간편결제에 묶인 카드도 함께 정지하세요.</li>
+            <li>• <strong className="text-[#e8e8f0]">돈을 보내버렸다</strong> — 112와 해당 은행에 즉시 지급정지를 요청하세요. 지급정지는 빠를수록 좋으니 밤이라도 바로 연락합니다.</li>
+            <li>• <strong className="text-[#e8e8f0]">병원비가 없다</strong> — 응급실에서는 원무과에 응급의료비 대지급을 신청할 수 있습니다.</li>
+            <li>• <strong className="text-[#e8e8f0]">문이 안 열린다</strong> — 도어락이면 9V 건전지로 바깥쪽 비상전원 단자를 대고 비밀번호를 눌러 보세요.</li>
+            <li>• <strong className="text-[#e8e8f0]">월급을 못 받았다</strong> — 고용노동부 1350에 상담하고 노동포털에서 온라인 진정을 접수할 수 있습니다.</li>
+          </ul>
+        </div>
+      </section>
+
       {/* 편집 섹션 — 안내 글 27장을 그대로 늘어놓는 대신, 지금 볼 만한 세 편과
           최근에 손본 글을 먼저 보여 줍니다. 첫 화면이 "링크 목록"이 아니라
           편집된 표지가 되게 하는 것이 목적입니다(2026-11 애드센스 개선). */}
@@ -344,7 +468,7 @@ export default function InfoHome() {
                 <span aria-hidden="true">{g.icon}</span> {g.title}
               </p>
               <p className="text-xs text-[#a0a0b0] mt-1 leading-relaxed">
-                {g.description}
+                {HOME_GUIDE_LINES[g.id] ?? g.description}
               </p>
             </Link>
           ))}
@@ -366,7 +490,7 @@ export default function InfoHome() {
                 {calcOfMonth.name}
               </span>
               <span className="block text-xs text-[#a0a0b0] mt-1 leading-relaxed">
-                {calcOfMonth.card}
+                {HOME_CALC_LINES[calcOfMonth.id] ?? calcOfMonth.card}
               </span>
             </span>
             <span className="text-accent text-sm shrink-0">→</span>
@@ -387,7 +511,11 @@ export default function InfoHome() {
         </p>
         <div className="card-grid">
           {featured.map((topic) => (
-            <TopicCard key={topic.id} topic={topic} />
+            <TopicCard
+              key={topic.id}
+              topic={topic}
+              teaser={HOME_TEASERS[topic.id]}
+            />
           ))}
         </div>
 
@@ -398,7 +526,11 @@ export default function InfoHome() {
             </summary>
             <div className="card-grid mt-2.5">
               {rest.map((topic) => (
-                <TopicCard key={topic.id} topic={topic} />
+                <TopicCard
+                  key={topic.id}
+                  topic={topic}
+                  teaser={HOME_TEASERS[topic.id]}
+                />
               ))}
             </div>
           </details>
@@ -458,6 +590,33 @@ export default function InfoHome() {
             </Link>
             도 같은 방식으로 운영합니다.
           </p>
+          <p className="text-xs text-[#a0a0b0] mt-4 leading-relaxed break-keep">
+            8282114의 모든 안내는 국가법령정보센터·정부24·금융감독원·국민건강보험공단·한국전력
+            같은 공식 자료를 대조해 씁니다. 요율이 법령으로 정해지는 계산기는 페이지마다 마지막
+            대조일을 표시하고, 기준이 바뀌면 계산식과 설명을 같은 날 함께 고칩니다. 지어낸 후기나
+            과장된 문구 없이, 읽는 사람이 바로 쓸 수 있는 번호와 순서만 담았습니다.
+          </p>
+        </div>
+      </section>
+
+      {/* 홈 이용 FAQ — 처음 방문한 사람의 질문에 답하고 FAQPage 구조화 데이터로도 냅니다. */}
+      <section className="px-5 pb-6">
+        <div className="bg-card rounded-2xl p-5">
+          <h2 className="text-base font-bold mb-4 text-accent">
+            처음 오셨다면 자주 묻는 질문
+          </h2>
+          <div className="space-y-4">
+            {HOME_FAQ.map((f) => (
+              <div key={f.q}>
+                <h3 className="text-sm font-semibold text-[#e8e8f0] mb-1 break-keep">
+                  Q. {f.q}
+                </h3>
+                <p className="text-xs text-[#a0a0b0] leading-relaxed break-keep">
+                  {f.a}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -1,6 +1,7 @@
 import HelpShell from "@/components/help/HelpShell";
 import Drill from "@/components/help/Drill";
 import DecisionFlow from "@/components/help/DecisionFlow";
+import EditorialImage from "@/components/EditorialImage";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
 
@@ -9,6 +10,7 @@ export const metadata = buildHelpMetadata("lost-phone");
 export default function LostPhonePage() {
   return (
     <HelpShell id="lost-phone">
+      <EditorialImage path="/help/lost-phone" />
       <Drill topic="lost-phone" />
       <DecisionFlow
         question="어떤 폰을 잃어버렸나요?"
@@ -81,6 +83,38 @@ export default function LostPhonePage() {
           유심을 빼서 다른 폰에 꽂는 수법에 대비해, 통신사에{" "}
           <strong className="text-[#e8e8f0]">유심 잠금(USIM 보호)</strong>도 함께
           요청하면 안전합니다.
+        </p>
+      </Sec>
+
+      <Sec title="찾은 뒤에도 꼭 해야 할 일">
+        <p>문이 열렸다고 끝이 아닙니다. 되찾은 날 안에 아래 네 가지를 처리해 두면 나중에 요금·로그인 문제를 막을 수 있습니다.</p>
+        <GuideTable
+          headers={["순서", "할 일"]}
+          rows={[
+            ["1", "분실 모드 해제 · 통신사 회선 정지 해제"],
+            ["2", "은행·페이 앱 로그인 기록을 확인하고 새 기기에서 비밀번호 변경"],
+            ["3", "유심 카드를 다시 꿸었는지, 문자·인증번호가 정상 수신되는지 확인"],
+            ["4", "원격 잠금·위치 공유 설정을 원래대로 되돌리기"],
+          ]}
+        />
+        <p>
+          낯선 사람이 잠시 소지했다면 와이파이·블루투스·핫스폿 설정도 확인하고,
+          아이폰은 &ldquo;나의 찾기&rdquo;에서 이전 소유자 제한 메시지를 확인하세요.
+          통신사 정지 기간의 요금은 감면 또는 청구 상담이 가능한지 고객센터에 문의해 보세요.
+        </p>
+      </Sec>
+
+      <Sec title="분실인지 도난인지 — 신고가 달라집니다">
+        <p>
+          <strong className="text-[#e8e8f0]">도난(빼앗기거나 들렸다)</strong>이면 112에
+          신고하고, 모델명·IMEI 번호·구매 영수증을 챙겨 두세요. 보험·통신사 분실금지
+          등록·보상 청구에 필요합니다. 습득자가 반환을 거부하면 법적으로는 횡령(형법
+          제360조) 문제가 될 수 있으니 경찰서에 분실 신고 접수증을 받아 두세요.
+        </p>
+        <p>
+          사례금을 약속하고 받은 물건은 유실물법상 습득자에게 물건 가치의 5~20% 범위에서
+          보상금을 줄 수 있지만, 현금 직거래로 만나자는 요구는 거절하고 경찰서 인계로
+          바꿔 주세요. 보상 절차도 경찰을 통해 진행하면 안전합니다.
         </p>
       </Sec>
 

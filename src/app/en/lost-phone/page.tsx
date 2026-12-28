@@ -52,6 +52,26 @@ export default function EnLostPhonePage() {
         />
       </Sec>
 
+      <Sec title="When you get it back">
+        <p>
+          Unlock and unmark the device as lost, then ask your carrier to end the
+          suspension. Check your banking and payment apps for unfamiliar login
+          activity, change passwords on a new device, and reinsert the SIM to
+          confirm calls and verification texts arrive. If someone else held the
+          phone, also check Wi-Fi, Bluetooth and hotspot settings.
+        </p>
+      </Sec>
+
+      <Sec title="Five common mistakes">
+        <ul className="list-disc pl-5 space-y-1.5">
+          <li>Wiping the phone first — you lose tracking and the chance to get it back.</li>
+          <li>Waiting to suspend the line — verification texts and roaming data can be used in the meantime.</li>
+          <li>Meeting a &ldquo;finder&rdquo; alone to pay a cash reward. Hand it over to the police station instead.</li>
+          <li>Tapping a link in a text saying your phone has been found — Apple, Samsung and your carrier never ask for your password by link.</li>
+          <li>Skipping the police report for a stolen phone — you need the report number for insurance and for disputing charges.</li>
+        </ul>
+      </Sec>
+
       <Sec title="If it was stolen, not lost">
         <p>
           File a police report at any station (bring your passport). You need

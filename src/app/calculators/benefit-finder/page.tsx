@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import EditorialImage from "@/components/EditorialImage";
 import { Card, Notice, useUrlState } from "@/components/calculators/ui";
 import {
   AGE_OPTIONS,
@@ -203,6 +204,7 @@ function BenefitFinder() {
 
   return (
     <>
+      <EditorialImage path="/calculators/benefit-finder" className="mb-4" />
       {dday !== null && dday >= 0 && (
         <div className="rounded-2xl border border-accent/50 bg-[#16213e] px-4 py-3 mb-4">
           <p className="text-sm font-bold text-accent">

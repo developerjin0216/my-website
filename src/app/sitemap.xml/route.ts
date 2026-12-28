@@ -50,6 +50,22 @@ const ADSENSE_UPDATED = "2026-12-21";
 const TOOLS_HUB_CHANGED = "2026-12-12";
 // 2026-12-27 「10초 정부지원금·절세 파인더」 추가 — calculators.ts·홈·계산기 허브 HTML 이 바뀐 날
 const FINDER_ADDED = "2026-12-27";
+// 2026-12-28 에디토리얼 PR — 페이지별 오리지널 일러스트 15장 배치, 홈·/help 허브의
+// 중복 문구 제거와 허브 보강, 얇은 도움말·가이드 9편 보강, 도로 CCTV 화면 광고 제거.
+const EDITORIAL_UPDATED = "2026-12-28";
+const EDITORIAL_HELP = new Set([
+  "locked-out",
+  "medical-cost",
+  "hidden-money",
+  "lost-phone",
+  "privacy-leak",
+  "outdoor-injury",
+  "emergency-numbers",
+  "telecom-cancel",
+]);
+const EDITORIAL_CALC = new Set(["benefit-finder", "hometown-tax"]);
+const EDITORIAL_GUIDE = new Set(["year-end-tax-2026", "car-tax-annual-prepay"]);
+const EDITORIAL_EN = new Set(["lost-phone"]);
 
 /** 데이터의 검증일과 실제 수정일 중 나중 값 — lastmod가 검증일보다 과거로 가지 않게 */
 function latest(...dates: string[]): string {
@@ -83,24 +99,24 @@ function rootEntries(): Entry[] {
   return [
     // 홈·허브도 lastmod 를 갖습니다 — "이 사이트가 언제 바뀌었나"를 구글이
     // 사이트맵만 보고 알 수 있게. 값은 그 섹션 데이터의 마지막 갱신일입니다.
-    { url: ROOT_URL, lastmod: latest(REVIEWED.help, SEO_UPDATED, HOWTO_UPDATED, ADSENSE_UPDATED, FINDER_ADDED), changefreq: "weekly", priority: 1 },
+    { url: ROOT_URL, lastmod: latest(REVIEWED.help, SEO_UPDATED, HOWTO_UPDATED, ADSENSE_UPDATED, FINDER_ADDED, EDITORIAL_UPDATED), changefreq: "weekly", priority: 1 },
     // /help 허브는 PR #11(12-15, help.ts·HelpShell 변경)에 바뀌었고 이번에는 그대로입니다.
-    { url: `${ROOT_URL}/help`, lastmod: latest(REVIEWED.help, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED), changefreq: "weekly", priority: 0.9 },
+    { url: `${ROOT_URL}/help`, lastmod: latest(REVIEWED.help, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED, EDITORIAL_UPDATED), changefreq: "weekly", priority: 0.9 },
     ...helpTopics.map((t) => ({
       url: `${ROOT_URL}/help/${t.id}`,
-      lastmod: latest(t.date, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED),
+      lastmod: latest(t.date, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED, EDITORIAL_HELP.has(t.id) ? EDITORIAL_UPDATED : ""),
       changefreq: "monthly" as const,
       priority: 0.8,
     })),
     // 외국인용 영문 가이드 — 12-19 메타 단축·언어 표시 수정으로 전 페이지 HTML 변경
-    { url: `${ROOT_URL}/en`, lastmod: latest(latestEnDate(), SEO_UPDATED, ADSENSE_UPDATED), changefreq: "weekly", priority: 0.8 },
+    { url: `${ROOT_URL}/en`, lastmod: latest(latestEnDate(), SEO_UPDATED, ADSENSE_UPDATED, EDITORIAL_UPDATED), changefreq: "weekly", priority: 0.8 },
     ...enGuides.map((g) => ({
       url: `${ROOT_URL}/en/${g.id}`,
-      lastmod: latest(g.date, CONTENT_CHANGED, SEO_UPDATED, ADSENSE_UPDATED),
+      lastmod: latest(g.date, CONTENT_CHANGED, SEO_UPDATED, ADSENSE_UPDATED, EDITORIAL_EN.has(g.id) ? EDITORIAL_UPDATED : ""),
       changefreq: "monthly" as const,
       priority: 0.7,
     })),
-    { url: `${ROOT_URL}/about`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED, ADSENSE_UPDATED), changefreq: "yearly", priority: 0.4 },
+    { url: `${ROOT_URL}/about`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED, ADSENSE_UPDATED, EDITORIAL_UPDATED), changefreq: "yearly", priority: 0.4 },
     { url: `${ROOT_URL}/contact`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED, ADSENSE_UPDATED), changefreq: "yearly", priority: 0.4 },
     { url: `${ROOT_URL}/privacy`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED, ADSENSE_UPDATED), changefreq: "yearly", priority: 0.3 },
     { url: `${ROOT_URL}/terms`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED, ADSENSE_UPDATED), changefreq: "yearly", priority: 0.3 },
@@ -117,20 +133,20 @@ function quizEntries(): Entry[] {
 
 function calcEntries(): Entry[] {
   return [
-    { url: `${CALC_URL}/calculators`, lastmod: latest(REVIEWED.calculators, CONTENT_CHANGED, ADSENSE_UPDATED, FINDER_ADDED), changefreq: "weekly", priority: 1 },
+    { url: `${CALC_URL}/calculators`, lastmod: latest(REVIEWED.calculators, CONTENT_CHANGED, ADSENSE_UPDATED, FINDER_ADDED, EDITORIAL_UPDATED), changefreq: "weekly", priority: 1 },
     ...calculators.map((c) => ({
       url: `${CALC_URL}/calculators/${c.id}`,
       // 2026-11-20 까지 계산기 URL 에는 lastmod 가 아예 없었습니다. 사이트맵에서
       // 날짜가 빠지면 구글은 크롤 주기를 추측으로 정합니다. 값은 그 계산기의
       // 요율·내용을 마지막으로 대조한 날입니다(rate 기반이면 그 요율 파일의 날짜).
-      lastmod: latest(calcReviewedDate(c.id), CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED),
+      lastmod: latest(calcReviewedDate(c.id), CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED, EDITORIAL_CALC.has(c.id) ? EDITORIAL_UPDATED : ""),
       changefreq: "monthly" as const,
       priority: 0.8,
     })),
-    { url: `${CALC_URL}/guides`, lastmod: latest(latestGuideDate(), CONTENT_CHANGED, SEO_UPDATED, HOWTO_UPDATED, ADSENSE_UPDATED), changefreq: "monthly", priority: 0.6 },
+    { url: `${CALC_URL}/guides`, lastmod: latest(latestGuideDate(), CONTENT_CHANGED, SEO_UPDATED, HOWTO_UPDATED, ADSENSE_UPDATED, EDITORIAL_UPDATED), changefreq: "monthly", priority: 0.6 },
     ...guides.map((g) => ({
       url: `${CALC_URL}/guides/${g.id}`,
-      lastmod: latest(g.updated, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED),
+      lastmod: latest(g.updated, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED, EDITORIAL_GUIDE.has(g.id) ? EDITORIAL_UPDATED : ""),
       changefreq: "monthly" as const,
       priority: 0.7,
     })),
@@ -144,7 +160,7 @@ function toolsEntries(): Entry[] {
       url: `${TOOLS_URL}/tools/${t.id}`,
       // 색인되는 것은 /tools/cctv 뿐이라 나머지는 필터에서 빠집니다(그래도 값을 답니다).
       // CCTV 허브는 지점 스냅샷을 다시 받은 날이 곧 내용이 바뀠 날입니다.
-      lastmod: t.id === "cctv" ? latest(SNAPSHOT_DATE, REVIEWED.tools, TOOLS_HUB_CHANGED, ADSENSE_UPDATED) : latest(REVIEWED.tools, ADSENSE_UPDATED),
+      lastmod: t.id === "cctv" ? latest(SNAPSHOT_DATE, REVIEWED.tools, TOOLS_HUB_CHANGED, ADSENSE_UPDATED, EDITORIAL_UPDATED) : latest(REVIEWED.tools, ADSENSE_UPDATED),
       changefreq: "monthly" as const,
       priority: 0.9,
     })),
@@ -152,7 +168,7 @@ function toolsEntries(): Entry[] {
     // 12-19 본문 보강(공원별 목록·계절 안내·FAQ)으로 HTML이 바뀌었습니다.
     {
       url: `${TOOLS_URL}/tools/cctv/national-parks`,
-      lastmod: latest(SEO_UPDATED, ADSENSE_UPDATED),
+      lastmod: latest(SEO_UPDATED, ADSENSE_UPDATED, EDITORIAL_UPDATED),
       changefreq: "monthly" as const,
       priority: 0.8,
     },
@@ -160,7 +176,7 @@ function toolsEntries(): Entry[] {
     // 12-19 구간 안내·FAQ 를 보강한 노선은 roadContentUpdated 값을 더해 그 날짜로 둡니다.
     ...HIGHWAYS.map((h) => ({
       url: `${TOOLS_URL}/tools/cctv/${h.slug}`,
-      lastmod: latest(SNAPSHOT_DATE, CONTENT_CHANGED, roadContentUpdated(h.slug) ?? SNAPSHOT_DATE, ADSENSE_UPDATED),
+      lastmod: latest(SNAPSHOT_DATE, CONTENT_CHANGED, roadContentUpdated(h.slug) ?? SNAPSHOT_DATE, ADSENSE_UPDATED, EDITORIAL_UPDATED),
       changefreq: "monthly" as const,
       priority: 0.8,
     })),

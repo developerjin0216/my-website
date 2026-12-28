@@ -99,13 +99,20 @@ export function robotsFor(path: string) {
 /** 내용 없이 절차·법적 고지만 있는 화면 — 광고 금지 */
 const AD_FREE_PAGES = new Set(["/about", "/contact", "/privacy", "/terms"]);
 
+/** 본문보다 외부 영상 임베드(ITS·HLS)가 화면 대부분을 차지하는 뷰어 — 광고 금지.
+ *  2026-12-28 감사: 도로 CCTV 허브·노선 페이지는 색인은 유지하되, "텍스트가 적은
+ *  단순 유틸리티·외부 임베드 화면에 광고"라는 애드센스 지적을 피하도록 광고를
+ *  걸지 않습니다(애드센스 스크립트·광고 단위·애드핏 모두 isAdPage 기준). */
+const AD_FREE_PREFIXES = ["/tools/cctv"];
+
 /** 광고를 걸 수 있는 실제 콘텐츠 경로 모양 — 목록에 있는 한 단계 경로까지만 */
-const AD_CONTENT_ROUTE = /^\/(?:calculators|help|guides|en|tools\/cctv)(?:\/[a-z0-9-]+)?$/;
+const AD_CONTENT_ROUTE = /^\/(?:calculators|help|guides|en)(?:\/[a-z0-9-]+)?$/;
 
 /** 이 경로에 광고(스크립트·광고 단위·애드핏)를 걸어도 되는지 */
 export function isAdPage(path: string): boolean {
   const p = path.length > 1 ? path.replace(/\/+$/, "") : path;
   if (!isIndexable(p)) return false;
   if (AD_FREE_PAGES.has(p)) return false;
+  if (AD_FREE_PREFIXES.some((pre) => under(p, pre))) return false;
   return p === "/" || AD_CONTENT_ROUTE.test(p);
 }

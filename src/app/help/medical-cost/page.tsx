@@ -1,6 +1,7 @@
 import Link from "next/link";
 import HelpShell from "@/components/help/HelpShell";
 import Playbook from "@/components/help/Playbook";
+import EditorialImage from "@/components/EditorialImage";
 import { Sec, GuideTable } from "@/components/guides/GuideShell";
 import { buildHelpMetadata } from "@/data/help";
 
@@ -13,6 +14,7 @@ export const metadata = buildHelpMetadata("medical-cost");
 export default function MedicalCostPage() {
   return (
     <HelpShell id="medical-cost">
+      <EditorialImage path="/help/medical-cost" />
       <Sec title="한눈에 보기 — 상황별로 제도가 다릅니다">
         <GuideTable
           headers={["상황", "제도", "어디에"]}
