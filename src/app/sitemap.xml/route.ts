@@ -74,6 +74,16 @@ const EDITORIAL_HELP = new Set([
 const EDITORIAL_CALC = new Set(["benefit-finder", "hometown-tax"]);
 const EDITORIAL_GUIDE = new Set(["year-end-tax-2026", "car-tax-annual-prepay"]);
 const EDITORIAL_EN = new Set(["lost-phone"]);
+// 2027-01-02 대개편 PR — 정체성을 "급할 때 바로 찾는 생활 대처 & 2027 수당·세금 계산기"로
+// 좁히면서 바뀐 HTML 의 lastmod 입니다.
+//  · 홈·계산기 허브·/about: 홈 구성을 바꾸고 영문 링크를 정리
+//  · /en·/en/*: 색인에서 내려 사이트맵에서 자동으로 빠짐(isIndexableUrl 필터)
+//  · hreflang(ko↔en)을 걷어낸 도움말 10편(enId 있는 글)과 본문에 수당 계산기를 연결한 /help/unpaid-wages
+//  · 관련 계산기에 새 계산기를 연결한 minimum-wage·overtime-pay
+//  · 새 계산기 /calculators/night-shift-pay (RATE_BASED 값이 2027-01-02)
+const OVERHAUL_UPDATED = "2027-01-02";
+const OVERHAUL_HELP = new Set(["unpaid-wages"]);
+const OVERHAUL_CALC = new Set(["minimum-wage", "overtime-pay"]);
 
 /** 데이터의 검증일과 실제 수정일 중 나중 값 — lastmod가 검증일보다 과거로 가지 않게 */
 function latest(...dates: string[]): string {
@@ -107,12 +117,12 @@ function rootEntries(): Entry[] {
   return [
     // 홈·허브도 lastmod 를 갖습니다 — "이 사이트가 언제 바뀌었나"를 구글이
     // 사이트맵만 보고 알 수 있게. 값은 그 섹션 데이터의 마지막 갱신일입니다.
-    { url: ROOT_URL, lastmod: latest(REVIEWED.help, SEO_UPDATED, HOWTO_UPDATED, ADSENSE_UPDATED, FINDER_ADDED, EDITORIAL_UPDATED), changefreq: "weekly", priority: 1 },
+    { url: ROOT_URL, lastmod: latest(REVIEWED.help, SEO_UPDATED, HOWTO_UPDATED, ADSENSE_UPDATED, FINDER_ADDED, EDITORIAL_UPDATED, OVERHAUL_UPDATED), changefreq: "weekly", priority: 1 },
     // /help 허브는 PR #11(12-15, help.ts·HelpShell 변경)에 바뀌었고 이번에는 그대로입니다.
-    { url: `${ROOT_URL}/help`, lastmod: latest(REVIEWED.help, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED, EDITORIAL_UPDATED), changefreq: "weekly", priority: 0.9 },
+    { url: `${ROOT_URL}/help`, lastmod: latest(REVIEWED.help, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED, EDITORIAL_UPDATED, OVERHAUL_UPDATED), changefreq: "weekly", priority: 0.9 },
     ...helpTopics.map((t) => ({
       url: `${ROOT_URL}/help/${t.id}`,
-      lastmod: latest(t.date, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED, HELP_LINKS_HELP.has(t.id) ? HELP_LINKS_UPDATED : "", EDITORIAL_HELP.has(t.id) ? EDITORIAL_UPDATED : ""),
+      lastmod: latest(t.date, CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED, HELP_LINKS_HELP.has(t.id) ? HELP_LINKS_UPDATED : "", EDITORIAL_HELP.has(t.id) ? EDITORIAL_UPDATED : "", t.enId ? OVERHAUL_UPDATED : "", OVERHAUL_HELP.has(t.id) ? OVERHAUL_UPDATED : ""),
       changefreq: "monthly" as const,
       priority: 0.8,
     })),
@@ -124,7 +134,7 @@ function rootEntries(): Entry[] {
       changefreq: "monthly" as const,
       priority: 0.7,
     })),
-    { url: `${ROOT_URL}/about`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED, ADSENSE_UPDATED, EDITORIAL_UPDATED), changefreq: "yearly", priority: 0.4 },
+    { url: `${ROOT_URL}/about`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED, ADSENSE_UPDATED, EDITORIAL_UPDATED, OVERHAUL_UPDATED), changefreq: "yearly", priority: 0.4 },
     { url: `${ROOT_URL}/contact`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED, ADSENSE_UPDATED), changefreq: "yearly", priority: 0.4 },
     { url: `${ROOT_URL}/privacy`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED, ADSENSE_UPDATED), changefreq: "yearly", priority: 0.3 },
     { url: `${ROOT_URL}/terms`, lastmod: latest(REVIEWED.trustPages, SEO_UPDATED, ADSENSE_UPDATED), changefreq: "yearly", priority: 0.3 },
@@ -141,13 +151,13 @@ function quizEntries(): Entry[] {
 
 function calcEntries(): Entry[] {
   return [
-    { url: `${CALC_URL}/calculators`, lastmod: latest(REVIEWED.calculators, CONTENT_CHANGED, ADSENSE_UPDATED, FINDER_ADDED, EDITORIAL_UPDATED), changefreq: "weekly", priority: 1 },
+    { url: `${CALC_URL}/calculators`, lastmod: latest(REVIEWED.calculators, CONTENT_CHANGED, ADSENSE_UPDATED, FINDER_ADDED, EDITORIAL_UPDATED, OVERHAUL_UPDATED), changefreq: "weekly", priority: 1 },
     ...calculators.map((c) => ({
       url: `${CALC_URL}/calculators/${c.id}`,
       // 2026-11-20 까지 계산기 URL 에는 lastmod 가 아예 없었습니다. 사이트맵에서
       // 날짜가 빠지면 구글은 크롤 주기를 추측으로 정합니다. 값은 그 계산기의
       // 요율·내용을 마지막으로 대조한 날입니다(rate 기반이면 그 요율 파일의 날짜).
-      lastmod: latest(calcReviewedDate(c.id), CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED, HELP_LINKS_CALC.has(c.id) ? HELP_LINKS_UPDATED : "", EDITORIAL_CALC.has(c.id) ? EDITORIAL_UPDATED : ""),
+      lastmod: latest(calcReviewedDate(c.id), CONTENT_CHANGED, HOWTO_UPDATED, ADSENSE_UPDATED, HELP_LINKS_CALC.has(c.id) ? HELP_LINKS_UPDATED : "", EDITORIAL_CALC.has(c.id) ? EDITORIAL_UPDATED : "", OVERHAUL_CALC.has(c.id) ? OVERHAUL_UPDATED : ""),
       changefreq: "monthly" as const,
       priority: 0.8,
     })),

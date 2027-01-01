@@ -13,6 +13,17 @@
 //
 // 루트 레이아웃을 둘로 나눠(라우트 그룹별 root layout) <html lang> 자체를 바꾸는 방법도
 // 있지만, 앱 전체 경로를 그룹으로 옮기는 큰 변경이라 지금은 위 세 겹으로 둡니다.
+//
+// 2027-01-02: /en·/en/* 를 색인에서 내리면서 hreflang(ko↔en) 짝도 걷어냈습니다(각 페이지 metadata).
+import type { Metadata } from "next";
+import { robotsFor } from "@/lib/indexPolicy";
+
+// 2027-01-02 대개편 — 영문 가이드(/en·/en/*)는 한국 생활안내 사이트의 정체성을 흐려
+// 색인에서 내립니다(lib/indexPolicy.ts 의 NOINDEX_SECTIONS). 페이지는 그대로 200으로 열리고
+// 기존 링크도 따라가지만(follow) 검색에는 내보내지 않습니다. 각 페이지는 metadata 를
+// export 해도 robots 를 정의하지 않으므로 이 레이아웃의 값이 내려갑니다.
+export const metadata: Metadata = { robots: robotsFor("/en") };
+
 const EN_LANG_SCRIPT = 'document.documentElement.lang="en";';
 
 export default function EnLayout({

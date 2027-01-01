@@ -80,6 +80,19 @@ export default function MinimumWage2027Guide() {
           </Link>
           에서 바로 확인할 수 있습니다.
         </p>
+        <p>
+          2027년 1월 1일부터 10,700원이 실제 적용되기 시작했습니다. 밤·새벽이나
+          연장·휴일 근무가 있다면 야간은 기본 1.0배에 가산 0.5배를 더한 1.5배(16,050원),
+          연장과 겹치면 2.0배(21,400원)가 됩니다. 내 근무시간에 맞는 가산수당과{" "}
+          주휴수당을 한 번에 보려면{" "}
+          <Link
+            href="/calculators/night-shift-pay"
+            className="text-accent underline"
+          >
+            2027 야간·연장·휴일수당 계산기
+          </Link>
+          를 이용하세요.
+        </p>
       </Sec>
 
       <Sec title="주의사항 — 수습 감액·적용 범위·위반 시 불이익">

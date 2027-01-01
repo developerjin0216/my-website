@@ -19,23 +19,21 @@ import { ROOT_URL, INFO_SITE_NAME } from "@/lib/site";
 // 도메인 자체가 브랜드: 8282(빨리빨리) + 114(안내)
 
 export const metadata: Metadata = {
-  title: { absolute: "8282114 - 급할 때 바로 찾는 생활 긴급 안내" },
-  description: `카드 분실, 보이스피싱, 야간 병원·약국, 병원비·임금체불까지 — 급할 때 필요한 전화번호와 대처법 ${helpTopics.length}편, 실업급여·퇴직금 등 생활 계산기 ${CALC_COUNT}종을 한 곳에 모았습니다.`,
+  // 2027-01-02 대개편 — 사이트 정체성을 한 문장으로 좁혔습니다.
+  // "급할 때 바로 찾는 생활 대처" + "2027 수당·세금 계산기" 두 축만 앞세우고,
+  // 영문 가이드(/en)는 색인에서 내렸습니다(indexPolicy.ts).
+  title: {
+    absolute: "8282114 — 급할 때 바로 찾는 생활 대처 & 2027 수당·세금 계산기",
+  },
+  description: `2027년 최저임금 10,700원 기준 야간·연장·휴일수당 계산기와 2027년 1월 연말정산·자동차세 연납, 정부지원금 10초 파인더 — 그리고 카드 분실·보이스피싱·병원비·임금체불 때 바로 보는 대처법 ${helpTopics.length}편을 한 곳에 모았습니다.`,
   alternates: {
     canonical: "/",
-    // /en 허브가 ko → 루트, en → /en, x-default → /en 을 내보내고 있어 홈(ko) 쪽에도
-    // 같은 3개를 대칭으로 둡니다(2026-12-19 hreflang 정리). /help ↔ /en 쌍과 같은
-    // 관례(x-default = 영문판)를 따릅니다.
-    languages: {
-      ko: `${ROOT_URL}/`,
-      en: `${ROOT_URL}/en`,
-      "x-default": `${ROOT_URL}/en`,
-    },
+    // 2027-01-02 — /en 은 색인에서 내렸습니다(noindex, follow). hreflang 짝도 걷어냈습니다.
   },
   openGraph: {
-    title: "8282114 - 급할 때 바로 찾는 생활 긴급 안내",
+    title: "8282114 — 급할 때 바로 찾는 생활 대처 & 2027 수당·세금 계산기",
     description:
-      "긴급 전화번호, 분실·사기 대처법, 야간 병원 찾기 — 급할 때 필요한 정보 총정리",
+      "야간·연장·휴일수당 계산기(2027 최저시급 10,700원), 연말정산·자동차세 연납, 그리고 급할 때 대처법과 번호",
     url: "/",
     siteName: INFO_SITE_NAME,
     locale: "ko_KR",
@@ -43,6 +41,53 @@ export const metadata: Metadata = {
     images: editorialOgImage("/") ? [editorialOgImage("/")!] : undefined,
   },
 };
+
+// 2027년 1월 첫 화면에 전면 배치하는 핵심 도구 4종 (2027-01-02 대개편).
+// 1월에 사람들이 실제로 찾는 것 — 2027 최저임금 수당, 연말정산 간소화, 자동차세 연납,
+// 내 조건의 지원금·절세 — 으로 바로 들어가는 입구입니다. 없는 id·경로를 적으면
+// 아래 KNOWN_CALC_IDS·KNOWN_GUIDE_IDS 검사에서 빌드가 깨집니다.
+const KILLER_TOOLS = [
+  {
+    href: "/calculators/night-shift-pay",
+    badge: "2027 최저시급 10,700원",
+    title: "야간·연장·휴일수당 계산기",
+    desc: "야간 1.5배 16,050원 → 연장 겹치면 2배 21,400원, 주휴수당·실수령까지",
+    icon: "🌙",
+    color: "#F59E0B",
+  },
+  {
+    href: "/calculators/benefit-finder",
+    badge: "5번 클릭이면 끝",
+    title: "정부지원금·절세 10초 파인더",
+    desc: "나이·소득·주거만 고르면 내 연말정산·지원금 항목만 추려 드립니다",
+    icon: "🧭",
+    color: "#8B5CF6",
+  },
+  {
+    href: "/guides/year-end-tax-2026",
+    badge: "1월 15일 간소화 개통",
+    title: "2026년 귀속 연말정산 체크리스트",
+    desc: "1월 19일 일괄제공 동의 전에 챙길 날짜와 공제 — 지금 확인하세요",
+    icon: "🧾",
+    color: "#27AE60",
+  },
+  {
+    href: "/guides/car-tax-annual-prepay",
+    badge: "1월 16일~2월 1일",
+    title: "2027 자동차세 연납 4.58%",
+    desc: "연납 기간과 위택스 신청 순서, 차를 팔 때 환급까지",
+    icon: "🚗",
+    color: "#5B86E5",
+  },
+];
+
+const KNOWN_CALC_IDS = new Set(calculators.map((c) => c.id));
+const KNOWN_GUIDE_IDS = new Set(guides.map((g) => g.id));
+for (const t of KILLER_TOOLS) {
+  const [section, id] = t.href.split("/").filter(Boolean);
+  const known = section === "calculators" ? KNOWN_CALC_IDS.has(id) : KNOWN_GUIDE_IDS.has(id);
+  if (!known) throw new Error(`홈 핵심 도구에 없는 경로: ${t.href}`);
+}
 
 // 이번 달에 앞세울 생활 가이드 — 편집 선택입니다(조회수 데이터가 아닙니다).
 // 철마다 사람들이 실제로 찾는 주제가 달라서(연초 최저임금·4대보험, 여름 전기요금)
@@ -82,7 +127,7 @@ function monthlyGuides(month: number) {
 // 두었고, 9~10월·1~2월 등 연말정산 준비 구간에서 다시 카드 공제로 돌아갑니다.
 // 없는 id 를 적으면 가이드와 같은 방식으로 빌드가 깨집니다.
 const MONTHLY_CALC: Record<number, string> = {
-  1: "card-deduction",
+  1: "night-shift-pay",
   2: "card-deduction",
   3: "salary",
   4: "salary",
@@ -186,6 +231,7 @@ const HOME_GUIDE_LINES: Record<string, string> = {
 };
 
 const HOME_CALC_LINES: Record<string, string> = {
+  "night-shift-pay": "2027 최저시급 10,700원 기준 — 야간 1.5배·연장 겹치면 2배",
   "card-deduction": "총급여 25% 초과분부터 — 내 공제액 바로 계산",
   salary: "4대보험·소득세 떼고 통장에 들어오는 월급",
   "freelancer-tax": "3.3% 떼는 금액과 환급 가능성 확인",
@@ -208,7 +254,7 @@ const ENTRIES = [
     href: "/calculators",
     label: "얼마인지 알고 싶다면",
     title: `생활 계산기 ${CALC_COUNT}종`,
-    desc: "실수령액·퇴직금·대출·전월세 — 숫자로 바로",
+    desc: "야간·연장수당·실수령액·퇴직금 — 2027 요율로 숫자까지",
     icon: "🧮",
     color: "#27AE60",
   },
@@ -308,14 +354,52 @@ export default function InfoHome() {
       {/* Header — 무엇을 하는 사이트인지 한 줄로 */}
       <header className="bg-header px-5 pt-6 pb-5 text-center">
         <h1 className="text-3xl font-bold text-accent tracking-tight">8282114</h1>
-        <p className="text-sm text-[#a0a0b0] mt-1.5 leading-relaxed">
-          빨리빨리(8282) 찾는 생활 안내(114)
+        <p className="text-sm font-semibold text-[#e8e8f0] mt-1.5 leading-relaxed break-keep">
+          급할 때 바로 찾는 생활 대처 &amp; 2027 수당·세금 계산기
         </p>
-        <p className="text-xs text-[#707080] mt-1">
-          급할 때 필요한 번호와 순서, 돈 계산을 한 화면에
+        <p className="text-xs text-[#707080] mt-1 leading-relaxed break-keep">
+          카드 분실·사기·병원비는 번호부터, 야간수당·연말정산·자동차세 연납은 숫자로 바로
         </p>
         <EditorialImage path="/" priority className="mt-4 text-left" />
       </header>
+
+      {/* 2027년 1월 핵심 도구 4종 — 첫 화면 맨 위에 전면 배치 (2027-01-02 대개편) */}
+      <section className="px-5 pt-1 pb-2" aria-labelledby="killer-tools">
+        <h2 id="killer-tools" className="text-base font-bold mb-2.5">
+          2027년 1월, 지금 필요한 도구 4가지
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {KILLER_TOOLS.map((t) => (
+            <Link
+              key={t.href}
+              href={t.href}
+              className="group flex items-start gap-3 rounded-2xl bg-card border border-accent/40 px-4 py-3.5 transition-colors hover:border-accent"
+            >
+              <span
+                aria-hidden="true"
+                className="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center text-lg"
+                style={{ backgroundColor: `${t.color}20` }}
+              >
+                {t.icon}
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[11px] text-[#F59E0B] font-semibold">
+                  {t.badge}
+                </span>
+                <span className="block text-sm font-bold mt-0.5 leading-snug">
+                  {t.title}
+                </span>
+                <span className="block text-[11px] text-[#a0a0b0] mt-0.5 leading-relaxed break-keep">
+                  {t.desc}
+                </span>
+              </span>
+              <span aria-hidden="true" className="ml-auto text-accent text-sm shrink-0">
+                →
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* 진입로 3개 — 급한 일 / 계산 / 제도 */}
       <div className="px-5 pb-2">
@@ -346,59 +430,17 @@ export default function InfoHome() {
             </Link>
           ))}
         </div>
-        {/* 10초 정부지원금·절세 파인더 — 나이·소득·주거 5번 클릭으로 내 조건에 맞는
-            연말정산·지원금 항목을 추리고 티스토리 상세 가이드로 이어지는 진입 카드. */}
-        <Link
-          href="/calculators/benefit-finder"
-          className="mt-2.5 flex items-center gap-3 rounded-2xl bg-card border border-accent/40 px-4 py-3.5 transition-colors hover:border-accent"
-        >
-          <span
-            aria-hidden="true"
-            className="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center text-lg"
-            style={{ backgroundColor: "#8B5CF620" }}
-          >
-            🧭
-          </span>
-          <span className="min-w-0">
-            <span className="block text-[11px] text-[#707080]">
-              10초면 내 조건 정리
-            </span>
-            <span className="block text-sm font-bold mt-0.5">
-              정부지원금·절세 10초 파인더
-            </span>
-            <span className="block text-[11px] text-[#a0a0b0] mt-0.5 leading-relaxed">
-              나이·지역·소득·주거·관심 분야 5번 클릭 → 내 해당 항목과 상세 가이드로
-            </span>
-          </span>
-          <span aria-hidden="true" className="ml-auto text-accent text-sm shrink-0">
-            →
-          </span>
-        </Link>
-        {/* 실시간 도로 CCTV — 유입이 있는 도구라 홈 첫 화면에서 바로 들어가게 둡니다.
-            노선을 ★ 저장해 두면 /tools/cctv 맨 위 '내 즐겨찾기 노선'으로 다시 옵니다. */}
+        {/* 2027-01-02 대개편 — 정부지원금 파인더는 맨 위 핵심 도구 4종으로 올렸고,
+            도로 CCTV는 정체성(생활 대처·2027 수당·세금)에서 비켜 상단 큰 카드에서는
+            빼되 한 줄 링크는 남깁니다(색인·기능 유지). */}
         <Link
           href="/tools/cctv"
-          className="mt-2.5 flex items-center gap-3 rounded-2xl bg-card border border-[#2a3a5a] px-4 py-3.5 transition-colors hover:border-accent"
+          className="mt-2.5 flex items-center justify-between gap-3 rounded-2xl bg-card border border-[#2a3a5a] px-4 py-2.5 text-xs text-[#a0a0b0] hover:border-accent transition-colors"
         >
-          <span
-            aria-hidden="true"
-            className="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center text-lg"
-            style={{ backgroundColor: "#0891B220" }}
-          >
-            📹
+          <span className="break-keep">
+            📹 출발 전 도로 상황이 궁금하다면 — 실시간 고속도로 CCTV
           </span>
-          <span className="min-w-0">
-            <span className="block text-[11px] text-[#707080]">
-              출발하기 전에 본다면
-            </span>
-            <span className="block text-sm font-bold mt-0.5">
-              실시간 고속도로 CCTV · 내 즐겨찾기 노선
-            </span>
-            <span className="block text-[11px] text-[#a0a0b0] mt-0.5 leading-relaxed">
-              지금 그곳 날씨·노면을 영상으로 — 노선을 ★ 저장해 두면 다음에 한 번에
-            </span>
-          </span>
-          <span aria-hidden="true" className="ml-auto text-accent text-sm shrink-0">
+          <span aria-hidden="true" className="text-accent shrink-0">
             →
           </span>
         </Link>
@@ -566,29 +608,24 @@ export default function InfoHome() {
             8282114는 어떤 사이트인가요?
           </h2>
           <p className="text-sm text-[#a0a0b0] leading-relaxed mb-4">
-            급한 일이 생겼을 때 어디에 전화해야 할지, 무엇부터 해야 할지
-            헤매지 않도록 — 긴급 전화번호와 상황별 대처법을 검증된 공공기관
-            정보 기준으로 정리한 생활 안내 서비스입니다. 카드 분실, 보이스피싱,
-            야간 병원 찾기, 정전·가스 신고까지 상황별 페이지를 북마크해두세요.
+            8282114는 빨리빨리(8282) 찾는 안내(114)라는 이름 그대로, 급할 때
+            헤매지 않도록 상황별 대처법과 번호를 정리하고 2027년 수당·세금을
+            숫자로 확인하는 계산기를 제공합니다. 카드 분실, 보이스피싱,
+            야간 병원 찾기, 임금체불까지 공공기관 안내 기준으로 정리한 페이지를
+            북마크해두세요.
           </p>
           <ul className="text-xs text-[#a0a0b0] leading-relaxed space-y-1.5">
-            <li>• 긴급 전화번호 총정리 — 신고·상담·민원 번호 한 페이지에</li>
+            <li>• <Link href="/calculators/night-shift-pay" className="text-accent underline underline-offset-2">2027 야간·연장·휴일수당 계산기</Link> — 최저시급 10,700원 기준 1.5배·2.0배 가산과 주휴수당·예상 실수령액</li>
+            <li>• <Link href="/guides/year-end-tax-2026" className="text-accent underline underline-offset-2">2026년 귀속 연말정산 체크리스트</Link> · <Link href="/guides/car-tax-annual-prepay" className="text-accent underline underline-offset-2">2027 자동차세 연납 4.58%</Link> — 1월에 챙길 일정과 공제</li>
             <li>• 상황별 대처 안내 {helpTopics.length}편 — 분실·사기·응급·체불·병원비</li>
-            <li>• 생활 계산기 {CALC_COUNT}종 — 실업급여·퇴직금부터 전기요금까지</li>
-            <li>• <Link href="/calculators/benefit-finder" className="text-accent underline underline-offset-2">10초 정부지원금·절세 파인더</Link> — 나이·소득·주거 5번 클릭으로 내 지원금·절세 항목 찾기</li>
-            <li>• 전국 도로 CCTV — 고속도로·국도 실시간 영상, 노선 ★ 즐겨찾기</li>
-            <li>• English guides — 한국에 사는 외국인을 위한 같은 안내의 영문판</li>
+            <li>• 생활 계산기 {CALC_COUNT}종 — 연봉 실수령액·퇴직금·최저임금부터 전기요금까지</li>
+            <li>• 긴급 전화번호 총정리 — 신고·상담·민원 번호 한 페이지에</li>
+            <li>• 전국 도로 CCTV — 고속도로 실시간 영상, 출발 전 노면 확인용</li>
           </ul>
           <p className="text-xs text-[#a0a0b0] mt-4 leading-relaxed">
-            그 밖에{" "}
-            <Link href="/tools/cctv" className="text-accent underline underline-offset-2">
-              전국 도로 CCTV
-            </Link>
-            와{" "}
-            <Link href="/en" className="text-accent underline underline-offset-2">
-              English guides
-            </Link>
-            도 같은 방식으로 운영합니다.
+            돈이 걸린 일은 계산기와 제도 가이드에서 숫자와 원리를 함께 확인하고,
+            급하게 벌어진 일은 상황별 대처 안내에서 지금 할 일부터 보세요. 모든
+            페이지는 회원가입 없이 브라우저에서 바로 열립니다.
           </p>
           <p className="text-xs text-[#a0a0b0] mt-4 leading-relaxed break-keep">
             8282114의 모든 안내는 국가법령정보센터·정부24·금융감독원·국민건강보험공단·한국전력
@@ -647,10 +684,6 @@ export default function InfoHome() {
           <span className="text-xs text-[#606070]">|</span>
           <Link href="/terms" className="text-xs text-[#606070] hover:text-[#a0a0b0]">
             이용약관
-          </Link>
-          <span className="text-xs text-[#606070]">|</span>
-          <Link href="/en" className="text-xs text-[#606070] hover:text-[#a0a0b0]">
-            🌐 English
           </Link>
         </div>
         {/* 2026-11: 퀴즈·오목·방탈출·MBTI·밈·프롬프트 링크를 여기서 뺐습니다.

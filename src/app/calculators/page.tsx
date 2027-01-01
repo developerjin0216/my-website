@@ -100,7 +100,7 @@ export default function CalculatorsPage() {
         </nav>
         <h1 className="text-3xl font-bold text-accent mt-2">생활 계산기 모음</h1>
         <p className="text-sm text-[#a0a0b0] mt-1">
-          월급·퇴직금·대출·전기요금까지 {CALC_COUNT}종 — 회원가입 없이 바로 계산합니다
+          2027년 수당·세금부터 월급·퇴직금·대출·전기요금까지 {CALC_COUNT}종 — 회원가입 없이 바로 계산합니다
         </p>
         <EditorialImage path="/calculators" className="mt-4 text-left" />
       </header>
@@ -119,6 +119,9 @@ export default function CalculatorsPage() {
             지금 내 상황에는 이 계산기부터
           </h2>
           <ul className="space-y-2.5 text-sm text-[#a0a0b0] leading-relaxed break-keep">
+            <li>• <strong className="text-[#e8e8f0]">야간·교대 근무 수당이 궁금하다</strong> →{" "}
+              <Link href="/calculators/night-shift-pay" className="text-accent underline underline-offset-2">2027 야간·연장·휴일수당 계산기</Link>에 시급과 근무시간을 넣으면 1.5배·2.0배 가산과 주휴수당, 4대보험 공제 후 예상 실수령액까지 나옵니다.
+            </li>
             <li>• <strong className="text-[#e8e8f0]">이직·연봉협상 앞두고 있다</strong> →{" "}
               <Link href="/calculators/salary" className="text-accent underline underline-offset-2">연봉 실수령액</Link>으로 세후 월급을 먼저 확인한 뒤 <Link href="/calculators/severance" className="text-accent underline underline-offset-2">퇴직금</Link>까지 비교하세요.
             </li>

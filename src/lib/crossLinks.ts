@@ -36,8 +36,9 @@ interface TopicPair {
 const TOPIC_PAIRS: TopicPair[] = [
   {
     // 임금체불: 미지급 임금을 계산기로 되짚는 흐름이 자연스럽습니다.
+    // 2027-01-02 — 야간·연장·휴일수당 계산기 추가(미지급 가산수당 확인).
     help: "unpaid-wages",
-    calc: ["severance", "overtime-pay", "annual-leave", "minimum-wage"],
+    calc: ["night-shift-pay", "severance", "overtime-pay", "annual-leave", "minimum-wage"],
     guide: ["severance"],
   },
   {
