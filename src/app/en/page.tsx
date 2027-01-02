@@ -10,14 +10,8 @@ export const metadata: Metadata = {
   title: { absolute: `${EN_SITE_NAME} - Practical English Guides for Living in Korea` },
   description:
     "Emergency numbers, night hospitals, lost cards, rental deposit safety and phone scams — practical, sourced guides in English for foreigners in Korea.",
-  alternates: {
-    canonical: `${ROOT_URL}/en`,
-    languages: {
-      en: `${ROOT_URL}/en`,
-      ko: ROOT_URL,
-      "x-default": `${ROOT_URL}/en`,
-    },
-  },
+  // 2027-01-02 — /en 은 색인에서 내렸습니다(noindex, follow). hreflang 짝도 걷어냅니다.
+  alternates: { canonical: `${ROOT_URL}/en` },
   openGraph: {
     title: `${EN_SITE_NAME} - English Guides for Living in Korea`,
     description:

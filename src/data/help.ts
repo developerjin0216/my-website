@@ -470,7 +470,8 @@ export const helpTopics: HelpInfo[] = [
     metaTitle: "임금체불 신고 방법 — 노동청 온라인 진정·대지급금·상담 1350",
     description: "월급이 안 들어올 때 — 노동포털 온라인 진정 접수, 근로계약서 없이 쓰는 증거, 국가가 대신 주는 대지급금 제도, 무료 상담 1350까지 절차대로 정리했습니다.",
     icon: "💰",
-    date: "2026-08-11",
+    // 2027-01-02 — 본문에 ‘야간·연장·휴일수당도 체불 임금’ 문단과 2027 수당 계산기 링크를 보탰습니다.
+    date: "2027-01-02",
     keywords: ["임금체불 신고", "월급 안 줄 때", "노동청 진정", "대지급금", "임금체불 상담"],
     related: ["medical-cost", "emergency-numbers"],
     faq: [
@@ -1074,19 +1075,8 @@ export function buildHelpMetadata(id: string): Metadata {
     title: { absolute: topic.metaTitle },
     description: topic.description,
     keywords: topic.keywords,
-    alternates: {
-      canonical: url,
-      // 영문판이 있는 주제는 hreflang 쌍방 선언 (EN 쪽은 buildEnMetadata)
-      ...(topic.enId
-        ? {
-            languages: {
-              ko: url,
-              en: `${ROOT_URL}/en/${topic.enId}`,
-              "x-default": `${ROOT_URL}/en/${topic.enId}`,
-            },
-          }
-        : {}),
-    },
+    // 2027-01-02 — 영문 판(/en·/en/*)을 색인에서 내리면서 hreflang(ko↔en) 짝도 걷어냈습니다.
+    alternates: { canonical: url },
     openGraph: {
       title: topic.metaTitle,
       description: topic.description,

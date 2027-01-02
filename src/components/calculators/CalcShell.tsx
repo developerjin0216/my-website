@@ -319,6 +319,33 @@ export default function CalcShell({
         </div>
       </section>
 
+      {/* 티스토리 상세 가이드 — 같은 주제를 더 길게 다룬 운영 블로그 글(2027-01-02).
+          계산기 → 티스토리 방향 링크입니다. data/calculators.ts 의 tistory 는
+          전부 라이브 HTTP 200 을 확인한 글만 담습니다. */}
+      {calc.tistory && calc.tistory.length > 0 && (
+        <section className="px-5 pb-4">
+          <div className="bg-card rounded-2xl p-5">
+            <h2 className="text-base font-bold text-accent mb-2">
+              📝 티스토리 상세 가이드
+            </h2>
+            <ul className="space-y-1.5">
+              {calc.tistory.map((t) => (
+                <li key={t.url}>
+                  <a
+                    href={t.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-[#c0c8d8] hover:text-accent underline underline-offset-2 leading-relaxed break-keep"
+                  >
+                    {t.label} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* 광고·제휴는 설명·예시·FAQ를 다 읽은 뒤에 — 본문보다 광고가 먼저
           보이는 첫인상을 피합니다(애드센스 심사 대비). 쿠팡 캐러셀 iframe은
           Akamai 차단 시 에러 박스가 그대로 보여 네이티브 링크 카드를 씁니다. */}

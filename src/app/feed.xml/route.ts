@@ -147,7 +147,8 @@ export function GET(request: NextRequest) {
           description: g.description,
           date: g.updated,
         })),
-        // /en — 영어 가이드도 색인 대상입니다. 2026-11-05 까지 피드에 없었습니다.
+        // /en — 2027-01-02 부터는 색인 제외(lib/indexPolicy.ts)라 아래 isIndexableUrl 필터에서 빠집니다.
+        // (2026-11-05~2027-01-01 까지는 피드에 싱겼습니다)
         ...enGuides.map((g) => ({
           title: g.metaTitle,
           link: `${ROOT_URL}/en/${g.id}`,

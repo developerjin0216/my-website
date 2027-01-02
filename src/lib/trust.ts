@@ -160,6 +160,28 @@ export const CALC_SOURCES: Record<string, SourceLink[]> = {
   ],
   "annual-leave": [{ name: "고용노동부 — 연차유급휴가", url: "https://www.moel.go.kr" }],
   "overtime-pay": [{ name: "고용노동부 — 연장·야간·휴일근로", url: "https://www.moel.go.kr" }],
+  "night-shift-pay": [
+    {
+      name: "최저임금위원회 — 2027년 적용 최저임금 고시 (고용노동부고시 제2026-60호, 시급 10,700원)",
+      url: "https://www.minimumwage.go.kr",
+    },
+    {
+      name: "국가법령정보센터 — 근로기준법 제55조(주휴)·제56조(연장·야간·휴일 가산)",
+      url: "https://www.law.go.kr",
+    },
+    {
+      name: "고용노동부 — 연장·야간·휴일근로 가산과 주휴수당",
+      url: "https://www.moel.go.kr",
+    },
+    {
+      name: "4대사회보험 정보연계센터 — 2027년 보험료율 모의계산 (국민연금 10%·건강보험 7.19%·장기요양 13.90%·고용보험 2.0%)",
+      url: "https://www.4insure.or.kr",
+    },
+    {
+      name: "국세청 — 근로소득 간이세액표 (근로소득세 추정)",
+      url: "https://www.nts.go.kr",
+    },
+  ],
   loan: [
     { name: "금융감독원 금융상품통합비교공시", url: "https://finlife.fss.or.kr" },
   ],
@@ -223,6 +245,10 @@ export const RATE_BASED: Record<string, string> = {
   "hometown-tax": "2026-12-21",
   // 10초 정부지원금·절세 파인더 — 2026-12-27 기준 공개 제도·공고(연말정산 12/31 마감, 2027년 예정 항목 포함)를 대조했습니다.
   "benefit-finder": "2026-12-27",
+  // 2027 야간·연장·휴일수당 — 2027-01-02 대조: 2027 최저임금 10,700원(고용노동부고시
+  // 제2026-60호, 2026-08-05), 근로기준법 제56조 가산율, 2027년 4대보험 요율(국민연금 10%·
+  // 건강보험 7.19%·장기요양 13.90%·고용보험 2.0%, 2027-01-01 시행)입니다.
+  "night-shift-pay": "2027-01-02",
 };
 
 export function calcReviewedDate(id: string): string {

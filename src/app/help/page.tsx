@@ -293,12 +293,13 @@ export default function HelpHubPage() {
                 — 4대보험 요율, 누진제처럼 제도 자체가 궁금할 때
               </span>
             </p>
+            {/* 2027-01-02 대개편 — 영문 판(/en)은 색인에서 내리고, 이 자리는 2027 수당 계산기로 바꿨습니다. */}
             <p>
-              <Link href="/en" className="text-accent hover:underline">
-                English guides
+              <Link href="/calculators/night-shift-pay" className="text-accent hover:underline">
+                2027 야간·연장·휴일수당 계산기
               </Link>{" "}
               <span className="text-[#a0a0b0]">
-                — 한국 생활 안내 영문판 (for foreigners in Korea)
+                — 밤·연장·휴일 근무 수당이 명세서와 다른지 10,700원 기준으로 확인
               </span>
             </p>
           </div>

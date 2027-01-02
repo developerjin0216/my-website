@@ -85,21 +85,59 @@ export interface SalaryDeductions {
   net: number; // 월 실수령액
 }
 
-export function calcMonthlyDeductions(
+/** 요율 묶음 — 급여 계산기(2026년 요율)와 2027년 수당 계산기가 같은 함수를 씁니다. */
+export interface DeductionRates {
+  npRate: number; // 국민연금 근로자 부담률
+  npFloor: number; // 기준소득월액 하한
+  npCap: number; // 기준소득월액 상한
+  hiRate: number; // 건강보험 근로자 부담률
+  ltcRate: number; // 장기요양 — 건강보험료 대비 비율 (13.14% → 0.1314)
+  eiRate: number; // 고용보험(실업급여) 근로자 부담률
+}
+
+/** 2026년 요율 — 급여 계산기 기존 동작 (변경 없음) */
+export const RATES_2026: DeductionRates = {
+  npRate: NP_RATE,
+  npFloor: NP_FLOOR,
+  npCap: NP_CAP,
+  hiRate: HI_RATE,
+  ltcRate: LTC_RATE,
+  eiRate: EI_RATE,
+};
+
+/** 2027년 1월분부터 적용되는 근로자 부담 요율.
+ *  - 국민연금 10.0% (근로자 5.0%) — 국민연금법 부칙, 2026년 9.5%에서 인상
+ *  - 건강보험 7.19% 동결 (근로자 3.595%)
+ *  - 장기요양 건강보험료의 13.90% (대통령령 제37003호, 2027-01-01 시행)
+ *  - 고용보험 실업급여 2.0% (근로자 1.0%) — 대통령령 제37053호, 2027-01-01 시행
+ *  - 기준소득월액 하한 410,000원·상한 6,590,000원 (2026.7~2027.6 동일) */
+export const RATES_2027: DeductionRates = {
+  npRate: 0.05,
+  npFloor: NP_FLOOR,
+  npCap: NP_CAP,
+  hiRate: HI_RATE,
+  ltcRate: 0.139,
+  eiRate: 0.01,
+};
+
+export function calcMonthlyDeductionsWithRates(
   monthlyGross: number,
   taxFreeMonthly: number,
   family: number,
-  children: number
+  children: number,
+  rates: DeductionRates = RATES_2026
 ): SalaryDeductions {
   const taxFreeM = Math.min(taxFreeMonthly, monthlyGross);
   const taxableM = Math.max(0, monthlyGross - taxFreeM);
   const familyN = Math.max(1, family);
   const childrenN = Math.max(0, children);
 
-  const np = floor10(Math.min(Math.max(taxableM, NP_FLOOR), NP_CAP) * NP_RATE);
-  const hi = floor10(taxableM * HI_RATE);
-  const ltc = floor10(hi * LTC_RATE);
-  const ei = floor10(taxableM * EI_RATE);
+  const np = floor10(
+    Math.min(Math.max(taxableM, rates.npFloor), rates.npCap) * rates.npRate
+  );
+  const hi = floor10(taxableM * rates.hiRate);
+  const ltc = floor10(hi * rates.ltcRate);
+  const ei = floor10(taxableM * rates.eiRate);
   const incomeTax = floor10(
     annualIncomeTax(taxableM * 12, familyN, childrenN, np * 12) / 12
   );
@@ -107,4 +145,19 @@ export function calcMonthlyDeductions(
 
   const total = np + hi + ltc + ei + incomeTax + localTax;
   return { np, hi, ltc, ei, incomeTax, localTax, total, net: monthlyGross - total };
+}
+
+export function calcMonthlyDeductions(
+  monthlyGross: number,
+  taxFreeMonthly: number,
+  family: number,
+  children: number
+): SalaryDeductions {
+  return calcMonthlyDeductionsWithRates(
+    monthlyGross,
+    taxFreeMonthly,
+    family,
+    children,
+    RATES_2026
+  );
 }

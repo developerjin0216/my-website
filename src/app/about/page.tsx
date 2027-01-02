@@ -131,8 +131,10 @@ export default function AboutPage() {
             <p>
               8282114는 <strong className="text-white">&ldquo;급할 때(8282) 바로
               찾는 안내(114)&rdquo;</strong>라는 이름 그대로, 갑작스러운 상황에서
-              헤매지 않도록 돕는 무료 생활 안내입니다. 회원가입 없이 누구나
-              바로 이용할 수 있습니다.
+              헤매지 않도록 돕는 무료 생활 안내입니다. 큰 축은 두 가지 —{" "}
+              <strong className="text-white">급할 때 바로 찾는 생활 대처</strong>와{" "}
+              <strong className="text-white">2027년 수당·세금 계산기</strong>입니다.
+              회원가입 없이 누구나 바로 이용할 수 있습니다.
             </p>
             <ul className="list-disc pl-5 mt-2 space-y-1 text-[#a0a0b0]">
               <li>
@@ -170,12 +172,6 @@ export default function AboutPage() {
                 — 사진 위치정보 확인·제거, 이미지 압축, PDF 합치기·나누기,
                 여권사진 규격, QR 생성 등. 파일은 서버로 가지 않고 브라우저
                 안에서만 처리합니다
-              </li>
-              <li>
-                <Link href="/en" className="text-white font-bold hover:text-accent">
-                  English guides
-                </Link>{" "}
-                — 한국에 사는 외국인을 위한 생활 안내 영문판
               </li>
             </ul>
             <p className="mt-3 text-xs text-[#8a90a0]">

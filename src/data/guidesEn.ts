@@ -525,14 +525,8 @@ export function buildEnMetadata(id: string): Metadata {
   return {
     title: { absolute: `${g.metaTitle} | ${EN_SITE_NAME}` },
     description: g.description,
-    alternates: {
-      canonical: url,
-      languages: {
-        en: url,
-        ...(g.koId ? { ko: `${ROOT_URL}/help/${g.koId}` } : {}),
-        "x-default": url,
-      },
-    },
+    // 2027-01-02 — 영문 판은 색인에서 내렸습니다(noindex, follow). hreflang 짝도 걷어냅니다.
+    alternates: { canonical: url },
     openGraph: {
       title: g.metaTitle,
       description: g.description,

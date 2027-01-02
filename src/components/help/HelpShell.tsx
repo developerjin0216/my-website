@@ -119,18 +119,9 @@ export default function HelpShell({
           <Link href="/help" className="text-sm text-[#a0a0b0] hover:text-accent">
             ← 상황별 대처법 전체
           </Link>
-          {/* 영문판이 있는 10편은 메타데이터로 hreflang 만 선언하고 화면에는 링크가
-              없었습니다. hreflang 은 신호일 뿐 크롤 경로가 아니라, /en 10편이
-              허브 말고는 들어오는 길이 거의 없는 상태였습니다. */}
-          {topic.enId && (
-            <Link
-              href={`/en/${topic.enId}`}
-              hrefLang="en"
-              className="shrink-0 text-xs rounded-full px-2.5 py-1 border border-[#2a3a5a] text-[#a0a0b0] hover:border-accent hover:text-accent"
-            >
-              English
-            </Link>
-          )}
+          {/* 2027-01-02 대개편 — 영문 판(/en·/en/*)을 색인에서 내리면서 이 자리의
+              English 링크와 hreflang 짝을 걷어냈습니다. 정체성을 한국 생활 대처·
+              2027 수당·세금 계산기로 좁히기 위해서입니다. */}
         </div>
         <h1 className="text-2xl font-bold text-accent mt-2">
           <span aria-hidden="true">{topic.icon}</span> {topic.h1 ?? topic.title}
